@@ -226,6 +226,7 @@ export type DeliveryNoteWhereInput = {
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   items?: Prisma.DeliveryNoteItemListRelationFilter
   turnover?: Prisma.XOR<Prisma.TurnoverNullableScalarRelationFilter, Prisma.TurnoverWhereInput> | null
+  ledger?: Prisma.StockLedgerListRelationFilter
 }
 
 export type DeliveryNoteOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type DeliveryNoteOrderByWithRelationInput = {
   createdBy?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.DeliveryNoteItemOrderByRelationAggregateInput
   turnover?: Prisma.TurnoverOrderByWithRelationInput
+  ledger?: Prisma.StockLedgerOrderByRelationAggregateInput
 }
 
 export type DeliveryNoteWhereUniqueInput = Prisma.AtLeast<{
@@ -263,6 +265,7 @@ export type DeliveryNoteWhereUniqueInput = Prisma.AtLeast<{
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   items?: Prisma.DeliveryNoteItemListRelationFilter
   turnover?: Prisma.XOR<Prisma.TurnoverNullableScalarRelationFilter, Prisma.TurnoverWhereInput> | null
+  ledger?: Prisma.StockLedgerListRelationFilter
 }, "id" | "number" | "requestId">
 
 export type DeliveryNoteOrderByWithAggregationInput = {
@@ -310,6 +313,7 @@ export type DeliveryNoteCreateInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutDeliveryNotesInput
   items?: Prisma.DeliveryNoteItemCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUncheckedCreateInput = {
@@ -325,6 +329,7 @@ export type DeliveryNoteUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverUncheckedCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUpdateInput = {
@@ -340,6 +345,7 @@ export type DeliveryNoteUpdateInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutDeliveryNotesNestedInput
   items?: Prisma.DeliveryNoteItemUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateInput = {
@@ -355,6 +361,7 @@ export type DeliveryNoteUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUncheckedUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteCreateManyInput = {
@@ -555,6 +562,22 @@ export type DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DeliveryNoteUpdateToOneWithWhereWithoutTurnoverInput, Prisma.DeliveryNoteUpdateWithoutTurnoverInput>, Prisma.DeliveryNoteUncheckedUpdateWithoutTurnoverInput>
 }
 
+export type DeliveryNoteCreateNestedOneWithoutLedgerInput = {
+  create?: Prisma.XOR<Prisma.DeliveryNoteCreateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.DeliveryNoteCreateOrConnectWithoutLedgerInput
+  connect?: Prisma.DeliveryNoteWhereUniqueInput
+}
+
+export type DeliveryNoteUpdateOneWithoutLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.DeliveryNoteCreateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.DeliveryNoteCreateOrConnectWithoutLedgerInput
+  upsert?: Prisma.DeliveryNoteUpsertWithoutLedgerInput
+  disconnect?: Prisma.DeliveryNoteWhereInput | boolean
+  delete?: Prisma.DeliveryNoteWhereInput | boolean
+  connect?: Prisma.DeliveryNoteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DeliveryNoteUpdateToOneWithWhereWithoutLedgerInput, Prisma.DeliveryNoteUpdateWithoutLedgerInput>, Prisma.DeliveryNoteUncheckedUpdateWithoutLedgerInput>
+}
+
 export type DeliveryNoteCreateWithoutCreatedByInput = {
   id?: string
   number: string
@@ -567,6 +590,7 @@ export type DeliveryNoteCreateWithoutCreatedByInput = {
   request: Prisma.RequestCreateNestedOneWithoutDeliveryInput
   items?: Prisma.DeliveryNoteItemCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUncheckedCreateWithoutCreatedByInput = {
@@ -581,6 +605,7 @@ export type DeliveryNoteUncheckedCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   items?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverUncheckedCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteCreateOrConnectWithoutCreatedByInput = {
@@ -637,6 +662,7 @@ export type DeliveryNoteCreateWithoutRequestInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutDeliveryNotesInput
   items?: Prisma.DeliveryNoteItemCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUncheckedCreateWithoutRequestInput = {
@@ -651,6 +677,7 @@ export type DeliveryNoteUncheckedCreateWithoutRequestInput = {
   updatedAt?: Date | string
   items?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutDeliveryNoteInput
   turnover?: Prisma.TurnoverUncheckedCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteCreateOrConnectWithoutRequestInput = {
@@ -681,6 +708,7 @@ export type DeliveryNoteUpdateWithoutRequestInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutDeliveryNotesNestedInput
   items?: Prisma.DeliveryNoteItemUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateWithoutRequestInput = {
@@ -695,6 +723,7 @@ export type DeliveryNoteUncheckedUpdateWithoutRequestInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUncheckedUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteCreateWithoutItemsInput = {
@@ -709,6 +738,7 @@ export type DeliveryNoteCreateWithoutItemsInput = {
   request: Prisma.RequestCreateNestedOneWithoutDeliveryInput
   createdBy: Prisma.UserCreateNestedOneWithoutDeliveryNotesInput
   turnover?: Prisma.TurnoverCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUncheckedCreateWithoutItemsInput = {
@@ -723,6 +753,7 @@ export type DeliveryNoteUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   turnover?: Prisma.TurnoverUncheckedCreateNestedOneWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteCreateOrConnectWithoutItemsInput = {
@@ -753,6 +784,7 @@ export type DeliveryNoteUpdateWithoutItemsInput = {
   request?: Prisma.RequestUpdateOneRequiredWithoutDeliveryNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutDeliveryNotesNestedInput
   turnover?: Prisma.TurnoverUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateWithoutItemsInput = {
@@ -767,6 +799,7 @@ export type DeliveryNoteUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   turnover?: Prisma.TurnoverUncheckedUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteCreateWithoutTurnoverInput = {
@@ -781,6 +814,7 @@ export type DeliveryNoteCreateWithoutTurnoverInput = {
   request: Prisma.RequestCreateNestedOneWithoutDeliveryInput
   createdBy: Prisma.UserCreateNestedOneWithoutDeliveryNotesInput
   items?: Prisma.DeliveryNoteItemCreateNestedManyWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteUncheckedCreateWithoutTurnoverInput = {
@@ -795,6 +829,7 @@ export type DeliveryNoteUncheckedCreateWithoutTurnoverInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutDeliveryNoteInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutDeliveryNoteInput
 }
 
 export type DeliveryNoteCreateOrConnectWithoutTurnoverInput = {
@@ -825,6 +860,7 @@ export type DeliveryNoteUpdateWithoutTurnoverInput = {
   request?: Prisma.RequestUpdateOneRequiredWithoutDeliveryNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutDeliveryNotesNestedInput
   items?: Prisma.DeliveryNoteItemUpdateManyWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateWithoutTurnoverInput = {
@@ -839,6 +875,83 @@ export type DeliveryNoteUncheckedUpdateWithoutTurnoverInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutDeliveryNoteNestedInput
+}
+
+export type DeliveryNoteCreateWithoutLedgerInput = {
+  id?: string
+  number: string
+  status?: string
+  vehicle?: string | null
+  issuedAt?: Date | string
+  confirmedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  request: Prisma.RequestCreateNestedOneWithoutDeliveryInput
+  createdBy: Prisma.UserCreateNestedOneWithoutDeliveryNotesInput
+  items?: Prisma.DeliveryNoteItemCreateNestedManyWithoutDeliveryNoteInput
+  turnover?: Prisma.TurnoverCreateNestedOneWithoutDeliveryNoteInput
+}
+
+export type DeliveryNoteUncheckedCreateWithoutLedgerInput = {
+  id?: string
+  number: string
+  requestId: string
+  status?: string
+  vehicle?: string | null
+  issuedAt?: Date | string
+  confirmedAt?: Date | string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutDeliveryNoteInput
+  turnover?: Prisma.TurnoverUncheckedCreateNestedOneWithoutDeliveryNoteInput
+}
+
+export type DeliveryNoteCreateOrConnectWithoutLedgerInput = {
+  where: Prisma.DeliveryNoteWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeliveryNoteCreateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedCreateWithoutLedgerInput>
+}
+
+export type DeliveryNoteUpsertWithoutLedgerInput = {
+  update: Prisma.XOR<Prisma.DeliveryNoteUpdateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedUpdateWithoutLedgerInput>
+  create: Prisma.XOR<Prisma.DeliveryNoteCreateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedCreateWithoutLedgerInput>
+  where?: Prisma.DeliveryNoteWhereInput
+}
+
+export type DeliveryNoteUpdateToOneWithWhereWithoutLedgerInput = {
+  where?: Prisma.DeliveryNoteWhereInput
+  data: Prisma.XOR<Prisma.DeliveryNoteUpdateWithoutLedgerInput, Prisma.DeliveryNoteUncheckedUpdateWithoutLedgerInput>
+}
+
+export type DeliveryNoteUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  request?: Prisma.RequestUpdateOneRequiredWithoutDeliveryNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutDeliveryNotesNestedInput
+  items?: Prisma.DeliveryNoteItemUpdateManyWithoutDeliveryNoteNestedInput
+  turnover?: Prisma.TurnoverUpdateOneWithoutDeliveryNoteNestedInput
+}
+
+export type DeliveryNoteUncheckedUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  requestId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutDeliveryNoteNestedInput
+  turnover?: Prisma.TurnoverUncheckedUpdateOneWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteCreateManyCreatedByInput = {
@@ -865,6 +978,7 @@ export type DeliveryNoteUpdateWithoutCreatedByInput = {
   request?: Prisma.RequestUpdateOneRequiredWithoutDeliveryNestedInput
   items?: Prisma.DeliveryNoteItemUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateWithoutCreatedByInput = {
@@ -879,6 +993,7 @@ export type DeliveryNoteUncheckedUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutDeliveryNoteNestedInput
   turnover?: Prisma.TurnoverUncheckedUpdateOneWithoutDeliveryNoteNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutDeliveryNoteNestedInput
 }
 
 export type DeliveryNoteUncheckedUpdateManyWithoutCreatedByInput = {
@@ -900,10 +1015,12 @@ export type DeliveryNoteUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type DeliveryNoteCountOutputType = {
   items: number
+  ledger: number
 }
 
 export type DeliveryNoteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | DeliveryNoteCountOutputTypeCountItemsArgs
+  ledger?: boolean | DeliveryNoteCountOutputTypeCountLedgerArgs
 }
 
 /**
@@ -923,6 +1040,13 @@ export type DeliveryNoteCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.DeliveryNoteItemWhereInput
 }
 
+/**
+ * DeliveryNoteCountOutputType without action
+ */
+export type DeliveryNoteCountOutputTypeCountLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
 
 export type DeliveryNoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -939,6 +1063,7 @@ export type DeliveryNoteSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   items?: boolean | Prisma.DeliveryNote$itemsArgs<ExtArgs>
   turnover?: boolean | Prisma.DeliveryNote$turnoverArgs<ExtArgs>
+  ledger?: boolean | Prisma.DeliveryNote$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.DeliveryNoteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["deliveryNote"]>
 
@@ -991,6 +1116,7 @@ export type DeliveryNoteInclude<ExtArgs extends runtime.Types.Extensions.Interna
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   items?: boolean | Prisma.DeliveryNote$itemsArgs<ExtArgs>
   turnover?: boolean | Prisma.DeliveryNote$turnoverArgs<ExtArgs>
+  ledger?: boolean | Prisma.DeliveryNote$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.DeliveryNoteCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DeliveryNoteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1009,6 +1135,7 @@ export type $DeliveryNotePayload<ExtArgs extends runtime.Types.Extensions.Intern
     createdBy: Prisma.$UserPayload<ExtArgs>
     items: Prisma.$DeliveryNoteItemPayload<ExtArgs>[]
     turnover: Prisma.$TurnoverPayload<ExtArgs> | null
+    ledger: Prisma.$StockLedgerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1419,6 +1546,7 @@ export interface Prisma__DeliveryNoteClient<T, Null = never, ExtArgs extends run
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.DeliveryNote$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DeliveryNote$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliveryNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   turnover<T extends Prisma.DeliveryNote$turnoverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DeliveryNote$turnoverArgs<ExtArgs>>): Prisma.Prisma__TurnoverClient<runtime.Types.Result.GetResult<Prisma.$TurnoverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  ledger<T extends Prisma.DeliveryNote$ledgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DeliveryNote$ledgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1899,6 +2027,30 @@ export type DeliveryNote$turnoverArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   include?: Prisma.TurnoverInclude<ExtArgs> | null
   where?: Prisma.TurnoverWhereInput
+}
+
+/**
+ * DeliveryNote.ledger
+ */
+export type DeliveryNote$ledgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
 }
 
 /**

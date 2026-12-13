@@ -39,6 +39,9 @@ export type RequestItemMinAggregateOutputType = {
   requestId: string | null
   itemId: string | null
   qty: number | null
+  serialNo: string | null
+  checked: boolean | null
+  note: string | null
 }
 
 export type RequestItemMaxAggregateOutputType = {
@@ -46,6 +49,9 @@ export type RequestItemMaxAggregateOutputType = {
   requestId: string | null
   itemId: string | null
   qty: number | null
+  serialNo: string | null
+  checked: boolean | null
+  note: string | null
 }
 
 export type RequestItemCountAggregateOutputType = {
@@ -53,6 +59,9 @@ export type RequestItemCountAggregateOutputType = {
   requestId: number
   itemId: number
   qty: number
+  serialNo: number
+  checked: number
+  note: number
   _all: number
 }
 
@@ -70,6 +79,9 @@ export type RequestItemMinAggregateInputType = {
   requestId?: true
   itemId?: true
   qty?: true
+  serialNo?: true
+  checked?: true
+  note?: true
 }
 
 export type RequestItemMaxAggregateInputType = {
@@ -77,6 +89,9 @@ export type RequestItemMaxAggregateInputType = {
   requestId?: true
   itemId?: true
   qty?: true
+  serialNo?: true
+  checked?: true
+  note?: true
 }
 
 export type RequestItemCountAggregateInputType = {
@@ -84,6 +99,9 @@ export type RequestItemCountAggregateInputType = {
   requestId?: true
   itemId?: true
   qty?: true
+  serialNo?: true
+  checked?: true
+  note?: true
   _all?: true
 }
 
@@ -178,6 +196,9 @@ export type RequestItemGroupByOutputType = {
   requestId: string
   itemId: string
   qty: number
+  serialNo: string | null
+  checked: boolean
+  note: string | null
   _count: RequestItemCountAggregateOutputType | null
   _avg: RequestItemAvgAggregateOutputType | null
   _sum: RequestItemSumAggregateOutputType | null
@@ -208,6 +229,9 @@ export type RequestItemWhereInput = {
   requestId?: Prisma.StringFilter<"RequestItem"> | string
   itemId?: Prisma.StringFilter<"RequestItem"> | string
   qty?: Prisma.IntFilter<"RequestItem"> | number
+  serialNo?: Prisma.StringNullableFilter<"RequestItem"> | string | null
+  checked?: Prisma.BoolFilter<"RequestItem"> | boolean
+  note?: Prisma.StringNullableFilter<"RequestItem"> | string | null
   request?: Prisma.XOR<Prisma.RequestScalarRelationFilter, Prisma.RequestWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
 }
@@ -217,6 +241,9 @@ export type RequestItemOrderByWithRelationInput = {
   requestId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   qty?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  checked?: Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
   request?: Prisma.RequestOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
 }
@@ -229,6 +256,9 @@ export type RequestItemWhereUniqueInput = Prisma.AtLeast<{
   requestId?: Prisma.StringFilter<"RequestItem"> | string
   itemId?: Prisma.StringFilter<"RequestItem"> | string
   qty?: Prisma.IntFilter<"RequestItem"> | number
+  serialNo?: Prisma.StringNullableFilter<"RequestItem"> | string | null
+  checked?: Prisma.BoolFilter<"RequestItem"> | boolean
+  note?: Prisma.StringNullableFilter<"RequestItem"> | string | null
   request?: Prisma.XOR<Prisma.RequestScalarRelationFilter, Prisma.RequestWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
 }, "id">
@@ -238,6 +268,9 @@ export type RequestItemOrderByWithAggregationInput = {
   requestId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   qty?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  checked?: Prisma.SortOrder
+  note?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.RequestItemCountOrderByAggregateInput
   _avg?: Prisma.RequestItemAvgOrderByAggregateInput
   _max?: Prisma.RequestItemMaxOrderByAggregateInput
@@ -253,11 +286,17 @@ export type RequestItemScalarWhereWithAggregatesInput = {
   requestId?: Prisma.StringWithAggregatesFilter<"RequestItem"> | string
   itemId?: Prisma.StringWithAggregatesFilter<"RequestItem"> | string
   qty?: Prisma.IntWithAggregatesFilter<"RequestItem"> | number
+  serialNo?: Prisma.StringNullableWithAggregatesFilter<"RequestItem"> | string | null
+  checked?: Prisma.BoolWithAggregatesFilter<"RequestItem"> | boolean
+  note?: Prisma.StringNullableWithAggregatesFilter<"RequestItem"> | string | null
 }
 
 export type RequestItemCreateInput = {
   id?: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
   request: Prisma.RequestCreateNestedOneWithoutItemsInput
   item: Prisma.ItemCreateNestedOneWithoutRequestItemsInput
 }
@@ -267,11 +306,17 @@ export type RequestItemUncheckedCreateInput = {
   requestId: string
   itemId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   request?: Prisma.RequestUpdateOneRequiredWithoutItemsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutRequestItemsNestedInput
 }
@@ -281,6 +326,9 @@ export type RequestItemUncheckedUpdateInput = {
   requestId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemCreateManyInput = {
@@ -288,11 +336,17 @@ export type RequestItemCreateManyInput = {
   requestId: string
   itemId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemUncheckedUpdateManyInput = {
@@ -300,6 +354,9 @@ export type RequestItemUncheckedUpdateManyInput = {
   requestId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemListRelationFilter = {
@@ -317,6 +374,9 @@ export type RequestItemCountOrderByAggregateInput = {
   requestId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   qty?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  checked?: Prisma.SortOrder
+  note?: Prisma.SortOrder
 }
 
 export type RequestItemAvgOrderByAggregateInput = {
@@ -328,6 +388,9 @@ export type RequestItemMaxOrderByAggregateInput = {
   requestId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   qty?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  checked?: Prisma.SortOrder
+  note?: Prisma.SortOrder
 }
 
 export type RequestItemMinOrderByAggregateInput = {
@@ -335,6 +398,9 @@ export type RequestItemMinOrderByAggregateInput = {
   requestId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   qty?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  checked?: Prisma.SortOrder
+  note?: Prisma.SortOrder
 }
 
 export type RequestItemSumOrderByAggregateInput = {
@@ -428,6 +494,9 @@ export type RequestItemUncheckedUpdateManyWithoutRequestNestedInput = {
 export type RequestItemCreateWithoutItemInput = {
   id?: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
   request: Prisma.RequestCreateNestedOneWithoutItemsInput
 }
 
@@ -435,6 +504,9 @@ export type RequestItemUncheckedCreateWithoutItemInput = {
   id?: string
   requestId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemCreateOrConnectWithoutItemInput = {
@@ -471,11 +543,17 @@ export type RequestItemScalarWhereInput = {
   requestId?: Prisma.StringFilter<"RequestItem"> | string
   itemId?: Prisma.StringFilter<"RequestItem"> | string
   qty?: Prisma.IntFilter<"RequestItem"> | number
+  serialNo?: Prisma.StringNullableFilter<"RequestItem"> | string | null
+  checked?: Prisma.BoolFilter<"RequestItem"> | boolean
+  note?: Prisma.StringNullableFilter<"RequestItem"> | string | null
 }
 
 export type RequestItemCreateWithoutRequestInput = {
   id?: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
   item: Prisma.ItemCreateNestedOneWithoutRequestItemsInput
 }
 
@@ -483,6 +561,9 @@ export type RequestItemUncheckedCreateWithoutRequestInput = {
   id?: string
   itemId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemCreateOrConnectWithoutRequestInput = {
@@ -515,11 +596,17 @@ export type RequestItemCreateManyItemInput = {
   id?: string
   requestId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   request?: Prisma.RequestUpdateOneRequiredWithoutItemsNestedInput
 }
 
@@ -527,23 +614,35 @@ export type RequestItemUncheckedUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requestId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   requestId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemCreateManyRequestInput = {
   id?: string
   itemId: string
   qty: number
+  serialNo?: string | null
+  checked?: boolean
+  note?: string | null
 }
 
 export type RequestItemUpdateWithoutRequestInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   item?: Prisma.ItemUpdateOneRequiredWithoutRequestItemsNestedInput
 }
 
@@ -551,12 +650,18 @@ export type RequestItemUncheckedUpdateWithoutRequestInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RequestItemUncheckedUpdateManyWithoutRequestInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -566,6 +671,9 @@ export type RequestItemSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   requestId?: boolean
   itemId?: boolean
   qty?: boolean
+  serialNo?: boolean
+  checked?: boolean
+  note?: boolean
   request?: boolean | Prisma.RequestDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["requestItem"]>
@@ -575,6 +683,9 @@ export type RequestItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   requestId?: boolean
   itemId?: boolean
   qty?: boolean
+  serialNo?: boolean
+  checked?: boolean
+  note?: boolean
   request?: boolean | Prisma.RequestDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["requestItem"]>
@@ -584,6 +695,9 @@ export type RequestItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   requestId?: boolean
   itemId?: boolean
   qty?: boolean
+  serialNo?: boolean
+  checked?: boolean
+  note?: boolean
   request?: boolean | Prisma.RequestDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["requestItem"]>
@@ -593,9 +707,12 @@ export type RequestItemSelectScalar = {
   requestId?: boolean
   itemId?: boolean
   qty?: boolean
+  serialNo?: boolean
+  checked?: boolean
+  note?: boolean
 }
 
-export type RequestItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestId" | "itemId" | "qty", ExtArgs["result"]["requestItem"]>
+export type RequestItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestId" | "itemId" | "qty" | "serialNo" | "checked" | "note", ExtArgs["result"]["requestItem"]>
 export type RequestItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   request?: boolean | Prisma.RequestDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
@@ -620,6 +737,9 @@ export type $RequestItemPayload<ExtArgs extends runtime.Types.Extensions.Interna
     requestId: string
     itemId: string
     qty: number
+    serialNo: string | null
+    checked: boolean
+    note: string | null
   }, ExtArgs["result"]["requestItem"]>
   composites: {}
 }
@@ -1049,6 +1169,9 @@ export interface RequestItemFieldRefs {
   readonly requestId: Prisma.FieldRef<"RequestItem", 'String'>
   readonly itemId: Prisma.FieldRef<"RequestItem", 'String'>
   readonly qty: Prisma.FieldRef<"RequestItem", 'Int'>
+  readonly serialNo: Prisma.FieldRef<"RequestItem", 'String'>
+  readonly checked: Prisma.FieldRef<"RequestItem", 'Boolean'>
+  readonly note: Prisma.FieldRef<"RequestItem", 'String'>
 }
     
 

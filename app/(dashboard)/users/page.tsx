@@ -95,7 +95,14 @@ export default function UsersPage() {
               size="sm"
               onClick={() =>
                 downloadCsv("pengguna.csv", [
-                  ["No. Pengguna", "Nama", "Email", "Telepon", "Role", "Status"],
+                  [
+                    "No. Pengguna",
+                    "Nama",
+                    "Email",
+                    "Telepon",
+                    "Role",
+                    "Status",
+                  ],
                   ...users.map((user) => [
                     user.employeeNo ?? "",
                     user.name,
@@ -203,7 +210,7 @@ export default function UsersPage() {
             <TabsTrigger
               key={value}
               value={value}
-              className="data-[state=active]:bg-transparent data-[state=active]:text-foreground text-muted-foreground rounded-none border-0 border-b-2 border-transparent px-0 pb-2.5 text-[12.5px] data-[state=active]:border-foreground data-[state=active]:shadow-none"
+              className="data-[state=active]:text-foreground text-muted-foreground data-[state=active]:border-foreground rounded-none border-0 border-b-2 border-transparent px-0 pb-2.5 text-[12.5px] data-[state=active]:bg-transparent data-[state=active]:shadow-none"
             >
               {value === "ALL" ? "Semua" : value}
               <span className="bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-[10.5px]">
@@ -239,65 +246,124 @@ export default function UsersPage() {
         />
       </div>
 
-      <div className="bg-card border-border overflow-hidden rounded-xl border">
-        {isLoading ? (
+      {isLoading ? (
+        <div className="bg-card border-border overflow-hidden rounded-xl border">
           <PageSkeleton columns={5} rows={6} />
-        ) : filtered.length === 0 ? (
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="bg-card border-border overflow-hidden rounded-xl border">
           <EmptyState title="Tidak ada pengguna" />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead className="w-32">No. Pengguna</TableHead>
-                <TableHead>Nama</TableHead>
-                <TableHead className="w-28">Role</TableHead>
-                <TableHead className="w-40">Terakhir masuk</TableHead>
-                <TableHead className="w-28">Status</TableHead>
-                <TableHead className="w-24">Aksi</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell className="text-xs font-medium tabular-nums">
-                    {user.employeeNo ?? "—"}
-                  </TableCell>
-                  <TableCell>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2.5 md:hidden">
+            {filtered.map((user) => (
+              <div
+                key={user.id}
+                className="bg-card border-border flex flex-col gap-2.5 rounded-xl border p-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="text-xs font-medium">{user.name}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
+                    <p className="text-muted-foreground text-[11px] break-all">
                       {user.email}
                     </p>
+                  </div>
+                  <StatusBadge
+                    status={user.banned ? "REJECTED" : "SAFE"}
+                    label={user.banned ? "Nonaktif" : "Aktif"}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
                     <p className="text-muted-foreground text-[10.5px]">
-                      {user.phone ?? "WhatsApp belum diisi"}
+                      No. Pengguna
                     </p>
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={user.role === "ADMIN" ? "ISSUED" : "SAFE"}
-                      label={user.role}
-                      className="border-border bg-card text-foreground"
-                    />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {formatDateTime(user.createdAt)}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={user.banned ? "REJECTED" : "SAFE"}
-                      label={user.banned ? "Nonaktif" : "Aktif"}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Button asChild variant="outline" size="xs">
-                      <Link href={`/users/${user.id}`}>Kelola</Link>
-                    </Button>
-                  </TableCell>
+                    <p className="text-xs font-medium tabular-nums">
+                      {user.employeeNo ?? "—"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">Role</p>
+                    <p className="text-xs font-medium">{user.role}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Telepon
+                    </p>
+                    <p className="text-xs">{user.phone ?? "—"}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Terakhir masuk
+                    </p>
+                    <p className="text-xs">{formatDateTime(user.createdAt)}</p>
+                  </div>
+                </div>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="h-8 w-full"
+                >
+                  <Link href={`/users/${user.id}`}>Kelola</Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+          <div className="bg-card border-border hidden overflow-hidden rounded-xl border md:block">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/60">
+                  <TableHead>Pengguna</TableHead>
+                  <TableHead className="w-24">Status</TableHead>
+                  <TableHead className="hidden w-36 xl:table-cell">
+                    Terakhir masuk
+                  </TableHead>
+                  <TableHead className="w-20">Aksi</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </div>
+              </TableHeader>
+              <TableBody>
+                {filtered.map((user) => (
+                  <TableRow key={user.id}>
+                    <TableCell className="whitespace-normal">
+                      <div className="flex items-center gap-2">
+                        <p className="text-xs font-medium">{user.name}</p>
+                        <StatusBadge
+                          status={user.role === "ADMIN" ? "ISSUED" : "SAFE"}
+                          label={user.role}
+                          className="border-border bg-card text-foreground"
+                        />
+                      </div>
+                      <p className="text-muted-foreground text-[10.5px] break-all">
+                        {user.employeeNo ? `${user.employeeNo} · ` : ""}
+                        {user.email}
+                      </p>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {user.phone ?? "WhatsApp belum diisi"}
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge
+                        status={user.banned ? "REJECTED" : "SAFE"}
+                        label={user.banned ? "Nonaktif" : "Aktif"}
+                      />
+                    </TableCell>
+                    <TableCell className="text-muted-foreground hidden text-xs xl:table-cell">
+                      {formatDateTime(user.createdAt)}
+                    </TableCell>
+                    <TableCell>
+                      <Button asChild variant="outline" size="xs">
+                        <Link href={`/users/${user.id}`}>Kelola</Link>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
+      )}
 
       <p className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[11px]">
         Hanya Admin yang dapat menambah akun dan mengubah role. Setiap perubahan

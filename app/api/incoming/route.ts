@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { bad, guard } from "@/lib/authGuard";
 import { handlePrismaError } from "@/services/errorHandler";
 import { prisma } from "@/services/prisma";
+import { postLedger } from "@/services/stockLedger";
 
 const include = {
   supplier: true,
@@ -32,8 +33,15 @@ export async function POST(request: NextRequest) {
     if (!body.supplierId || rows.length === 0) {
       return bad("Supplier dan minimal satu item wajib diisi.");
     }
-    if (rows.some((row) => !row.itemId || Number(row.qty) <= 0)) {
-      return bad("Jumlah setiap item harus lebih dari nol.");
+    if (
+      rows.some(
+        (row) =>
+          !row.itemId ||
+          !Number.isInteger(Number(row.qty)) ||
+          Number(row.qty) <= 0,
+      )
+    ) {
+      return bad("Jumlah setiap item harus bilangan bulat lebih dari nol.");
     }
 
     const year = new Date().getFullYear();
@@ -75,12 +83,26 @@ export async function POST(request: NextRequest) {
         include,
       });
 
+      // Satu baris ledger per item; qty duplikat digabung supaya kunci unik aman.
+      const totals = new Map<string, number>();
       for (const row of rows) {
-        await tx.item.update({
-          where: { id: row.itemId },
-          data: { stockGudang: { increment: Number(row.qty) } },
-        });
+        totals.set(
+          row.itemId,
+          (totals.get(row.itemId) ?? 0) + Number(row.qty),
+        );
       }
+      await postLedger(
+        tx,
+        [...totals].map(([itemId, qty]) => ({
+          itemId,
+          holderId: null,
+          qty,
+          type: "INCOMING" as const,
+          occurredAt: created.receivedAt,
+          idempotencyKey: `INCOMING:${created.id}:${itemId}`,
+        })),
+        g.user.id,
+      );
 
       await tx.auditLog.create({
         data: {

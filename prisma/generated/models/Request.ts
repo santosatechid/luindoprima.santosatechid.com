@@ -33,6 +33,11 @@ export type RequestMinAggregateOutputType = {
   neededAt: Date | null
   estimatedDoneAt: Date | null
   note: string | null
+  method: string | null
+  letterNo: string | null
+  letterDate: Date | null
+  location: string | null
+  project: string | null
   status: string | null
   leaderId: string | null
   adminId: string | null
@@ -53,6 +58,11 @@ export type RequestMaxAggregateOutputType = {
   neededAt: Date | null
   estimatedDoneAt: Date | null
   note: string | null
+  method: string | null
+  letterNo: string | null
+  letterDate: Date | null
+  location: string | null
+  project: string | null
   status: string | null
   leaderId: string | null
   adminId: string | null
@@ -74,6 +84,11 @@ export type RequestCountAggregateOutputType = {
   estimatedDoneAt: number
   note: number
   personnel: number
+  method: number
+  letterNo: number
+  letterDate: number
+  location: number
+  project: number
   status: number
   leaderId: number
   adminId: number
@@ -96,6 +111,11 @@ export type RequestMinAggregateInputType = {
   neededAt?: true
   estimatedDoneAt?: true
   note?: true
+  method?: true
+  letterNo?: true
+  letterDate?: true
+  location?: true
+  project?: true
   status?: true
   leaderId?: true
   adminId?: true
@@ -116,6 +136,11 @@ export type RequestMaxAggregateInputType = {
   neededAt?: true
   estimatedDoneAt?: true
   note?: true
+  method?: true
+  letterNo?: true
+  letterDate?: true
+  location?: true
+  project?: true
   status?: true
   leaderId?: true
   adminId?: true
@@ -137,6 +162,11 @@ export type RequestCountAggregateInputType = {
   estimatedDoneAt?: true
   note?: true
   personnel?: true
+  method?: true
+  letterNo?: true
+  letterDate?: true
+  location?: true
+  project?: true
   status?: true
   leaderId?: true
   adminId?: true
@@ -231,6 +261,11 @@ export type RequestGroupByOutputType = {
   estimatedDoneAt: Date | null
   note: string | null
   personnel: runtime.JsonValue | null
+  method: string
+  letterNo: string | null
+  letterDate: Date | null
+  location: string | null
+  project: string | null
   status: string
   leaderId: string
   adminId: string | null
@@ -273,6 +308,11 @@ export type RequestWhereInput = {
   estimatedDoneAt?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
   note?: Prisma.StringNullableFilter<"Request"> | string | null
   personnel?: Prisma.JsonNullableFilter<"Request">
+  method?: Prisma.StringFilter<"Request"> | string
+  letterNo?: Prisma.StringNullableFilter<"Request"> | string | null
+  letterDate?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
+  location?: Prisma.StringNullableFilter<"Request"> | string | null
+  project?: Prisma.StringNullableFilter<"Request"> | string | null
   status?: Prisma.StringFilter<"Request"> | string
   leaderId?: Prisma.StringFilter<"Request"> | string
   adminId?: Prisma.StringNullableFilter<"Request"> | string | null
@@ -288,6 +328,8 @@ export type RequestWhereInput = {
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.RequestItemListRelationFilter
   delivery?: Prisma.XOR<Prisma.DeliveryNoteNullableScalarRelationFilter, Prisma.DeliveryNoteWhereInput> | null
+  crew?: Prisma.RequestPersonnelListRelationFilter
+  ledger?: Prisma.StockLedgerListRelationFilter
 }
 
 export type RequestOrderByWithRelationInput = {
@@ -300,6 +342,11 @@ export type RequestOrderByWithRelationInput = {
   estimatedDoneAt?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   personnel?: Prisma.SortOrderInput | Prisma.SortOrder
+  method?: Prisma.SortOrder
+  letterNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  letterDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  project?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   leaderId?: Prisma.SortOrder
   adminId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -315,11 +362,14 @@ export type RequestOrderByWithRelationInput = {
   customer?: Prisma.CustomerOrderByWithRelationInput
   items?: Prisma.RequestItemOrderByRelationAggregateInput
   delivery?: Prisma.DeliveryNoteOrderByWithRelationInput
+  crew?: Prisma.RequestPersonnelOrderByRelationAggregateInput
+  ledger?: Prisma.StockLedgerOrderByRelationAggregateInput
 }
 
 export type RequestWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   number?: string
+  letterNo?: string
   AND?: Prisma.RequestWhereInput | Prisma.RequestWhereInput[]
   OR?: Prisma.RequestWhereInput[]
   NOT?: Prisma.RequestWhereInput | Prisma.RequestWhereInput[]
@@ -330,6 +380,10 @@ export type RequestWhereUniqueInput = Prisma.AtLeast<{
   estimatedDoneAt?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
   note?: Prisma.StringNullableFilter<"Request"> | string | null
   personnel?: Prisma.JsonNullableFilter<"Request">
+  method?: Prisma.StringFilter<"Request"> | string
+  letterDate?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
+  location?: Prisma.StringNullableFilter<"Request"> | string | null
+  project?: Prisma.StringNullableFilter<"Request"> | string | null
   status?: Prisma.StringFilter<"Request"> | string
   leaderId?: Prisma.StringFilter<"Request"> | string
   adminId?: Prisma.StringNullableFilter<"Request"> | string | null
@@ -345,7 +399,9 @@ export type RequestWhereUniqueInput = Prisma.AtLeast<{
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   items?: Prisma.RequestItemListRelationFilter
   delivery?: Prisma.XOR<Prisma.DeliveryNoteNullableScalarRelationFilter, Prisma.DeliveryNoteWhereInput> | null
-}, "id" | "number">
+  crew?: Prisma.RequestPersonnelListRelationFilter
+  ledger?: Prisma.StockLedgerListRelationFilter
+}, "id" | "number" | "letterNo">
 
 export type RequestOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -357,6 +413,11 @@ export type RequestOrderByWithAggregationInput = {
   estimatedDoneAt?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   personnel?: Prisma.SortOrderInput | Prisma.SortOrder
+  method?: Prisma.SortOrder
+  letterNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  letterDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  project?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   leaderId?: Prisma.SortOrder
   adminId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -384,6 +445,11 @@ export type RequestScalarWhereWithAggregatesInput = {
   estimatedDoneAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Request"> | Date | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Request"> | string | null
   personnel?: Prisma.JsonNullableWithAggregatesFilter<"Request">
+  method?: Prisma.StringWithAggregatesFilter<"Request"> | string
+  letterNo?: Prisma.StringNullableWithAggregatesFilter<"Request"> | string | null
+  letterDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Request"> | Date | string | null
+  location?: Prisma.StringNullableWithAggregatesFilter<"Request"> | string | null
+  project?: Prisma.StringNullableWithAggregatesFilter<"Request"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Request"> | string
   leaderId?: Prisma.StringWithAggregatesFilter<"Request"> | string
   adminId?: Prisma.StringNullableWithAggregatesFilter<"Request"> | string | null
@@ -404,6 +470,11 @@ export type RequestCreateInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -416,6 +487,8 @@ export type RequestCreateInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateInput = {
@@ -428,6 +501,11 @@ export type RequestUncheckedCreateInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -439,6 +517,8 @@ export type RequestUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUpdateInput = {
@@ -450,6 +530,11 @@ export type RequestUpdateInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -462,6 +547,8 @@ export type RequestUpdateInput = {
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateInput = {
@@ -474,6 +561,11 @@ export type RequestUncheckedUpdateInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -485,6 +577,8 @@ export type RequestUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestCreateManyInput = {
@@ -497,6 +591,11 @@ export type RequestCreateManyInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -517,6 +616,11 @@ export type RequestUpdateManyMutationInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -535,6 +639,11 @@ export type RequestUncheckedUpdateManyInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -566,6 +675,11 @@ export type RequestCountOrderByAggregateInput = {
   estimatedDoneAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
   personnel?: Prisma.SortOrder
+  method?: Prisma.SortOrder
+  letterNo?: Prisma.SortOrder
+  letterDate?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  project?: Prisma.SortOrder
   status?: Prisma.SortOrder
   leaderId?: Prisma.SortOrder
   adminId?: Prisma.SortOrder
@@ -586,6 +700,11 @@ export type RequestMaxOrderByAggregateInput = {
   neededAt?: Prisma.SortOrder
   estimatedDoneAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  method?: Prisma.SortOrder
+  letterNo?: Prisma.SortOrder
+  letterDate?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  project?: Prisma.SortOrder
   status?: Prisma.SortOrder
   leaderId?: Prisma.SortOrder
   adminId?: Prisma.SortOrder
@@ -606,6 +725,11 @@ export type RequestMinOrderByAggregateInput = {
   neededAt?: Prisma.SortOrder
   estimatedDoneAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  method?: Prisma.SortOrder
+  letterNo?: Prisma.SortOrder
+  letterDate?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  project?: Prisma.SortOrder
   status?: Prisma.SortOrder
   leaderId?: Prisma.SortOrder
   adminId?: Prisma.SortOrder
@@ -620,6 +744,11 @@ export type RequestMinOrderByAggregateInput = {
 export type RequestScalarRelationFilter = {
   is?: Prisma.RequestWhereInput
   isNot?: Prisma.RequestWhereInput
+}
+
+export type RequestNullableScalarRelationFilter = {
+  is?: Prisma.RequestWhereInput | null
+  isNot?: Prisma.RequestWhereInput | null
 }
 
 export type RequestCreateNestedManyWithoutLeaderInput = {
@@ -818,6 +947,36 @@ export type RequestUpdateOneRequiredWithoutDeliveryNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RequestUpdateToOneWithWhereWithoutDeliveryInput, Prisma.RequestUpdateWithoutDeliveryInput>, Prisma.RequestUncheckedUpdateWithoutDeliveryInput>
 }
 
+export type RequestCreateNestedOneWithoutCrewInput = {
+  create?: Prisma.XOR<Prisma.RequestCreateWithoutCrewInput, Prisma.RequestUncheckedCreateWithoutCrewInput>
+  connectOrCreate?: Prisma.RequestCreateOrConnectWithoutCrewInput
+  connect?: Prisma.RequestWhereUniqueInput
+}
+
+export type RequestUpdateOneRequiredWithoutCrewNestedInput = {
+  create?: Prisma.XOR<Prisma.RequestCreateWithoutCrewInput, Prisma.RequestUncheckedCreateWithoutCrewInput>
+  connectOrCreate?: Prisma.RequestCreateOrConnectWithoutCrewInput
+  upsert?: Prisma.RequestUpsertWithoutCrewInput
+  connect?: Prisma.RequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RequestUpdateToOneWithWhereWithoutCrewInput, Prisma.RequestUpdateWithoutCrewInput>, Prisma.RequestUncheckedUpdateWithoutCrewInput>
+}
+
+export type RequestCreateNestedOneWithoutLedgerInput = {
+  create?: Prisma.XOR<Prisma.RequestCreateWithoutLedgerInput, Prisma.RequestUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.RequestCreateOrConnectWithoutLedgerInput
+  connect?: Prisma.RequestWhereUniqueInput
+}
+
+export type RequestUpdateOneWithoutLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.RequestCreateWithoutLedgerInput, Prisma.RequestUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.RequestCreateOrConnectWithoutLedgerInput
+  upsert?: Prisma.RequestUpsertWithoutLedgerInput
+  disconnect?: Prisma.RequestWhereInput | boolean
+  delete?: Prisma.RequestWhereInput | boolean
+  connect?: Prisma.RequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RequestUpdateToOneWithWhereWithoutLedgerInput, Prisma.RequestUpdateWithoutLedgerInput>, Prisma.RequestUncheckedUpdateWithoutLedgerInput>
+}
+
 export type RequestCreateWithoutLeaderInput = {
   id?: string
   number: string
@@ -827,6 +986,11 @@ export type RequestCreateWithoutLeaderInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -838,6 +1002,8 @@ export type RequestCreateWithoutLeaderInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutLeaderInput = {
@@ -850,6 +1016,11 @@ export type RequestUncheckedCreateWithoutLeaderInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminId?: string | null
   directorId?: string | null
@@ -860,6 +1031,8 @@ export type RequestUncheckedCreateWithoutLeaderInput = {
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutLeaderInput = {
@@ -881,6 +1054,11 @@ export type RequestCreateWithoutAdminInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -892,6 +1070,8 @@ export type RequestCreateWithoutAdminInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutAdminInput = {
@@ -904,6 +1084,11 @@ export type RequestUncheckedCreateWithoutAdminInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   directorId?: string | null
@@ -914,6 +1099,8 @@ export type RequestUncheckedCreateWithoutAdminInput = {
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutAdminInput = {
@@ -935,6 +1122,11 @@ export type RequestCreateWithoutDirectorInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -946,6 +1138,8 @@ export type RequestCreateWithoutDirectorInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutDirectorInput = {
@@ -958,6 +1152,11 @@ export type RequestUncheckedCreateWithoutDirectorInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -968,6 +1167,8 @@ export type RequestUncheckedCreateWithoutDirectorInput = {
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutDirectorInput = {
@@ -1009,6 +1210,11 @@ export type RequestScalarWhereInput = {
   estimatedDoneAt?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
   note?: Prisma.StringNullableFilter<"Request"> | string | null
   personnel?: Prisma.JsonNullableFilter<"Request">
+  method?: Prisma.StringFilter<"Request"> | string
+  letterNo?: Prisma.StringNullableFilter<"Request"> | string | null
+  letterDate?: Prisma.DateTimeNullableFilter<"Request"> | Date | string | null
+  location?: Prisma.StringNullableFilter<"Request"> | string | null
+  project?: Prisma.StringNullableFilter<"Request"> | string | null
   status?: Prisma.StringFilter<"Request"> | string
   leaderId?: Prisma.StringFilter<"Request"> | string
   adminId?: Prisma.StringNullableFilter<"Request"> | string | null
@@ -1061,6 +1267,11 @@ export type RequestCreateWithoutCustomerInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -1072,6 +1283,8 @@ export type RequestCreateWithoutCustomerInput = {
   director?: Prisma.UserCreateNestedOneWithoutDirectorRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutCustomerInput = {
@@ -1083,6 +1296,11 @@ export type RequestUncheckedCreateWithoutCustomerInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -1094,6 +1312,8 @@ export type RequestUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutCustomerInput = {
@@ -1131,6 +1351,11 @@ export type RequestCreateWithoutItemsInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -1142,6 +1367,8 @@ export type RequestCreateWithoutItemsInput = {
   director?: Prisma.UserCreateNestedOneWithoutDirectorRequestsInput
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutItemsInput = {
@@ -1154,6 +1381,11 @@ export type RequestUncheckedCreateWithoutItemsInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -1164,6 +1396,8 @@ export type RequestUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutItemsInput = {
@@ -1191,6 +1425,11 @@ export type RequestUpdateWithoutItemsInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1202,6 +1441,8 @@ export type RequestUpdateWithoutItemsInput = {
   director?: Prisma.UserUpdateOneWithoutDirectorRequestsNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutItemsInput = {
@@ -1214,6 +1455,11 @@ export type RequestUncheckedUpdateWithoutItemsInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1224,6 +1470,8 @@ export type RequestUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestCreateWithoutDeliveryInput = {
@@ -1235,6 +1483,11 @@ export type RequestCreateWithoutDeliveryInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminNote?: string | null
   directorNote?: string | null
@@ -1246,6 +1499,8 @@ export type RequestCreateWithoutDeliveryInput = {
   director?: Prisma.UserCreateNestedOneWithoutDirectorRequestsInput
   customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
   items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
 }
 
 export type RequestUncheckedCreateWithoutDeliveryInput = {
@@ -1258,6 +1513,11 @@ export type RequestUncheckedCreateWithoutDeliveryInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -1268,6 +1528,8 @@ export type RequestUncheckedCreateWithoutDeliveryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
 }
 
 export type RequestCreateOrConnectWithoutDeliveryInput = {
@@ -1295,6 +1557,11 @@ export type RequestUpdateWithoutDeliveryInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1306,6 +1573,8 @@ export type RequestUpdateWithoutDeliveryInput = {
   director?: Prisma.UserUpdateOneWithoutDirectorRequestsNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutDeliveryInput = {
@@ -1318,6 +1587,11 @@ export type RequestUncheckedUpdateWithoutDeliveryInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1328,6 +1602,272 @@ export type RequestUncheckedUpdateWithoutDeliveryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
+}
+
+export type RequestCreateWithoutCrewInput = {
+  id?: string
+  number: string
+  poNo: string
+  site: string
+  neededAt: Date | string
+  estimatedDoneAt?: Date | string | null
+  note?: string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
+  status?: string
+  adminNote?: string | null
+  directorNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leader: Prisma.UserCreateNestedOneWithoutRequestsInput
+  admin?: Prisma.UserCreateNestedOneWithoutAdminRequestsInput
+  director?: Prisma.UserCreateNestedOneWithoutDirectorRequestsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
+  items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
+  delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutRequestInput
+}
+
+export type RequestUncheckedCreateWithoutCrewInput = {
+  id?: string
+  number: string
+  poNo: string
+  site: string
+  customerId?: string | null
+  neededAt: Date | string
+  estimatedDoneAt?: Date | string | null
+  note?: string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
+  status?: string
+  leaderId: string
+  adminId?: string | null
+  directorId?: string | null
+  adminNote?: string | null
+  directorNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
+  delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutRequestInput
+}
+
+export type RequestCreateOrConnectWithoutCrewInput = {
+  where: Prisma.RequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.RequestCreateWithoutCrewInput, Prisma.RequestUncheckedCreateWithoutCrewInput>
+}
+
+export type RequestUpsertWithoutCrewInput = {
+  update: Prisma.XOR<Prisma.RequestUpdateWithoutCrewInput, Prisma.RequestUncheckedUpdateWithoutCrewInput>
+  create: Prisma.XOR<Prisma.RequestCreateWithoutCrewInput, Prisma.RequestUncheckedCreateWithoutCrewInput>
+  where?: Prisma.RequestWhereInput
+}
+
+export type RequestUpdateToOneWithWhereWithoutCrewInput = {
+  where?: Prisma.RequestWhereInput
+  data: Prisma.XOR<Prisma.RequestUpdateWithoutCrewInput, Prisma.RequestUncheckedUpdateWithoutCrewInput>
+}
+
+export type RequestUpdateWithoutCrewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  poNo?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  neededAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leader?: Prisma.UserUpdateOneRequiredWithoutRequestsNestedInput
+  admin?: Prisma.UserUpdateOneWithoutAdminRequestsNestedInput
+  director?: Prisma.UserUpdateOneWithoutDirectorRequestsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
+  items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
+  delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
+}
+
+export type RequestUncheckedUpdateWithoutCrewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  poNo?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neededAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  leaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
+  delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
+}
+
+export type RequestCreateWithoutLedgerInput = {
+  id?: string
+  number: string
+  poNo: string
+  site: string
+  neededAt: Date | string
+  estimatedDoneAt?: Date | string | null
+  note?: string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
+  status?: string
+  adminNote?: string | null
+  directorNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leader: Prisma.UserCreateNestedOneWithoutRequestsInput
+  admin?: Prisma.UserCreateNestedOneWithoutAdminRequestsInput
+  director?: Prisma.UserCreateNestedOneWithoutDirectorRequestsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutRequestsInput
+  items?: Prisma.RequestItemCreateNestedManyWithoutRequestInput
+  delivery?: Prisma.DeliveryNoteCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelCreateNestedManyWithoutRequestInput
+}
+
+export type RequestUncheckedCreateWithoutLedgerInput = {
+  id?: string
+  number: string
+  poNo: string
+  site: string
+  customerId?: string | null
+  neededAt: Date | string
+  estimatedDoneAt?: Date | string | null
+  note?: string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
+  status?: string
+  leaderId: string
+  adminId?: string | null
+  directorId?: string | null
+  adminNote?: string | null
+  directorNote?: string | null
+  decidedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.RequestItemUncheckedCreateNestedManyWithoutRequestInput
+  delivery?: Prisma.DeliveryNoteUncheckedCreateNestedOneWithoutRequestInput
+  crew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutRequestInput
+}
+
+export type RequestCreateOrConnectWithoutLedgerInput = {
+  where: Prisma.RequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.RequestCreateWithoutLedgerInput, Prisma.RequestUncheckedCreateWithoutLedgerInput>
+}
+
+export type RequestUpsertWithoutLedgerInput = {
+  update: Prisma.XOR<Prisma.RequestUpdateWithoutLedgerInput, Prisma.RequestUncheckedUpdateWithoutLedgerInput>
+  create: Prisma.XOR<Prisma.RequestCreateWithoutLedgerInput, Prisma.RequestUncheckedCreateWithoutLedgerInput>
+  where?: Prisma.RequestWhereInput
+}
+
+export type RequestUpdateToOneWithWhereWithoutLedgerInput = {
+  where?: Prisma.RequestWhereInput
+  data: Prisma.XOR<Prisma.RequestUpdateWithoutLedgerInput, Prisma.RequestUncheckedUpdateWithoutLedgerInput>
+}
+
+export type RequestUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  poNo?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  neededAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leader?: Prisma.UserUpdateOneRequiredWithoutRequestsNestedInput
+  admin?: Prisma.UserUpdateOneWithoutAdminRequestsNestedInput
+  director?: Prisma.UserUpdateOneWithoutDirectorRequestsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
+  items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
+  delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+}
+
+export type RequestUncheckedUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  poNo?: Prisma.StringFieldUpdateOperationsInput | string
+  site?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  neededAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  leaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
+  delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestCreateManyLeaderInput = {
@@ -1340,6 +1880,11 @@ export type RequestCreateManyLeaderInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   adminId?: string | null
   directorId?: string | null
@@ -1360,6 +1905,11 @@ export type RequestCreateManyAdminInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   directorId?: string | null
@@ -1380,6 +1930,11 @@ export type RequestCreateManyDirectorInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -1399,6 +1954,11 @@ export type RequestUpdateWithoutLeaderInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1410,6 +1970,8 @@ export type RequestUpdateWithoutLeaderInput = {
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutLeaderInput = {
@@ -1422,6 +1984,11 @@ export type RequestUncheckedUpdateWithoutLeaderInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1432,6 +1999,8 @@ export type RequestUncheckedUpdateWithoutLeaderInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateManyWithoutLeaderInput = {
@@ -1444,6 +2013,11 @@ export type RequestUncheckedUpdateManyWithoutLeaderInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1463,6 +2037,11 @@ export type RequestUpdateWithoutAdminInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1474,6 +2053,8 @@ export type RequestUpdateWithoutAdminInput = {
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutAdminInput = {
@@ -1486,6 +2067,11 @@ export type RequestUncheckedUpdateWithoutAdminInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1496,6 +2082,8 @@ export type RequestUncheckedUpdateWithoutAdminInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateManyWithoutAdminInput = {
@@ -1508,6 +2096,11 @@ export type RequestUncheckedUpdateManyWithoutAdminInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   directorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1527,6 +2120,11 @@ export type RequestUpdateWithoutDirectorInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1538,6 +2136,8 @@ export type RequestUpdateWithoutDirectorInput = {
   customer?: Prisma.CustomerUpdateOneWithoutRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutDirectorInput = {
@@ -1550,6 +2150,11 @@ export type RequestUncheckedUpdateWithoutDirectorInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1560,6 +2165,8 @@ export type RequestUncheckedUpdateWithoutDirectorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateManyWithoutDirectorInput = {
@@ -1572,6 +2179,11 @@ export type RequestUncheckedUpdateManyWithoutDirectorInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1591,6 +2203,11 @@ export type RequestCreateManyCustomerInput = {
   estimatedDoneAt?: Date | string | null
   note?: string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: string
+  letterNo?: string | null
+  letterDate?: Date | string | null
+  location?: string | null
+  project?: string | null
   status?: string
   leaderId: string
   adminId?: string | null
@@ -1611,6 +2228,11 @@ export type RequestUpdateWithoutCustomerInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   adminNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   directorNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1622,6 +2244,8 @@ export type RequestUpdateWithoutCustomerInput = {
   director?: Prisma.UserUpdateOneWithoutDirectorRequestsNestedInput
   items?: Prisma.RequestItemUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateWithoutCustomerInput = {
@@ -1633,6 +2257,11 @@ export type RequestUncheckedUpdateWithoutCustomerInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1644,6 +2273,8 @@ export type RequestUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.RequestItemUncheckedUpdateManyWithoutRequestNestedInput
   delivery?: Prisma.DeliveryNoteUncheckedUpdateOneWithoutRequestNestedInput
+  crew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutRequestNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutRequestNestedInput
 }
 
 export type RequestUncheckedUpdateManyWithoutCustomerInput = {
@@ -1655,6 +2286,11 @@ export type RequestUncheckedUpdateManyWithoutCustomerInput = {
   estimatedDoneAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   personnel?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  method?: Prisma.StringFieldUpdateOperationsInput | string
+  letterNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  project?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   leaderId?: Prisma.StringFieldUpdateOperationsInput | string
   adminId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1673,10 +2309,14 @@ export type RequestUncheckedUpdateManyWithoutCustomerInput = {
 
 export type RequestCountOutputType = {
   items: number
+  crew: number
+  ledger: number
 }
 
 export type RequestCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | RequestCountOutputTypeCountItemsArgs
+  crew?: boolean | RequestCountOutputTypeCountCrewArgs
+  ledger?: boolean | RequestCountOutputTypeCountLedgerArgs
 }
 
 /**
@@ -1696,6 +2336,20 @@ export type RequestCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.RequestItemWhereInput
 }
 
+/**
+ * RequestCountOutputType without action
+ */
+export type RequestCountOutputTypeCountCrewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestPersonnelWhereInput
+}
+
+/**
+ * RequestCountOutputType without action
+ */
+export type RequestCountOutputTypeCountLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
 
 export type RequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1707,6 +2361,11 @@ export type RequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   estimatedDoneAt?: boolean
   note?: boolean
   personnel?: boolean
+  method?: boolean
+  letterNo?: boolean
+  letterDate?: boolean
+  location?: boolean
+  project?: boolean
   status?: boolean
   leaderId?: boolean
   adminId?: boolean
@@ -1722,6 +2381,8 @@ export type RequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   customer?: boolean | Prisma.Request$customerArgs<ExtArgs>
   items?: boolean | Prisma.Request$itemsArgs<ExtArgs>
   delivery?: boolean | Prisma.Request$deliveryArgs<ExtArgs>
+  crew?: boolean | Prisma.Request$crewArgs<ExtArgs>
+  ledger?: boolean | Prisma.Request$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.RequestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["request"]>
 
@@ -1735,6 +2396,11 @@ export type RequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   estimatedDoneAt?: boolean
   note?: boolean
   personnel?: boolean
+  method?: boolean
+  letterNo?: boolean
+  letterDate?: boolean
+  location?: boolean
+  project?: boolean
   status?: boolean
   leaderId?: boolean
   adminId?: boolean
@@ -1760,6 +2426,11 @@ export type RequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   estimatedDoneAt?: boolean
   note?: boolean
   personnel?: boolean
+  method?: boolean
+  letterNo?: boolean
+  letterDate?: boolean
+  location?: boolean
+  project?: boolean
   status?: boolean
   leaderId?: boolean
   adminId?: boolean
@@ -1785,6 +2456,11 @@ export type RequestSelectScalar = {
   estimatedDoneAt?: boolean
   note?: boolean
   personnel?: boolean
+  method?: boolean
+  letterNo?: boolean
+  letterDate?: boolean
+  location?: boolean
+  project?: boolean
   status?: boolean
   leaderId?: boolean
   adminId?: boolean
@@ -1796,7 +2472,7 @@ export type RequestSelectScalar = {
   updatedAt?: boolean
 }
 
-export type RequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "poNo" | "site" | "customerId" | "neededAt" | "estimatedDoneAt" | "note" | "personnel" | "status" | "leaderId" | "adminId" | "directorId" | "adminNote" | "directorNote" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["request"]>
+export type RequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "poNo" | "site" | "customerId" | "neededAt" | "estimatedDoneAt" | "note" | "personnel" | "method" | "letterNo" | "letterDate" | "location" | "project" | "status" | "leaderId" | "adminId" | "directorId" | "adminNote" | "directorNote" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["request"]>
 export type RequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   leader?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   admin?: boolean | Prisma.Request$adminArgs<ExtArgs>
@@ -1804,6 +2480,8 @@ export type RequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   customer?: boolean | Prisma.Request$customerArgs<ExtArgs>
   items?: boolean | Prisma.Request$itemsArgs<ExtArgs>
   delivery?: boolean | Prisma.Request$deliveryArgs<ExtArgs>
+  crew?: boolean | Prisma.Request$crewArgs<ExtArgs>
+  ledger?: boolean | Prisma.Request$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.RequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1828,6 +2506,8 @@ export type $RequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     customer: Prisma.$CustomerPayload<ExtArgs> | null
     items: Prisma.$RequestItemPayload<ExtArgs>[]
     delivery: Prisma.$DeliveryNotePayload<ExtArgs> | null
+    crew: Prisma.$RequestPersonnelPayload<ExtArgs>[]
+    ledger: Prisma.$StockLedgerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1842,6 +2522,11 @@ export type $RequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      * Snapshot personel surat tugas: [{ name, position }]
      */
     personnel: runtime.JsonValue | null
+    method: string
+    letterNo: string | null
+    letterDate: Date | null
+    location: string | null
+    project: string | null
     status: string
     leaderId: string
     adminId: string | null
@@ -2251,6 +2936,8 @@ export interface Prisma__RequestClient<T, Null = never, ExtArgs extends runtime.
   customer<T extends Prisma.Request$customerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Request$customerArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Request$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Request$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   delivery<T extends Prisma.Request$deliveryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Request$deliveryArgs<ExtArgs>>): Prisma.Prisma__DeliveryNoteClient<runtime.Types.Result.GetResult<Prisma.$DeliveryNotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  crew<T extends Prisma.Request$crewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Request$crewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestPersonnelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledger<T extends Prisma.Request$ledgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Request$ledgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2289,6 +2976,11 @@ export interface RequestFieldRefs {
   readonly estimatedDoneAt: Prisma.FieldRef<"Request", 'DateTime'>
   readonly note: Prisma.FieldRef<"Request", 'String'>
   readonly personnel: Prisma.FieldRef<"Request", 'Json'>
+  readonly method: Prisma.FieldRef<"Request", 'String'>
+  readonly letterNo: Prisma.FieldRef<"Request", 'String'>
+  readonly letterDate: Prisma.FieldRef<"Request", 'DateTime'>
+  readonly location: Prisma.FieldRef<"Request", 'String'>
+  readonly project: Prisma.FieldRef<"Request", 'String'>
   readonly status: Prisma.FieldRef<"Request", 'String'>
   readonly leaderId: Prisma.FieldRef<"Request", 'String'>
   readonly adminId: Prisma.FieldRef<"Request", 'String'>
@@ -2796,6 +3488,54 @@ export type Request$deliveryArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.DeliveryNoteInclude<ExtArgs> | null
   where?: Prisma.DeliveryNoteWhereInput
+}
+
+/**
+ * Request.crew
+ */
+export type Request$crewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestPersonnel
+   */
+  select?: Prisma.RequestPersonnelSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestPersonnel
+   */
+  omit?: Prisma.RequestPersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestPersonnelInclude<ExtArgs> | null
+  where?: Prisma.RequestPersonnelWhereInput
+  orderBy?: Prisma.RequestPersonnelOrderByWithRelationInput | Prisma.RequestPersonnelOrderByWithRelationInput[]
+  cursor?: Prisma.RequestPersonnelWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestPersonnelScalarFieldEnum | Prisma.RequestPersonnelScalarFieldEnum[]
+}
+
+/**
+ * Request.ledger
+ */
+export type Request$ledgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
 }
 
 /**

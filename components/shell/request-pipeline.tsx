@@ -75,14 +75,15 @@ export function RequestPipeline({ pipeline }: { pipeline: Pipeline }) {
   const total = stages.reduce((sum, stage) => sum + stage.value, 0);
   const active = stages.slice(0, -1);
   const busiest = Math.max(...active.map((stage) => stage.value));
-  const busiestIndex = busiest > 0 ? active.findIndex((s) => s.value === busiest) : -1;
+  const busiestIndex =
+    busiest > 0 ? active.findIndex((s) => s.value === busiest) : -1;
 
   return (
     <section aria-labelledby="request-pipeline-title" className="relative">
       <CrossMark className="-top-1.5 -left-1.5" />
       <CrossMark className="-top-1.5 -right-1.5" />
       <CrossMark className="-bottom-1.5 -left-1.5" />
-      <CrossMark className="-bottom-1.5 -right-1.5" />
+      <CrossMark className="-right-1.5 -bottom-1.5" />
 
       <div className="border-navy-border bg-navy overflow-hidden rounded-xl border">
         <div className="border-navy-border flex items-center justify-between gap-3 border-b px-5 py-3">
@@ -108,91 +109,84 @@ export function RequestPipeline({ pipeline }: { pipeline: Pipeline }) {
           </Link>
         </div>
 
-        <div
-          tabIndex={0}
-          aria-label="Alur request, geser ke samping untuk melihat semua tahap"
-          className="focus-visible:outline-ring overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
+        <ol
+          aria-label="Alur request dari pengajuan sampai selesai"
+          className="bg-navy-border grid grid-cols-2 gap-px md:grid-cols-5"
         >
-          <ol className="divide-navy-border grid min-w-[860px] grid-cols-5 divide-x">
-            {stages.map((stage, index) => {
-              const percent = total
-                ? Math.round((stage.value / total) * 100)
-                : 0;
-              const done = stage.key === "completed";
-              const isBusiest = index === busiestIndex;
+          {stages.map((stage, index) => {
+            const percent = total ? Math.round((stage.value / total) * 100) : 0;
+            const done = stage.key === "completed";
+            const isBusiest = index === busiestIndex;
 
-              return (
-                <li
-                  key={stage.key}
-                  className="flex min-w-0 flex-col gap-5 p-5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="border-navy-border flex size-9 shrink-0 items-center justify-center rounded-md border bg-white/[0.04]">
-                      <stage.icon
-                        className="text-navy-accent size-[15px]"
-                        strokeWidth={1.75}
-                      />
+            return (
+              <li
+                key={stage.key}
+                className="bg-navy flex min-w-0 flex-col gap-3.5 p-3.5 last:col-span-2 md:gap-5 md:p-5 md:last:col-span-1"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="border-navy-border flex size-9 shrink-0 items-center justify-center rounded-md border bg-white/[0.04]">
+                    <stage.icon
+                      className="text-navy-accent size-[15px]"
+                      strokeWidth={1.75}
+                    />
+                  </span>
+                  {isBusiest ? (
+                    <span className="border-navy-border text-navy-muted rounded-full border px-2 py-0.5 text-[10px] leading-4">
+                      Terbanyak
                     </span>
-                    {isBusiest ? (
-                      <span className="border-navy-border text-navy-muted rounded-full border px-2 py-0.5 text-[10px] leading-4">
-                        Terbanyak
-                      </span>
-                    ) : null}
-                  </div>
+                  ) : null}
+                </div>
 
-                  <div>
-                    <p className="text-navy-foreground text-[13px] font-semibold tracking-[-0.1px]">
-                      {stage.label}
-                    </p>
-                    <p className="text-navy-muted mt-1 text-[11px] leading-[1.45]">
-                      {stage.hint}
-                    </p>
-                  </div>
+                <div>
+                  <p className="text-navy-foreground text-[12.5px] font-semibold tracking-[-0.1px] md:text-[13px]">
+                    {stage.label}
+                  </p>
+                  <p className="text-navy-muted mt-1 hidden text-[11px] leading-[1.45] md:block">
+                    {stage.hint}
+                  </p>
+                </div>
 
-                  <div className="mt-auto flex flex-col gap-2">
-                    <p className="text-navy-muted flex items-center gap-1.5 text-[10.5px]">
-                      <span
-                        className={cn(
-                          "size-1.5 rounded-full",
-                          stage.value > 0
-                            ? "bg-navy-accent"
-                            : "bg-navy-muted/40",
-                        )}
-                      />
-                      {done
-                        ? stage.value > 0
-                          ? "Selesai"
-                          : "Belum ada"
-                        : stage.value > 0
-                          ? "Dalam proses"
-                          : "Kosong"}
-                    </p>
-                    <p className="flex items-baseline gap-1.5">
-                      <span className="text-navy-foreground text-[27px] leading-none font-medium tracking-[-0.6px] tabular-nums">
-                        {stage.value}
-                      </span>
-                      <span className="text-navy-muted text-[10.5px]">
-                        request
-                      </span>
-                    </p>
+                <div className="mt-auto flex flex-col gap-2">
+                  <p className="text-navy-muted flex items-center gap-1.5 text-[10.5px]">
+                    <span
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        stage.value > 0 ? "bg-navy-accent" : "bg-navy-muted/40",
+                      )}
+                    />
+                    {done
+                      ? stage.value > 0
+                        ? "Selesai"
+                        : "Belum ada"
+                      : stage.value > 0
+                        ? "Dalam proses"
+                        : "Kosong"}
+                  </p>
+                  <p className="flex items-baseline gap-1.5">
+                    <span className="text-navy-foreground text-[22px] leading-none font-medium tracking-[-0.6px] tabular-nums md:text-[27px]">
+                      {stage.value}
+                    </span>
+                    <span className="text-navy-muted text-[10.5px]">
+                      request
+                    </span>
+                  </p>
+                  <div
+                    aria-hidden
+                    className="h-[3px] w-full overflow-hidden rounded-full bg-white/10"
+                  >
                     <div
-                      aria-hidden
-                      className="h-[3px] w-full overflow-hidden rounded-full bg-white/10"
-                    >
-                      <div
-                        className="bg-navy-accent h-full rounded-full"
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-                    <p className="text-navy-muted text-[10px] tabular-nums">
-                      {percent}% dari alur
-                    </p>
+                      className="bg-navy-accent h-full rounded-full"
+                      style={{ width: `${percent}%` }}
+                    />
                   </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+                  <p className="text-navy-muted text-[10px] tabular-nums">
+                    {percent}% dari alur
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

@@ -33,6 +33,7 @@ import {
   usePersonnel,
   useUpdatePersonnel,
 } from "@/hooks/inventory/usePersonnel";
+import { formatDateTime } from "@/lib/format";
 import { authClient } from "@/services/auth/authClients";
 import type { Personnel } from "@/types/inventory";
 
@@ -151,8 +152,8 @@ export default function PersonnelPage() {
         />
       </div>
 
-      <div className="bg-card border-border overflow-hidden rounded-xl border">
-        {filtered.length === 0 ? (
+      {filtered.length === 0 ? (
+        <div className="bg-card border-border overflow-hidden rounded-xl border">
           <EmptyState
             title={
               rows.length === 0 ? "Roster masih kosong" : "Tidak ada hasil"
@@ -163,93 +164,203 @@ export default function PersonnelPage() {
                 : "Ubah kata kunci atau filter status."
             }
           />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead>Nama</TableHead>
-                <TableHead className="w-56">Jabatan</TableHead>
-                <TableHead className="w-28">Status</TableHead>
-                <TableHead className="w-40">Aksi</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((person) => (
-                <TableRow key={person.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-2.5">
-                      <span className="bg-interactive-surface text-accent-foreground flex size-7 items-center justify-center rounded-full text-[10px] font-semibold">
-                        {person.name
-                          .split(" ")
-                          .map((part) => part[0])
-                          .join("")
-                          .slice(0, 2)
-                          .toUpperCase()}
-                      </span>
-                      <span className="text-xs font-medium">{person.name}</span>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2.5 md:hidden">
+            {filtered.map((person) => (
+              <div
+                key={person.id}
+                className="bg-card border-border flex flex-col gap-2.5 rounded-xl border p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="bg-interactive-surface text-accent-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold">
+                      {person.name
+                        .split(" ")
+                        .map((part) => part[0])
+                        .join("")
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-medium">
+                        {person.name}
+                      </p>
+                      <p className="text-muted-foreground text-[11px]">
+                        {person.position}
+                      </p>
                     </div>
-                  </TableCell>
-                  <TableCell className="text-xs">{person.position}</TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={person.isActive ? "SAFE" : "DRAFT"}
-                      label={person.isActive ? "Aktif" : "Nonaktif"}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    {isAdmin ? (
-                      <div className="flex items-center gap-1.5">
-                        <Button
-                          variant="outline"
-                          size="xs"
-                          onClick={() => openEdit(person)}
-                        >
-                          <Pencil />
-                          Ubah
-                        </Button>
-                        {person.isActive ? (
-                          <Button
-                            variant="ghost"
-                            size="xs"
-                            disabled={deactivatePersonnel.isPending}
-                            onClick={async () => {
-                              await deactivatePersonnel.mutateAsync(person.id);
-                              toast.success(`${person.name} dinonaktifkan.`);
-                            }}
-                          >
-                            Nonaktifkan
-                          </Button>
-                        ) : (
-                          <Button
-                            variant="ghost"
-                            size="xs"
-                            disabled={updatePersonnel.isPending}
-                            onClick={async () => {
-                              await updatePersonnel.mutateAsync({
-                                id: person.id,
-                                name: person.name,
-                                position: person.position,
-                                isActive: true,
-                              });
-                              toast.success(`${person.name} diaktifkan lagi.`);
-                            }}
-                          >
-                            Aktifkan
-                          </Button>
-                        )}
-                      </div>
+                  </div>
+                  <StatusBadge
+                    status={person.isActive ? "SAFE" : "DRAFT"}
+                    label={person.isActive ? "Aktif" : "Nonaktif"}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Jabatan
+                    </p>
+                    <p className="text-xs">{person.position}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Ditambahkan
+                    </p>
+                    <p className="text-xs">
+                      {formatDateTime(person.createdAt)}
+                    </p>
+                  </div>
+                </div>
+                {isAdmin ? (
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-8 flex-1"
+                      onClick={() => openEdit(person)}
+                    >
+                      <Pencil />
+                      Ubah
+                    </Button>
+                    {person.isActive ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 flex-1"
+                        disabled={deactivatePersonnel.isPending}
+                        onClick={async () => {
+                          await deactivatePersonnel.mutateAsync(person.id);
+                          toast.success(`${person.name} dinonaktifkan.`);
+                        }}
+                      >
+                        Nonaktifkan
+                      </Button>
                     ) : (
-                      <span className="text-muted-foreground text-[10.5px]">
-                        Hanya Admin
-                      </span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 flex-1"
+                        disabled={updatePersonnel.isPending}
+                        onClick={async () => {
+                          await updatePersonnel.mutateAsync({
+                            id: person.id,
+                            name: person.name,
+                            position: person.position,
+                            isActive: true,
+                          });
+                          toast.success(`${person.name} diaktifkan lagi.`);
+                        }}
+                      >
+                        Aktifkan
+                      </Button>
                     )}
-                  </TableCell>
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground text-[10.5px]">
+                    Hanya Admin
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="bg-card border-border hidden overflow-hidden rounded-xl border md:block">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/60">
+                  <TableHead>Nama</TableHead>
+                  <TableHead className="w-24">Status</TableHead>
+                  <TableHead className="w-44">Aksi</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </div>
+              </TableHeader>
+              <TableBody>
+                {filtered.map((person) => (
+                  <TableRow key={person.id}>
+                    <TableCell className="whitespace-normal">
+                      <div className="flex items-center gap-2.5">
+                        <span className="bg-interactive-surface text-accent-foreground flex size-7 items-center justify-center rounded-full text-[10px] font-semibold">
+                          {person.name
+                            .split(" ")
+                            .map((part) => part[0])
+                            .join("")
+                            .slice(0, 2)
+                            .toUpperCase()}
+                        </span>
+                        <span className="text-xs font-medium">
+                          {person.name}
+                        </span>
+                      </div>
+                      <p className="text-muted-foreground mt-0.5 text-[10.5px]">
+                        {person.position} · Ditambahkan{" "}
+                        {formatDateTime(person.createdAt)}
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge
+                        status={person.isActive ? "SAFE" : "DRAFT"}
+                        label={person.isActive ? "Aktif" : "Nonaktif"}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      {isAdmin ? (
+                        <div className="flex items-center gap-1.5">
+                          <Button
+                            variant="outline"
+                            size="xs"
+                            onClick={() => openEdit(person)}
+                          >
+                            <Pencil />
+                            Ubah
+                          </Button>
+                          {person.isActive ? (
+                            <Button
+                              variant="ghost"
+                              size="xs"
+                              disabled={deactivatePersonnel.isPending}
+                              onClick={async () => {
+                                await deactivatePersonnel.mutateAsync(
+                                  person.id,
+                                );
+                                toast.success(`${person.name} dinonaktifkan.`);
+                              }}
+                            >
+                              Nonaktifkan
+                            </Button>
+                          ) : (
+                            <Button
+                              variant="ghost"
+                              size="xs"
+                              disabled={updatePersonnel.isPending}
+                              onClick={async () => {
+                                await updatePersonnel.mutateAsync({
+                                  id: person.id,
+                                  name: person.name,
+                                  position: person.position,
+                                  isActive: true,
+                                });
+                                toast.success(
+                                  `${person.name} diaktifkan lagi.`,
+                                );
+                              }}
+                            >
+                              Aktifkan
+                            </Button>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-muted-foreground text-[10.5px]">
+                          Hanya Admin
+                        </span>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
+      )}
 
       <p className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[11.5px]">
         Personel yang dinonaktifkan hilang dari pilihan Leader, tetapi surat

@@ -5,9 +5,14 @@ import { notifyRoles, notifyUser } from "@/services/notifications";
 import { handlePrismaError } from "@/services/errorHandler";
 import { prisma } from "@/services/prisma";
 import {
-  formatItems,
-  renderNotification,
-} from "@/services/whatsapp/templates";
+  InsufficientStockError,
+  postLedger,
+  type LedgerLeg,
+} from "@/services/stockLedger";
+import { formatItems, renderNotification } from "@/services/whatsapp/templates";
+
+const ACTIVITY_ORDER = ["RT", "PT", "FIN", "MPT", "UT", "OTHER"];
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const include = {
   deliveryNote: {
@@ -75,7 +80,13 @@ export async function POST(request: NextRequest) {
 
     const note = await prisma.deliveryNote.findUnique({
       where: { id: body.deliveryNoteId },
-      include: { items: true, request: true, turnover: true },
+      include: {
+        items: true,
+        request: {
+          include: { crew: { select: { personnelId: true } } },
+        },
+        turnover: true,
+      },
     });
     if (!note) return bad("Surat jalan tidak ditemukan.", 404);
     if (note.request.leaderId !== g.user.id) {
@@ -98,24 +109,238 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const created = await prisma.turnover.create({
-      data: {
-        deliveryNoteId: note.id,
-        submittedById: g.user.id,
-        status: "SUBMITTED",
-        submittedAt: new Date(),
-        note: body.note || null,
-        items: {
-          create: rows.map((row) => ({
-            itemId: row.itemId,
-            brought: Number(row.brought),
-            used: Number(row.used),
-            returned: Number(row.returned),
-            damaged: Number(row.damaged),
-          })),
+    const rawActivities: unknown[] = Array.isArray(body.activities)
+      ? body.activities
+      : [];
+    const today = new Date().toISOString().slice(0, 10);
+    const requestStart = note.request.createdAt.toISOString().slice(0, 10);
+
+    const leaderPersonnel = await prisma.personnel.findFirst({
+      where: { userId: note.request.leaderId },
+      select: { id: true },
+    });
+    const allowedPersonnel = new Set<string>();
+    if (leaderPersonnel) allowedPersonnel.add(leaderPersonnel.id);
+    for (const crew of note.request.crew) {
+      if (crew.personnelId) allowedPersonnel.add(crew.personnelId);
+    }
+
+    const customerByDate = new Map<string, string>();
+    const activityLines: {
+      dateText: string;
+      date: Date;
+      customerId: string;
+      activities: string[];
+      personnelIds: string[];
+      note: string | null;
+    }[] = [];
+
+    for (const raw of rawActivities) {
+      if (!raw || typeof raw !== "object") {
+        return bad("Rincian aktivitas tidak valid.");
+      }
+      const dateText = String("date" in raw ? raw.date : "").slice(0, 10);
+      if (!DATE_RE.test(dateText)) {
+        return bad("Tanggal aktivitas tidak valid.");
+      }
+      if (dateText < requestStart) {
+        return bad("Tanggal aktivitas tidak boleh sebelum request dibuat.");
+      }
+      if (dateText > today) {
+        return bad("Tanggal aktivitas tidak boleh di masa depan.");
+      }
+      const date = new Date(`${dateText}T00:00:00.000Z`);
+      if (Number.isNaN(date.getTime())) {
+        return bad("Tanggal aktivitas tidak valid.");
+      }
+
+      const customerId = String(
+        "customerId" in raw ? (raw.customerId ?? "") : "",
+      ).trim();
+      if (!customerId) {
+        return bad("Pelanggan aktivitas wajib diisi.");
+      }
+      const previousCustomer = customerByDate.get(dateText);
+      if (previousCustomer && previousCustomer !== customerId) {
+        return bad(
+          `Tanggal ${dateText} tidak boleh memakai pelanggan berbeda.`,
+        );
+      }
+      customerByDate.set(dateText, customerId);
+
+      const rawAct = "activities" in raw && Array.isArray(raw.activities)
+        ? raw.activities
+        : [];
+      const activities: string[] = [];
+      for (const value of rawAct) {
+        const token = String(value);
+        if (!ACTIVITY_ORDER.includes(token)) {
+          return bad("Aktivitas harus RT, PT, FIN, MPT, UT, atau OTHER.");
+        }
+        if (!activities.includes(token)) activities.push(token);
+      }
+      if (activities.length === 0) {
+        return bad("Pilih minimal satu aktivitas per tanggal.");
+      }
+
+      const rawPersonnel =
+        "personnelIds" in raw && Array.isArray(raw.personnelIds)
+          ? raw.personnelIds
+          : [];
+      const personnelIds = [
+        ...new Set(rawPersonnel.map((value) => String(value)).filter(Boolean)),
+      ];
+      if (personnelIds.length === 0) {
+        return bad("Pilih minimal satu personel per tanggal.");
+      }
+      for (const personnelId of personnelIds) {
+        if (!allowedPersonnel.has(personnelId)) {
+          return bad(
+            "Ada personel di luar tim surat tugas pada rincian aktivitas.",
+            403,
+          );
+        }
+      }
+
+      const noteValue =
+        "note" in raw && raw.note !== null && raw.note !== undefined
+          ? String(raw.note).trim()
+          : "";
+      activityLines.push({
+        dateText,
+        date,
+        customerId,
+        activities,
+        personnelIds,
+        note: noteValue || null,
+      });
+    }
+
+    const customerIds = [...new Set(activityLines.map((row) => row.customerId))];
+    if (customerIds.length > 0) {
+      const found = await prisma.customer.count({
+        where: { id: { in: customerIds } },
+      });
+      if (found !== customerIds.length) {
+        return bad("Ada pelanggan pada aktivitas yang tidak ditemukan.");
+      }
+    }
+
+    if (activityLines.length > 0) {
+      const keys = new Map<
+        string,
+        { personnelId: string; year: number; month: number }
+      >();
+      for (const line of activityLines) {
+        const year = Number(line.dateText.slice(0, 4));
+        const month = Number(line.dateText.slice(5, 7));
+        for (const personnelId of line.personnelIds) {
+          keys.set(`${personnelId}:${year}:${month}`, {
+            personnelId,
+            year,
+            month,
+          });
+        }
+      }
+      const existing = await prisma.timesheet.findMany({
+        where: { OR: [...keys.values()] },
+        select: { status: true },
+      });
+      if (existing.some((row) => row.status !== "DRAFT")) {
+        return bad(
+          "Timesheet personel pada periode ini sudah dikunci (bukan draft).",
+          409,
+        );
+      }
+    }
+
+    const created = await prisma.$transaction(async (tx) => {
+      const turnover = await tx.turnover.create({
+        data: {
+          deliveryNoteId: note.id,
+          submittedById: g.user.id,
+          status: "SUBMITTED",
+          submittedAt: new Date(),
+          note: body.note || null,
+          items: {
+            create: rows.map((row) => ({
+              itemId: row.itemId,
+              brought: Number(row.brought),
+              used: Number(row.used),
+              returned: Number(row.returned),
+              damaged: Number(row.damaged),
+            })),
+          },
         },
-      },
-      include,
+        include,
+      });
+
+      for (const line of activityLines) {
+        const year = Number(line.dateText.slice(0, 4));
+        const month = Number(line.dateText.slice(5, 7));
+        for (const personnelId of line.personnelIds) {
+          const timesheet = await tx.timesheet.upsert({
+            where: {
+              personnelId_year_month: { personnelId, year, month },
+            },
+            update: {},
+            create: {
+              personnelId,
+              year,
+              month,
+              status: "DRAFT",
+              createdById: g.user.id,
+            },
+            select: { id: true },
+          });
+
+          const current = await tx.timesheetEntry.findUnique({
+            where: {
+              timesheetId_date: { timesheetId: timesheet.id, date: line.date },
+            },
+            select: { activities: true, note: true },
+          });
+          const mergedActivities = ACTIVITY_ORDER.filter(
+            (activity) =>
+              line.activities.includes(activity) ||
+              (current?.activities.includes(activity) ?? false),
+          );
+          const noteParts = new Set<string>();
+          for (const value of [current?.note, line.note]) {
+            if (!value) continue;
+            for (const part of value.split(" · ")) {
+              const trimmed = part.trim();
+              if (trimmed) noteParts.add(trimmed);
+            }
+          }
+          const mergedNote =
+            noteParts.size > 0 ? [...noteParts].join(" · ") : null;
+
+          await tx.timesheetEntry.upsert({
+            where: {
+              timesheetId_date: { timesheetId: timesheet.id, date: line.date },
+            },
+            update: {
+              customerId: line.customerId,
+              activities: mergedActivities,
+              turnoverId: turnover.id,
+              leaderId: note.request.leaderId,
+              note: mergedNote,
+            },
+            create: {
+              timesheetId: timesheet.id,
+              date: line.date,
+              customerId: line.customerId,
+              activities: mergedActivities,
+              turnoverId: turnover.id,
+              leaderId: note.request.leaderId,
+              note: mergedNote,
+            },
+          });
+        }
+      }
+
+      return turnover;
     });
 
     await notifyRoles(["ADMIN"], {
@@ -152,7 +377,9 @@ export async function PATCH(request: NextRequest) {
       include: {
         items: true,
         deliveryNote: {
-          include: { request: { select: { id: true, leaderId: true } } },
+          include: {
+            request: { select: { id: true, leaderId: true, customerId: true } },
+          },
         },
       },
     });
@@ -161,22 +388,59 @@ export async function PATCH(request: NextRequest) {
       return bad("Turnover ini tidak menunggu verifikasi.");
     }
 
+    const occurredAt = new Date();
+    const leaderId = turnover.deliveryNote.request.leaderId;
+    const shared = {
+      occurredAt,
+      customerId: turnover.deliveryNote.request.customerId,
+      requestId: turnover.deliveryNote.requestId,
+      deliveryNoteId: turnover.deliveryNoteId,
+      turnoverId: turnover.id,
+    };
+
     const verified = await prisma.$transaction(async (tx) => {
+      const legs: LedgerLeg[] = [];
       for (const row of turnover.items) {
-        const item = await tx.item.findUnique({ where: { id: row.itemId } });
-        if (!item) throw new Error("Item tidak ditemukan.");
-        const keluar = row.used + row.damaged;
-        if (item.stockOperasional < keluar) {
-          throw new Error(`Stok operasional ${item.name} tidak cukup.`);
+        if (row.used > 0) {
+          legs.push({
+            ...shared,
+            itemId: row.itemId,
+            holderId: leaderId,
+            qty: -row.used,
+            type: "USAGE",
+            idempotencyKey: `USAGE:${turnover.id}:${row.itemId}`,
+          });
         }
-        await tx.item.update({
-          where: { id: row.itemId },
-          data: {
-            stockOperasional: { decrement: keluar },
-            stockGudang: { increment: row.returned },
-          },
-        });
+        if (row.damaged > 0) {
+          legs.push({
+            ...shared,
+            itemId: row.itemId,
+            holderId: leaderId,
+            qty: -row.damaged,
+            type: "DAMAGE",
+            idempotencyKey: `DAMAGE:${turnover.id}:${row.itemId}`,
+          });
+        }
+        if (row.returned > 0) {
+          legs.push({
+            ...shared,
+            itemId: row.itemId,
+            holderId: leaderId,
+            qty: -row.returned,
+            type: "RETURN",
+            idempotencyKey: `RETURN:${turnover.id}:${row.itemId}:leader`,
+          });
+          legs.push({
+            ...shared,
+            itemId: row.itemId,
+            holderId: null,
+            qty: row.returned,
+            type: "RETURN",
+            idempotencyKey: `RETURN:${turnover.id}:${row.itemId}:gudang`,
+          });
+        }
       }
+      await postLedger(tx, legs, g.user.id);
 
       await tx.deliveryNote.update({
         where: { id: turnover.deliveryNoteId },
@@ -223,6 +487,9 @@ export async function PATCH(request: NextRequest) {
 
     return NextResponse.json(verified);
   } catch (error) {
+    if (error instanceof InsufficientStockError) {
+      return bad(error.message, 409);
+    }
     return handlePrismaError(error);
   }
 }

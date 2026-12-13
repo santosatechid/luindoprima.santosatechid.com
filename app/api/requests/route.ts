@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { bad, guard } from "@/lib/authGuard";
+import type { Prisma } from "@/prisma/generated/client";
 import { notifyRoles, notifyUser } from "@/services/notifications";
 import { handlePrismaError } from "@/services/errorHandler";
 import { prisma } from "@/services/prisma";
@@ -17,8 +18,44 @@ const include = {
   director: { select: { name: true } },
   customer: { select: { id: true, code: true, name: true, company: true } },
   items: { include: { item: true } },
+  crew: {
+    select: {
+      id: true,
+      personnelId: true,
+      name: true,
+      position: true,
+      note: true,
+    },
+  },
   delivery: { select: { id: true, number: true, status: true } },
 } as const;
+
+const METHOD_ITEMS: Record<string, string[]> = {
+  RT: ["RT", "OTHER"],
+  NDT: ["UT", "PT", "MT", "OTHER"],
+};
+
+/**
+ * Nomor surat: {seq3}/ST-LP/{method}/{year}. Mulai dari urutan nomor request
+ * lalu naik sampai ketemu nomor yang belum dipakai.
+ */
+async function nextLetterNo(
+  tx: Prisma.TransactionClient,
+  method: string,
+  number: string,
+) {
+  const year = new Date().getFullYear();
+  const base = Number(number.match(/(\d+)$/)?.[1] ?? 1);
+  for (let attempt = 0; attempt < 1000; attempt += 1) {
+    const candidate = `${String(base + attempt).padStart(3, "0")}/ST-LP/${method}/${year}`;
+    const taken = await tx.request.findUnique({
+      where: { letterNo: candidate },
+      select: { id: true },
+    });
+    if (!taken) return { letterNo: candidate, letterDate: new Date() };
+  }
+  throw new Error("Gagal membuat nomor surat unik.");
+}
 
 export async function GET() {
   const g = await guard();
@@ -39,7 +76,12 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const items: { itemId: string; qty: number }[] = body.items ?? [];
+    const method = body.method === "NDT" ? "NDT" : "RT";
+    if (body.method && !["RT", "NDT"].includes(body.method)) {
+      return bad("Metode pekerjaan harus RT atau NDT.");
+    }
+    const items: { itemId: string; qty: number; serialNo?: string }[] =
+      body.items ?? [];
 
     if (
       !body.poNo ||
@@ -52,21 +94,45 @@ export async function POST(request: NextRequest) {
         "Nomor PO, pelanggan, site, tanggal dibutuhkan, dan item wajib diisi.",
       );
     }
-    if (items.some((row) => !row.itemId || Number(row.qty) <= 0)) {
-      return bad("Jumlah setiap item harus lebih dari nol.");
+    if (
+      items.some(
+        (row) => !row.itemId || !Number.isInteger(Number(row.qty)) || Number(row.qty) <= 0,
+      )
+    ) {
+      return bad("Jumlah setiap item harus bilangan bulat lebih dari nol.");
     }
 
-    const rawPersonnel: { name?: unknown; position?: unknown }[] =
-      Array.isArray(body.personnel) ? body.personnel : [];
+    const rawPersonnel: {
+      personnelId?: unknown;
+      name?: unknown;
+      position?: unknown;
+      note?: unknown;
+    }[] = Array.isArray(body.personnel) ? body.personnel : [];
     const personnel = rawPersonnel.map((row) => ({
+      personnelId: row?.personnelId ? String(row.personnelId) : null,
       name: String(row?.name ?? "").trim(),
       position: String(row?.position ?? "").trim(),
+      note: row?.note ? String(row.note).trim() : null,
     }));
     if (personnel.length === 0) {
       return bad("Pilih minimal satu personel untuk surat tugas.");
     }
+    if (personnel.length > 25) {
+      return bad("Maksimal 25 personel dalam satu surat tugas.");
+    }
     if (personnel.some((row) => !row.name || !row.position)) {
       return bad("Nama dan jabatan setiap personel wajib diisi.");
+    }
+    const crewIds = [
+      ...new Set(personnel.map((row) => row.personnelId).filter(Boolean)),
+    ] as string[];
+    if (crewIds.length > 0) {
+      const found = await prisma.personnel.count({
+        where: { id: { in: crewIds } },
+      });
+      if (found !== crewIds.length) {
+        return bad("Ada personel yang tidak ditemukan di roster.");
+      }
     }
 
     const customer = await prisma.customer.findFirst({
@@ -86,6 +152,9 @@ export async function POST(request: NextRequest) {
         id: true,
         name: true,
         unit: true,
+        method: true,
+        kind: true,
+        expireAt: true,
         isActive: true,
         stockGudang: true,
         onRequest: true,
@@ -94,10 +163,26 @@ export async function POST(request: NextRequest) {
     if (stock.length !== needed.size) {
       return bad("Ada item yang tidak ditemukan.");
     }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const allowedMethods = METHOD_ITEMS[method];
     for (const item of stock) {
       const qty = needed.get(item.id) ?? 0;
       const available = item.stockGudang - item.onRequest;
       if (!item.isActive) return bad(`${item.name} sedang nonaktif.`);
+      const itemMethod = item.method ?? "OTHER";
+      if (!allowedMethods.includes(itemMethod)) {
+        return bad(
+          `${item.name} (${itemMethod}) tidak dapat dipakai pada pekerjaan ${method}.`,
+        );
+      }
+      if (
+        item.kind === "EQUIPMENT" &&
+        item.expireAt &&
+        new Date(item.expireAt) < today
+      ) {
+        return bad(`${item.name} sudah kedaluwarsa (${item.expireAt.toISOString().slice(0, 10)}).`);
+      }
       if (qty > available) {
         return bad(
           `Stok ${item.name} tidak cukup. Tersedia ${available} ${item.unit}, diminta ${qty} ${item.unit}.`,
@@ -123,12 +208,28 @@ export async function POST(request: NextRequest) {
             ? new Date(body.estimatedDoneAt)
             : null,
           note: body.note || null,
-          personnel,
+          method,
+          location: body.location?.trim() || null,
+          project: body.project?.trim() || null,
+          personnel: personnel.map((row) => ({
+            name: row.name,
+            position: row.position,
+            ...(row.note ? { note: row.note } : {}),
+          })),
           leaderId: g.user.id,
+          crew: {
+            create: personnel.map((row) => ({
+              personnelId: row.personnelId,
+              name: row.name,
+              position: row.position,
+              note: row.note,
+            })),
+          },
           items: {
             create: items.map((row) => ({
               itemId: row.itemId,
               qty: Number(row.qty),
+              serialNo: row.serialNo?.trim() || null,
             })),
           },
         },
@@ -292,7 +393,15 @@ export async function PATCH(request: NextRequest) {
           })),
         );
       }
-      return tx.request.update({ where: { id }, data, include });
+      const approval =
+        g.user.role === "ADMIN" && action === "approve"
+          ? await nextLetterNo(tx, row.method, row.number)
+          : null;
+      return tx.request.update({
+        where: { id },
+        data: approval ? { ...data, ...approval } : data,
+        include,
+      });
     });
 
     if (g.user.role === "DIREKTUR") {

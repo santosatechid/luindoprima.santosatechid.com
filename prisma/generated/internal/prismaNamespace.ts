@@ -415,7 +415,11 @@ export const ModelName = {
   Turnover: 'Turnover',
   TurnoverItem: 'TurnoverItem',
   Notification: 'Notification',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  RequestPersonnel: 'RequestPersonnel',
+  Timesheet: 'Timesheet',
+  TimesheetEntry: 'TimesheetEntry',
+  StockLedger: 'StockLedger'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "customer" | "personnel" | "supplier" | "itemCategory" | "item" | "incoming" | "incomingItem" | "request" | "requestItem" | "deliveryNote" | "deliveryNoteItem" | "turnover" | "turnoverItem" | "notification" | "auditLog"
+    modelProps: "user" | "session" | "account" | "verification" | "customer" | "personnel" | "supplier" | "itemCategory" | "item" | "incoming" | "incomingItem" | "request" | "requestItem" | "deliveryNote" | "deliveryNoteItem" | "turnover" | "turnoverItem" | "notification" | "auditLog" | "requestPersonnel" | "timesheet" | "timesheetEntry" | "stockLedger"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1845,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RequestPersonnel: {
+      payload: Prisma.$RequestPersonnelPayload<ExtArgs>
+      fields: Prisma.RequestPersonnelFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RequestPersonnelFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RequestPersonnelFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        findFirst: {
+          args: Prisma.RequestPersonnelFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RequestPersonnelFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        findMany: {
+          args: Prisma.RequestPersonnelFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>[]
+        }
+        create: {
+          args: Prisma.RequestPersonnelCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        createMany: {
+          args: Prisma.RequestPersonnelCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RequestPersonnelCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>[]
+        }
+        delete: {
+          args: Prisma.RequestPersonnelDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        update: {
+          args: Prisma.RequestPersonnelUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        deleteMany: {
+          args: Prisma.RequestPersonnelDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RequestPersonnelUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RequestPersonnelUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>[]
+        }
+        upsert: {
+          args: Prisma.RequestPersonnelUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestPersonnelPayload>
+        }
+        aggregate: {
+          args: Prisma.RequestPersonnelAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRequestPersonnel>
+        }
+        groupBy: {
+          args: Prisma.RequestPersonnelGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestPersonnelGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RequestPersonnelCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RequestPersonnelCountAggregateOutputType> | number
+        }
+      }
+    }
+    Timesheet: {
+      payload: Prisma.$TimesheetPayload<ExtArgs>
+      fields: Prisma.TimesheetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TimesheetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>[]
+        }
+        delete: {
+          args: Prisma.TimesheetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        update: {
+          args: Prisma.TimesheetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TimesheetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>[]
+        }
+        upsert: {
+          args: Prisma.TimesheetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheet>
+        }
+        groupBy: {
+          args: Prisma.TimesheetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetCountAggregateOutputType> | number
+        }
+      }
+    }
+    TimesheetEntry: {
+      payload: Prisma.$TimesheetEntryPayload<ExtArgs>
+      fields: Prisma.TimesheetEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TimesheetEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.TimesheetEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        update: {
+          args: Prisma.TimesheetEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TimesheetEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.TimesheetEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetEntry>
+        }
+        groupBy: {
+          args: Prisma.TimesheetEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    StockLedger: {
+      payload: Prisma.$StockLedgerPayload<ExtArgs>
+      fields: Prisma.StockLedgerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockLedgerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockLedgerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        findFirst: {
+          args: Prisma.StockLedgerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockLedgerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        findMany: {
+          args: Prisma.StockLedgerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>[]
+        }
+        create: {
+          args: Prisma.StockLedgerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        createMany: {
+          args: Prisma.StockLedgerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockLedgerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>[]
+        }
+        delete: {
+          args: Prisma.StockLedgerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        update: {
+          args: Prisma.StockLedgerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockLedgerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockLedgerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockLedgerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockLedgerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerPayload>
+        }
+        aggregate: {
+          args: Prisma.StockLedgerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockLedger>
+        }
+        groupBy: {
+          args: Prisma.StockLedgerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockLedgerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockLedgerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockLedgerCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1966,8 +2266,10 @@ export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typ
 
 export const PersonnelScalarFieldEnum = {
   id: 'id',
+  userId: 'userId',
   name: 'name',
   position: 'position',
+  level: 'level',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2013,12 +2315,16 @@ export const ItemScalarFieldEnum = {
   categoryId: 'categoryId',
   brand: 'brand',
   size: 'size',
+  serialNo: 'serialNo',
+  expireAt: 'expireAt',
   unit: 'unit',
   stockGudang: 'stockGudang',
   stockOperasional: 'stockOperasional',
   onRequest: 'onRequest',
   minStock: 'minStock',
   supplierId: 'supplierId',
+  kind: 'kind',
+  method: 'method',
   isActive: 'isActive',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
@@ -2062,6 +2368,11 @@ export const RequestScalarFieldEnum = {
   estimatedDoneAt: 'estimatedDoneAt',
   note: 'note',
   personnel: 'personnel',
+  method: 'method',
+  letterNo: 'letterNo',
+  letterDate: 'letterDate',
+  location: 'location',
+  project: 'project',
   status: 'status',
   leaderId: 'leaderId',
   adminId: 'adminId',
@@ -2080,7 +2391,10 @@ export const RequestItemScalarFieldEnum = {
   id: 'id',
   requestId: 'requestId',
   itemId: 'itemId',
-  qty: 'qty'
+  qty: 'qty',
+  serialNo: 'serialNo',
+  checked: 'checked',
+  note: 'note'
 } as const
 
 export type RequestItemScalarFieldEnum = (typeof RequestItemScalarFieldEnum)[keyof typeof RequestItemScalarFieldEnum]
@@ -2171,6 +2485,72 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const RequestPersonnelScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  personnelId: 'personnelId',
+  name: 'name',
+  position: 'position',
+  note: 'note'
+} as const
+
+export type RequestPersonnelScalarFieldEnum = (typeof RequestPersonnelScalarFieldEnum)[keyof typeof RequestPersonnelScalarFieldEnum]
+
+
+export const TimesheetScalarFieldEnum = {
+  id: 'id',
+  personnelId: 'personnelId',
+  year: 'year',
+  month: 'month',
+  status: 'status',
+  note: 'note',
+  submittedAt: 'submittedAt',
+  checkedById: 'checkedById',
+  checkedAt: 'checkedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetScalarFieldEnum = (typeof TimesheetScalarFieldEnum)[keyof typeof TimesheetScalarFieldEnum]
+
+
+export const TimesheetEntryScalarFieldEnum = {
+  id: 'id',
+  timesheetId: 'timesheetId',
+  date: 'date',
+  customerId: 'customerId',
+  activities: 'activities',
+  note: 'note',
+  turnoverId: 'turnoverId',
+  leaderId: 'leaderId'
+} as const
+
+export type TimesheetEntryScalarFieldEnum = (typeof TimesheetEntryScalarFieldEnum)[keyof typeof TimesheetEntryScalarFieldEnum]
+
+
+export const StockLedgerScalarFieldEnum = {
+  id: 'id',
+  occurredAt: 'occurredAt',
+  type: 'type',
+  qty: 'qty',
+  itemId: 'itemId',
+  holderId: 'holderId',
+  customerId: 'customerId',
+  requestId: 'requestId',
+  deliveryNoteId: 'deliveryNoteId',
+  turnoverId: 'turnoverId',
+  idempotencyKey: 'idempotencyKey',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type StockLedgerScalarFieldEnum = (typeof StockLedgerScalarFieldEnum)[keyof typeof StockLedgerScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2466,6 +2846,10 @@ export type GlobalOmitConfig = {
   turnoverItem?: Prisma.TurnoverItemOmit
   notification?: Prisma.NotificationOmit
   auditLog?: Prisma.AuditLogOmit
+  requestPersonnel?: Prisma.RequestPersonnelOmit
+  timesheet?: Prisma.TimesheetOmit
+  timesheetEntry?: Prisma.TimesheetEntryOmit
+  stockLedger?: Prisma.StockLedgerOmit
 }
 
 /* Types for Logging */

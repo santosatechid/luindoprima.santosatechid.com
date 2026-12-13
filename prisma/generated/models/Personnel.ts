@@ -26,8 +26,10 @@ export type AggregatePersonnel = {
 
 export type PersonnelMinAggregateOutputType = {
   id: string | null
+  userId: string | null
   name: string | null
   position: string | null
+  level: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -35,8 +37,10 @@ export type PersonnelMinAggregateOutputType = {
 
 export type PersonnelMaxAggregateOutputType = {
   id: string | null
+  userId: string | null
   name: string | null
   position: string | null
+  level: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -44,8 +48,10 @@ export type PersonnelMaxAggregateOutputType = {
 
 export type PersonnelCountAggregateOutputType = {
   id: number
+  userId: number
   name: number
   position: number
+  level: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -55,8 +61,10 @@ export type PersonnelCountAggregateOutputType = {
 
 export type PersonnelMinAggregateInputType = {
   id?: true
+  userId?: true
   name?: true
   position?: true
+  level?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -64,8 +72,10 @@ export type PersonnelMinAggregateInputType = {
 
 export type PersonnelMaxAggregateInputType = {
   id?: true
+  userId?: true
   name?: true
   position?: true
+  level?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -73,8 +83,10 @@ export type PersonnelMaxAggregateInputType = {
 
 export type PersonnelCountAggregateInputType = {
   id?: true
+  userId?: true
   name?: true
   position?: true
+  level?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -155,8 +167,10 @@ export type PersonnelGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type PersonnelGroupByOutputType = {
   id: string
+  userId: string | null
   name: string
   position: string
+  level: string | null
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -185,38 +199,55 @@ export type PersonnelWhereInput = {
   OR?: Prisma.PersonnelWhereInput[]
   NOT?: Prisma.PersonnelWhereInput | Prisma.PersonnelWhereInput[]
   id?: Prisma.StringFilter<"Personnel"> | string
+  userId?: Prisma.StringNullableFilter<"Personnel"> | string | null
   name?: Prisma.StringFilter<"Personnel"> | string
   position?: Prisma.StringFilter<"Personnel"> | string
+  level?: Prisma.StringNullableFilter<"Personnel"> | string | null
   isActive?: Prisma.BoolFilter<"Personnel"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Personnel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Personnel"> | Date | string
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  requestCrew?: Prisma.RequestPersonnelListRelationFilter
+  timesheets?: Prisma.TimesheetListRelationFilter
 }
 
 export type PersonnelOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  level?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  requestCrew?: Prisma.RequestPersonnelOrderByRelationAggregateInput
+  timesheets?: Prisma.TimesheetOrderByRelationAggregateInput
 }
 
 export type PersonnelWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId?: string
   AND?: Prisma.PersonnelWhereInput | Prisma.PersonnelWhereInput[]
   OR?: Prisma.PersonnelWhereInput[]
   NOT?: Prisma.PersonnelWhereInput | Prisma.PersonnelWhereInput[]
   name?: Prisma.StringFilter<"Personnel"> | string
   position?: Prisma.StringFilter<"Personnel"> | string
+  level?: Prisma.StringNullableFilter<"Personnel"> | string | null
   isActive?: Prisma.BoolFilter<"Personnel"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Personnel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Personnel"> | Date | string
-}, "id">
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  requestCrew?: Prisma.RequestPersonnelListRelationFilter
+  timesheets?: Prisma.TimesheetListRelationFilter
+}, "id" | "userId">
 
 export type PersonnelOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  level?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -230,8 +261,10 @@ export type PersonnelScalarWhereWithAggregatesInput = {
   OR?: Prisma.PersonnelScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PersonnelScalarWhereWithAggregatesInput | Prisma.PersonnelScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Personnel"> | string
+  userId?: Prisma.StringNullableWithAggregatesFilter<"Personnel"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"Personnel"> | string
   position?: Prisma.StringWithAggregatesFilter<"Personnel"> | string
+  level?: Prisma.StringNullableWithAggregatesFilter<"Personnel"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Personnel"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Personnel"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Personnel"> | Date | string
@@ -241,42 +274,60 @@ export type PersonnelCreateInput = {
   id?: string
   name: string
   position: string
+  level?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutPersonnelInput
+  requestCrew?: Prisma.RequestPersonnelCreateNestedManyWithoutPersonnelInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUncheckedCreateInput = {
   id?: string
+  userId?: string | null
   name: string
   position: string
+  level?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutPersonnelInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutPersonnelInput
 }
 
 export type PersonnelUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutPersonnelNestedInput
+  requestCrew?: Prisma.RequestPersonnelUpdateManyWithoutPersonnelNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutPersonnelNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutPersonnelNestedInput
 }
 
 export type PersonnelCreateManyInput = {
   id?: string
+  userId?: string | null
   name: string
   position: string
+  level?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -286,6 +337,7 @@ export type PersonnelUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -293,17 +345,26 @@ export type PersonnelUpdateManyMutationInput = {
 
 export type PersonnelUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type PersonnelNullableScalarRelationFilter = {
+  is?: Prisma.PersonnelWhereInput | null
+  isNot?: Prisma.PersonnelWhereInput | null
+}
+
 export type PersonnelCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -311,8 +372,10 @@ export type PersonnelCountOrderByAggregateInput = {
 
 export type PersonnelMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -320,60 +383,391 @@ export type PersonnelMaxOrderByAggregateInput = {
 
 export type PersonnelMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
+export type PersonnelScalarRelationFilter = {
+  is?: Prisma.PersonnelWhereInput
+  isNot?: Prisma.PersonnelWhereInput
+}
+
+export type PersonnelCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutUserInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+}
+
+export type PersonnelUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutUserInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+}
+
+export type PersonnelUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutUserInput
+  upsert?: Prisma.PersonnelUpsertWithoutUserInput
+  disconnect?: Prisma.PersonnelWhereInput | boolean
+  delete?: Prisma.PersonnelWhereInput | boolean
+  connect?: Prisma.PersonnelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutUserInput, Prisma.PersonnelUpdateWithoutUserInput>, Prisma.PersonnelUncheckedUpdateWithoutUserInput>
+}
+
+export type PersonnelUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutUserInput
+  upsert?: Prisma.PersonnelUpsertWithoutUserInput
+  disconnect?: Prisma.PersonnelWhereInput | boolean
+  delete?: Prisma.PersonnelWhereInput | boolean
+  connect?: Prisma.PersonnelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutUserInput, Prisma.PersonnelUpdateWithoutUserInput>, Prisma.PersonnelUncheckedUpdateWithoutUserInput>
+}
+
+export type PersonnelCreateNestedOneWithoutRequestCrewInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutRequestCrewInput, Prisma.PersonnelUncheckedCreateWithoutRequestCrewInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutRequestCrewInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+}
+
+export type PersonnelUpdateOneWithoutRequestCrewNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutRequestCrewInput, Prisma.PersonnelUncheckedCreateWithoutRequestCrewInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutRequestCrewInput
+  upsert?: Prisma.PersonnelUpsertWithoutRequestCrewInput
+  disconnect?: Prisma.PersonnelWhereInput | boolean
+  delete?: Prisma.PersonnelWhereInput | boolean
+  connect?: Prisma.PersonnelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutRequestCrewInput, Prisma.PersonnelUpdateWithoutRequestCrewInput>, Prisma.PersonnelUncheckedUpdateWithoutRequestCrewInput>
+}
+
+export type PersonnelCreateNestedOneWithoutTimesheetsInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutTimesheetsInput, Prisma.PersonnelUncheckedCreateWithoutTimesheetsInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutTimesheetsInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+}
+
+export type PersonnelUpdateOneRequiredWithoutTimesheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonnelCreateWithoutTimesheetsInput, Prisma.PersonnelUncheckedCreateWithoutTimesheetsInput>
+  connectOrCreate?: Prisma.PersonnelCreateOrConnectWithoutTimesheetsInput
+  upsert?: Prisma.PersonnelUpsertWithoutTimesheetsInput
+  connect?: Prisma.PersonnelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonnelUpdateToOneWithWhereWithoutTimesheetsInput, Prisma.PersonnelUpdateWithoutTimesheetsInput>, Prisma.PersonnelUncheckedUpdateWithoutTimesheetsInput>
+}
+
+export type PersonnelCreateWithoutUserInput = {
+  id?: string
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestCrew?: Prisma.RequestPersonnelCreateNestedManyWithoutPersonnelInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelUncheckedCreateWithoutUserInput = {
+  id?: string
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutPersonnelInput
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelCreateOrConnectWithoutUserInput = {
+  where: Prisma.PersonnelWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+}
+
+export type PersonnelUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.PersonnelUpdateWithoutUserInput, Prisma.PersonnelUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutUserInput, Prisma.PersonnelUncheckedCreateWithoutUserInput>
+  where?: Prisma.PersonnelWhereInput
+}
+
+export type PersonnelUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.PersonnelWhereInput
+  data: Prisma.XOR<Prisma.PersonnelUpdateWithoutUserInput, Prisma.PersonnelUncheckedUpdateWithoutUserInput>
+}
+
+export type PersonnelUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestCrew?: Prisma.RequestPersonnelUpdateManyWithoutPersonnelNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutPersonnelNestedInput
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelCreateWithoutRequestCrewInput = {
+  id?: string
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutPersonnelInput
+  timesheets?: Prisma.TimesheetCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelUncheckedCreateWithoutRequestCrewInput = {
+  id?: string
+  userId?: string | null
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  timesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelCreateOrConnectWithoutRequestCrewInput = {
+  where: Prisma.PersonnelWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutRequestCrewInput, Prisma.PersonnelUncheckedCreateWithoutRequestCrewInput>
+}
+
+export type PersonnelUpsertWithoutRequestCrewInput = {
+  update: Prisma.XOR<Prisma.PersonnelUpdateWithoutRequestCrewInput, Prisma.PersonnelUncheckedUpdateWithoutRequestCrewInput>
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutRequestCrewInput, Prisma.PersonnelUncheckedCreateWithoutRequestCrewInput>
+  where?: Prisma.PersonnelWhereInput
+}
+
+export type PersonnelUpdateToOneWithWhereWithoutRequestCrewInput = {
+  where?: Prisma.PersonnelWhereInput
+  data: Prisma.XOR<Prisma.PersonnelUpdateWithoutRequestCrewInput, Prisma.PersonnelUncheckedUpdateWithoutRequestCrewInput>
+}
+
+export type PersonnelUpdateWithoutRequestCrewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutPersonnelNestedInput
+  timesheets?: Prisma.TimesheetUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelUncheckedUpdateWithoutRequestCrewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelCreateWithoutTimesheetsInput = {
+  id?: string
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutPersonnelInput
+  requestCrew?: Prisma.RequestPersonnelCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelUncheckedCreateWithoutTimesheetsInput = {
+  id?: string
+  userId?: string | null
+  name: string
+  position: string
+  level?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedCreateNestedManyWithoutPersonnelInput
+}
+
+export type PersonnelCreateOrConnectWithoutTimesheetsInput = {
+  where: Prisma.PersonnelWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutTimesheetsInput, Prisma.PersonnelUncheckedCreateWithoutTimesheetsInput>
+}
+
+export type PersonnelUpsertWithoutTimesheetsInput = {
+  update: Prisma.XOR<Prisma.PersonnelUpdateWithoutTimesheetsInput, Prisma.PersonnelUncheckedUpdateWithoutTimesheetsInput>
+  create: Prisma.XOR<Prisma.PersonnelCreateWithoutTimesheetsInput, Prisma.PersonnelUncheckedCreateWithoutTimesheetsInput>
+  where?: Prisma.PersonnelWhereInput
+}
+
+export type PersonnelUpdateToOneWithWhereWithoutTimesheetsInput = {
+  where?: Prisma.PersonnelWhereInput
+  data: Prisma.XOR<Prisma.PersonnelUpdateWithoutTimesheetsInput, Prisma.PersonnelUncheckedUpdateWithoutTimesheetsInput>
+}
+
+export type PersonnelUpdateWithoutTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutPersonnelNestedInput
+  requestCrew?: Prisma.RequestPersonnelUpdateManyWithoutPersonnelNestedInput
+}
+
+export type PersonnelUncheckedUpdateWithoutTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestCrew?: Prisma.RequestPersonnelUncheckedUpdateManyWithoutPersonnelNestedInput
+}
+
+
+/**
+ * Count Type PersonnelCountOutputType
+ */
+
+export type PersonnelCountOutputType = {
+  requestCrew: number
+  timesheets: number
+}
+
+export type PersonnelCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  requestCrew?: boolean | PersonnelCountOutputTypeCountRequestCrewArgs
+  timesheets?: boolean | PersonnelCountOutputTypeCountTimesheetsArgs
+}
+
+/**
+ * PersonnelCountOutputType without action
+ */
+export type PersonnelCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PersonnelCountOutputType
+   */
+  select?: Prisma.PersonnelCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PersonnelCountOutputType without action
+ */
+export type PersonnelCountOutputTypeCountRequestCrewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RequestPersonnelWhereInput
+}
+
+/**
+ * PersonnelCountOutputType without action
+ */
+export type PersonnelCountOutputTypeCountTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetWhereInput
+}
 
 
 export type PersonnelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  userId?: boolean
   name?: boolean
   position?: boolean
+  level?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
+  requestCrew?: boolean | Prisma.Personnel$requestCrewArgs<ExtArgs>
+  timesheets?: boolean | Prisma.Personnel$timesheetsArgs<ExtArgs>
+  _count?: boolean | Prisma.PersonnelCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["personnel"]>
 
 export type PersonnelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  userId?: boolean
   name?: boolean
   position?: boolean
+  level?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
 }, ExtArgs["result"]["personnel"]>
 
 export type PersonnelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  userId?: boolean
   name?: boolean
   position?: boolean
+  level?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
 }, ExtArgs["result"]["personnel"]>
 
 export type PersonnelSelectScalar = {
   id?: boolean
+  userId?: boolean
   name?: boolean
   position?: boolean
+  level?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PersonnelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "position" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["personnel"]>
+export type PersonnelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "position" | "level" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["personnel"]>
+export type PersonnelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
+  requestCrew?: boolean | Prisma.Personnel$requestCrewArgs<ExtArgs>
+  timesheets?: boolean | Prisma.Personnel$timesheetsArgs<ExtArgs>
+  _count?: boolean | Prisma.PersonnelCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type PersonnelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
+}
+export type PersonnelIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.Personnel$userArgs<ExtArgs>
+}
 
 export type $PersonnelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Personnel"
-  objects: {}
+  objects: {
+    user: Prisma.$UserPayload<ExtArgs> | null
+    requestCrew: Prisma.$RequestPersonnelPayload<ExtArgs>[]
+    timesheets: Prisma.$TimesheetPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    userId: string | null
     name: string
     position: string
+    level: string | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -771,6 +1165,9 @@ readonly fields: PersonnelFieldRefs;
  */
 export interface Prisma__PersonnelClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.Personnel$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  requestCrew<T extends Prisma.Personnel$requestCrewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$requestCrewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestPersonnelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheets<T extends Prisma.Personnel$timesheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Personnel$timesheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -801,8 +1198,10 @@ export interface Prisma__PersonnelClient<T, Null = never, ExtArgs extends runtim
  */
 export interface PersonnelFieldRefs {
   readonly id: Prisma.FieldRef<"Personnel", 'String'>
+  readonly userId: Prisma.FieldRef<"Personnel", 'String'>
   readonly name: Prisma.FieldRef<"Personnel", 'String'>
   readonly position: Prisma.FieldRef<"Personnel", 'String'>
+  readonly level: Prisma.FieldRef<"Personnel", 'String'>
   readonly isActive: Prisma.FieldRef<"Personnel", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Personnel", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Personnel", 'DateTime'>
@@ -823,6 +1222,10 @@ export type PersonnelFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  /**
    * Filter, which Personnel to fetch.
    */
   where: Prisma.PersonnelWhereUniqueInput
@@ -841,6 +1244,10 @@ export type PersonnelFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  /**
    * Filter, which Personnel to fetch.
    */
   where: Prisma.PersonnelWhereUniqueInput
@@ -858,6 +1265,10 @@ export type PersonnelFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Personnel
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
   /**
    * Filter, which Personnel to fetch.
    */
@@ -907,6 +1318,10 @@ export type PersonnelFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  /**
    * Filter, which Personnel to fetch.
    */
   where?: Prisma.PersonnelWhereInput
@@ -954,6 +1369,10 @@ export type PersonnelFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Personnel
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
   /**
    * Filter, which Personnel to fetch.
    */
@@ -1003,6 +1422,10 @@ export type PersonnelCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  /**
    * The data needed to create a Personnel.
    */
   data: Prisma.XOR<Prisma.PersonnelCreateInput, Prisma.PersonnelUncheckedCreateInput>
@@ -1036,6 +1459,10 @@ export type PersonnelCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.PersonnelCreateManyInput | Prisma.PersonnelCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1050,6 +1477,10 @@ export type PersonnelUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Personnel
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
   /**
    * The data needed to update a Personnel.
    */
@@ -1102,6 +1533,10 @@ export type PersonnelUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many Personnel to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1116,6 +1551,10 @@ export type PersonnelUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Personnel
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
   /**
    * The filter to search for the Personnel to update in case it exists.
    */
@@ -1143,6 +1582,10 @@ export type PersonnelDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  /**
    * Filter which Personnel to delete.
    */
   where: Prisma.PersonnelWhereUniqueInput
@@ -1163,6 +1606,73 @@ export type PersonnelDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * Personnel.user
+ */
+export type Personnel$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Personnel.requestCrew
+ */
+export type Personnel$requestCrewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestPersonnel
+   */
+  select?: Prisma.RequestPersonnelSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestPersonnel
+   */
+  omit?: Prisma.RequestPersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestPersonnelInclude<ExtArgs> | null
+  where?: Prisma.RequestPersonnelWhereInput
+  orderBy?: Prisma.RequestPersonnelOrderByWithRelationInput | Prisma.RequestPersonnelOrderByWithRelationInput[]
+  cursor?: Prisma.RequestPersonnelWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RequestPersonnelScalarFieldEnum | Prisma.RequestPersonnelScalarFieldEnum[]
+}
+
+/**
+ * Personnel.timesheets
+ */
+export type Personnel$timesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Timesheet
+   */
+  select?: Prisma.TimesheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Timesheet
+   */
+  omit?: Prisma.TimesheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetInclude<ExtArgs> | null
+  where?: Prisma.TimesheetWhereInput
+  orderBy?: Prisma.TimesheetOrderByWithRelationInput | Prisma.TimesheetOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetScalarFieldEnum | Prisma.TimesheetScalarFieldEnum[]
+}
+
+/**
  * Personnel without action
  */
 export type PersonnelDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1174,4 +1684,8 @@ export type PersonnelDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Personnel
    */
   omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
 }

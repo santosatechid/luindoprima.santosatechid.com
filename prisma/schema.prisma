@@ -39,6 +39,14 @@ model User {
   verifiedTurnovers Turnover[]     @relation("TurnoverVerifier")
   auditLogs         AuditLog[]
 
+  personnel           Personnel?
+  holdings            StockLedger[] @relation("StockHolder")
+  createdLedger       StockLedger[] @relation("StockLedgerCreator")
+  createdTimesheets   Timesheet[]   @relation("TimesheetCreator")
+  checkedTimesheets   Timesheet[]   @relation("TimesheetChecker")
+  approvedTimesheets  Timesheet[]   @relation("TimesheetApprover")
+  ledTimesheetEntries TimesheetEntry[] @relation("TimesheetEntryLeader")
+
   @@map("user")
 }
 
@@ -109,7 +117,9 @@ model Customer {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  requests Request[]
+  requests         Request[]
+  timesheetEntries TimesheetEntry[]
+  stockLedger      StockLedger[]
 
   @@index([name])
   @@map("customer")
@@ -118,11 +128,17 @@ model Customer {
 /// Roster personel yang dipakai Leader saat menyusun surat tugas.
 model Personnel {
   id        String   @id @default(cuid())
+  userId    String?  @unique
   name      String
   position  String
+  level     String?
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  user         User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  requestCrew  RequestPersonnel[]
+  timesheets   Timesheet[]
 
   @@index([name])
   @@map("personnel")
@@ -168,12 +184,16 @@ model Item {
   categoryId       String
   brand            String?
   size             String?
+  serialNo         String?   @unique
+  expireAt         DateTime?
   unit             String
   stockGudang      Int       @default(0)
   stockOperasional Int       @default(0)
   onRequest        Int       @default(0)
   minStock         Int       @default(0)
   supplierId       String?
+  kind             String    @default("CONSUMABLE")
+  method           String?
   isActive         Boolean   @default(true)
   deletedAt        DateTime?
   createdAt        DateTime  @default(now())
@@ -185,6 +205,7 @@ model Item {
   requestItems  RequestItem[]
   deliveryItems DeliveryNoteItem[]
   turnoverItems TurnoverItem[]
+  stockLedger   StockLedger[]
 
   @@index([supplierId])
   @@index([categoryId])
@@ -235,6 +256,11 @@ model Request {
   note            String?
   /// Snapshot personel surat tugas: [{ name, position }]
   personnel       Json?
+  method          String    @default("RT")
+  letterNo        String?   @unique
+  letterDate      DateTime?
+  location        String?
+  project         String?
   status          String    @default("PENDING_ADMIN")
   leaderId        String
   adminId         String?
@@ -248,9 +274,11 @@ model Request {
   leader   User          @relation("RequestLeader", fields: [leaderId], references: [id])
   admin    User?         @relation("RequestAdmin", fields: [adminId], references: [id])
   director User?         @relation("RequestDirector", fields: [directorId], references: [id])
-  customer Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  items    RequestItem[]
-  delivery DeliveryNote?
+  customer  Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items     RequestItem[]
+  delivery  DeliveryNote?
+  crew      RequestPersonnel[]
+  ledger    StockLedger[]
 
   @@index([customerId])
   @@index([leaderId])
@@ -259,10 +287,13 @@ model Request {
 }
 
 model RequestItem {
-  id        String @id @default(cuid())
+  id        String  @id @default(cuid())
   requestId String
   itemId    String
   qty       Int
+  serialNo  String?
+  checked   Boolean @default(false)
+  note      String?
 
   request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
   item    Item    @relation(fields: [itemId], references: [id])
@@ -288,6 +319,7 @@ model DeliveryNote {
   createdBy User               @relation("DeliveryCreator", fields: [createdById], references: [id])
   items     DeliveryNoteItem[]
   turnover  Turnover?
+  ledger    StockLedger[]
 
   @@index([status])
   @@map("delivery_note")
@@ -322,8 +354,10 @@ model Turnover {
 
   deliveryNote DeliveryNote   @relation(fields: [deliveryNoteId], references: [id])
   submittedBy  User           @relation("TurnoverSubmitter", fields: [submittedById], references: [id])
-  verifiedBy   User?          @relation("TurnoverVerifier", fields: [verifiedById], references: [id])
+  verifiedBy  User?          @relation("TurnoverVerifier", fields: [verifiedById], references: [id])
   items        TurnoverItem[]
+  ledger       StockLedger[]
+  timesheetEntries TimesheetEntry[]
 
   @@index([status])
   @@map("turnover")
@@ -379,4 +413,117 @@ model AuditLog {
   @@index([actorId])
   @@index([entity])
   @@map("audit_log")
+}
+// ---------------------------------------------------------------------------
+// Surat tugas: daftar personel yang dibawa Leader
+// ---------------------------------------------------------------------------
+
+/// Snapshot nama & jabatan supaya perubahan roster tidak mengubah ST terbit.
+model RequestPersonnel {
+  id          String  @id @default(cuid())
+  requestId   String
+  personnelId String?
+  name        String
+  position    String
+  note        String?
+
+  request   Request    @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  personnel Personnel? @relation(fields: [personnelId], references: [id], onDelete: SetNull)
+
+  @@index([requestId])
+  @@index([personnelId])
+  @@map("request_personnel")
+}
+
+// ---------------------------------------------------------------------------
+// Timesheet bulanan personel
+// ---------------------------------------------------------------------------
+
+model Timesheet {
+  id            String    @id @default(cuid())
+  personnelId   String
+  year          Int
+  month         Int
+  status        String    @default("DRAFT")
+  note          String?
+  submittedAt   DateTime?
+  checkedById   String?
+  checkedAt     DateTime?
+  approvedById  String?
+  approvedAt    DateTime?
+  createdById   String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  personnel Personnel       @relation(fields: [personnelId], references: [id])
+  createdBy User            @relation("TimesheetCreator", fields: [createdById], references: [id])
+  checkedBy User?           @relation("TimesheetChecker", fields: [checkedById], references: [id], onDelete: SetNull)
+  approvedBy User?          @relation("TimesheetApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  entries   TimesheetEntry[]
+
+  @@unique([personnelId, year, month])
+  @@index([status])
+  @@index([year, month])
+  @@map("timesheet")
+}
+
+model TimesheetEntry {
+  id          String   @id @default(cuid())
+  timesheetId String
+  date        DateTime @db.Date
+  customerId  String?
+  /// Subset RT | PT | FIN | MPT | UT | OTHER
+  activities  String[]
+  note        String?
+  turnoverId  String?
+  leaderId    String?
+
+  timesheet Timesheet @relation(fields: [timesheetId], references: [id], onDelete: Cascade)
+  customer  Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  turnover  Turnover? @relation(fields: [turnoverId], references: [id], onDelete: SetNull)
+  leader    User?     @relation("TimesheetEntryLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+
+  @@unique([timesheetId, date])
+  @@index([customerId])
+  @@index([turnoverId])
+  @@index([leaderId])
+  @@map("timesheet_entry")
+}
+
+// ---------------------------------------------------------------------------
+// Stock ledger (double-entry per pemegang)
+// ---------------------------------------------------------------------------
+
+/// qty bertanda; holderId null = gudang. Saldo = SUM(qty) per (item, holder).
+/// Baris tidak pernah di-update/delete; koreksi lewat ADJUSTMENT.
+model StockLedger {
+  id             String   @id @default(cuid())
+  occurredAt     DateTime @default(now())
+  /// INCOMING | HANDOVER | USAGE | RETURN | DAMAGE | TRANSFER | ADJUSTMENT
+  type           String
+  qty            Int
+  itemId         String
+  holderId       String?
+  customerId     String?
+  requestId      String?
+  deliveryNoteId String?
+  turnoverId     String?
+  idempotencyKey String?  @unique
+  note           String?
+  createdById    String
+  createdAt      DateTime @default(now())
+
+  item         Item          @relation(fields: [itemId], references: [id])
+  holder       User?         @relation("StockHolder", fields: [holderId], references: [id], onDelete: SetNull)
+  customer     Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  request      Request?      @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  deliveryNote DeliveryNote? @relation(fields: [deliveryNoteId], references: [id], onDelete: SetNull)
+  turnover     Turnover?     @relation(fields: [turnoverId], references: [id], onDelete: SetNull)
+  createdBy    User          @relation("StockLedgerCreator", fields: [createdById], references: [id])
+
+  @@index([itemId, occurredAt])
+  @@index([holderId])
+  @@index([customerId])
+  @@index([type])
+  @@map("stock_ledger")
 }

@@ -10,6 +10,7 @@ import { DateRangePicker } from "@/components/common/date-range-picker";
 import { EmptyState } from "@/components/shell/stat-card";
 import { TableSkeleton } from "@/components/shell/loading-state";
 import { StatusBadge } from "@/components/shell/status-badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -105,6 +106,10 @@ export default function RequestsPage() {
   const canEditItems =
     !!selected &&
     (canDecide || (role === "LEADER" && selected.status === "PENDING_ADMIN"));
+  const selectedCrew =
+    selected && selected.crew && selected.crew.length > 0
+      ? selected.crew
+      : selected?.personnel;
 
   async function submit(action?: "approve" | "reject") {
     if (!selected) return;
@@ -230,10 +235,12 @@ export default function RequestsPage() {
         />
       </div>
 
-      <div className="bg-card border-border overflow-hidden rounded-xl border">
-        {isLoading ? (
-          <TableSkeleton rows={5} columns={6} />
-        ) : filtered.length === 0 ? (
+      {isLoading ? (
+        <div className="bg-card border-border rounded-xl border">
+          <TableSkeleton rows={5} columns={4} />
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="bg-card border-border rounded-xl border">
           <EmptyState
             title="Belum ada request"
             description={
@@ -242,66 +249,203 @@ export default function RequestsPage() {
                 : "Request dari Leader akan muncul di sini."
             }
           />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead className="w-40">Nomor Request</TableHead>
-                <TableHead>PO, Site &amp; Pelanggan</TableHead>
-                <TableHead className="w-44">Item</TableHead>
-                <TableHead className="w-20">Jumlah</TableHead>
-                <TableHead className="w-28">Dibutuhkan</TableHead>
-                <TableHead className="w-40">Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((row) => (
-                <TableRow
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2.5 md:hidden">
+            {filtered.map((row) => {
+              const itemCount = row.items.reduce(
+                (sum, item) => sum + item.qty,
+                0,
+              );
+              const crewCount = row.crew?.length ?? row.personnel?.length;
+              const openRow = () => {
+                setSelected(row);
+                setNote("");
+                setQty({});
+              };
+              return (
+                <div
                   key={row.id}
-                  className="cursor-pointer"
-                  onClick={() => {
-                    setSelected(row);
-                    setNote("");
-                    setQty({});
-                  }}
+                  className="bg-card border-border flex cursor-pointer flex-col gap-2.5 rounded-xl border p-3"
+                  onClick={openRow}
                 >
-                  <TableCell>
-                    <p className="text-xs font-medium">{row.number}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
-                      {formatDate(row.createdAt)}
-                    </p>
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-xs font-medium">{row.poNo}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
-                      {row.site} ·{" "}
-                      {row.customer?.company ??
-                        row.customer?.name ??
-                        "Tanpa pelanggan"}{" "}
-                      · {row.leader.name}
-                      {row.personnel?.length
-                        ? ` · ${row.personnel.length} personel`
-                        : ""}
-                    </p>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {row.items.map((item) => item.item.name).join(", ")}
-                  </TableCell>
-                  <TableCell className="text-xs font-medium">
-                    {row.items.reduce((sum, item) => sum + item.qty, 0)} unit
-                  </TableCell>
-                  <TableCell className="text-xs font-medium">
-                    {formatDate(row.neededAt)}
-                  </TableCell>
-                  <TableCell>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="text-xs font-medium">{row.number}</p>
+                        <Badge
+                          variant="outline"
+                          className={
+                            row.method === "NDT"
+                              ? "border-info-border bg-info-surface text-info"
+                              : "border-interactive-border bg-interactive-surface text-accent-foreground"
+                          }
+                        >
+                          {row.method ?? "RT"}
+                        </Badge>
+                      </div>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {formatDate(row.createdAt)}
+                      </p>
+                    </div>
                     <StatusBadge status={row.status} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                    <div className="col-span-2">
+                      <p className="text-muted-foreground text-[10.5px]">
+                        PO · Site · Pelanggan
+                      </p>
+                      <p className="font-medium">
+                        {row.poNo} · {row.site}
+                      </p>
+                      <p className="text-muted-foreground">
+                        {row.customer?.company ??
+                          row.customer?.name ??
+                          "Tanpa pelanggan"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        Leader
+                      </p>
+                      <p className="font-medium">
+                        {row.leader.name}
+                        {crewCount ? ` · ${crewCount} personel` : ""}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        Jumlah item
+                      </p>
+                      <p className="font-medium">
+                        {itemCount} unit · {row.items.length} item
+                      </p>
+                    </div>
+                    <div className="col-span-2">
+                      <p className="text-muted-foreground text-[10.5px]">
+                        Item
+                      </p>
+                      <p>
+                        {row.items.map((item) => item.item.name).join(", ")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-border flex items-center justify-between gap-2 border-t pt-2">
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Dibutuhkan {formatDate(row.neededAt)}
+                    </p>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        openRow();
+                      }}
+                    >
+                      Detail
+                    </Button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden md:block">
+            <div className="bg-card border-border rounded-xl border">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-muted/60">
+                    <TableHead className="px-2">Nomor &amp; Tanggal</TableHead>
+                    <TableHead className="px-2">
+                      PO, Site &amp; Pelanggan
+                    </TableHead>
+                    <TableHead className="hidden px-2 xl:table-cell">
+                      Item
+                    </TableHead>
+                    <TableHead className="px-2">Jumlah</TableHead>
+                    <TableHead className="hidden px-2 xl:table-cell">
+                      Dibutuhkan
+                    </TableHead>
+                    <TableHead className="px-2">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filtered.map((row) => (
+                    <TableRow
+                      key={row.id}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        setSelected(row);
+                        setNote("");
+                        setQty({});
+                      }}
+                    >
+                      <TableCell className="px-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="text-xs font-medium">{row.number}</p>
+                          <Badge
+                            variant="outline"
+                            className={
+                              row.method === "NDT"
+                                ? "border-info-border bg-info-surface text-info"
+                                : "border-interactive-border bg-interactive-surface text-accent-foreground"
+                            }
+                          >
+                            {row.method ?? "RT"}
+                          </Badge>
+                        </div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          {formatDate(row.createdAt)}
+                        </p>
+                      </TableCell>
+                      <TableCell className="px-2 whitespace-normal">
+                        <p className="text-xs font-medium break-words">
+                          {row.poNo}
+                        </p>
+                        <p className="text-muted-foreground text-[10.5px] break-words">
+                          {row.site} ·{" "}
+                          {row.customer?.company ??
+                            row.customer?.name ??
+                            "Tanpa pelanggan"}{" "}
+                          · {row.leader.name}
+                          {(() => {
+                            const count =
+                              row.crew?.length ?? row.personnel?.length;
+                            return count ? ` · ${count} personel` : "";
+                          })()}
+                        </p>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground hidden px-2 text-xs xl:table-cell">
+                        <div
+                          className="max-w-[220px] truncate"
+                          title={row.items
+                            .map((item) => item.item.name)
+                            .join(", ")}
+                        >
+                          {row.items.map((item) => item.item.name).join(", ")}
+                        </div>
+                      </TableCell>
+                      <TableCell className="px-2 text-xs font-medium">
+                        {row.items.reduce((sum, item) => sum + item.qty, 0)}{" "}
+                        unit
+                      </TableCell>
+                      <TableCell className="hidden px-2 text-xs font-medium xl:table-cell">
+                        {formatDate(row.neededAt)}
+                      </TableCell>
+                      <TableCell className="px-2">
+                        <StatusBadge status={row.status} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+        </>
+      )}
 
       <div className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[11.5px]">
         Alur: request masuk ke Admin untuk cek stok, lalu ke Direktur untuk
@@ -322,7 +466,7 @@ export default function RequestsPage() {
                 </DialogTitle>
               </DialogHeader>
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                 <div className="bg-muted rounded-lg p-3">
                   <p className="text-muted-foreground text-[10.5px]">Leader</p>
                   <p className="font-medium">{selected.leader.name}</p>
@@ -336,6 +480,18 @@ export default function RequestsPage() {
                 <div className="bg-muted rounded-lg p-3">
                   <p className="text-muted-foreground text-[10.5px]">Site</p>
                   <p className="font-medium">{selected.site}</p>
+                  {selected.location ? (
+                    <p className="text-muted-foreground text-[10.5px]">
+                      {selected.location}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="bg-muted rounded-lg p-3">
+                  <p className="text-muted-foreground text-[10.5px]">Metode</p>
+                  <p className="font-medium">{selected.method ?? "RT"}</p>
+                  <p className="text-muted-foreground text-[10.5px]">
+                    {selected.project || "—"}
+                  </p>
                 </div>
                 <div className="bg-muted rounded-lg p-3">
                   <p className="text-muted-foreground text-[10.5px]">
@@ -349,21 +505,21 @@ export default function RequestsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Item</TableHead>
-                      <TableHead className="w-36">Jumlah</TableHead>
-                      <TableHead className="w-24">Stok</TableHead>
+                      <TableHead className="px-2">Item</TableHead>
+                      <TableHead className="w-24 px-2">Jumlah</TableHead>
+                      <TableHead className="w-16 px-2">Stok</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {selected.items.map((row) => (
                       <TableRow key={row.id}>
-                        <TableCell>
+                        <TableCell className="px-2 whitespace-normal">
                           <p className="text-xs font-medium">{row.item.name}</p>
                           <p className="text-muted-foreground text-[10.5px]">
                             {row.item.code} · {row.item.brand ?? "—"}
                           </p>
                         </TableCell>
-                        <TableCell className="text-xs">
+                        <TableCell className="px-2 text-xs">
                           {canEditItems ? (
                             <div className="flex items-center gap-1.5">
                               <Input
@@ -393,7 +549,7 @@ export default function RequestsPage() {
                             </>
                           )}
                         </TableCell>
-                        <TableCell className="text-muted-foreground text-xs">
+                        <TableCell className="text-muted-foreground px-2 text-xs">
                           {row.item.stockGudang}
                         </TableCell>
                       </TableRow>
@@ -402,18 +558,18 @@ export default function RequestsPage() {
                 </Table>
               </div>
 
-              {selected.personnel && selected.personnel.length > 0 ? (
+              {selectedCrew && selectedCrew.length > 0 ? (
                 <div className="overflow-hidden rounded-lg border">
                   <div className="bg-muted/60 flex items-center justify-between px-3 py-2">
                     <p className="text-[11.5px] font-medium">
                       Personel di surat tugas
                     </p>
                     <span className="text-muted-foreground text-[10.5px] tabular-nums">
-                      {selected.personnel.length} orang
+                      {selectedCrew.length} orang
                     </span>
                   </div>
                   <ol className="divide-border divide-y">
-                    {selected.personnel.map((person, index) => (
+                    {selectedCrew.map((person, index) => (
                       <li
                         key={`${person.name}-${index}`}
                         className="flex items-baseline gap-2.5 px-3 py-2"
@@ -445,13 +601,14 @@ export default function RequestsPage() {
 
               <div className="text-muted-foreground text-[10.5px]">
                 Dibuat {formatDateTime(selected.createdAt)}
+                {selected.letterNo ? ` · ${selected.letterNo}` : ""}
                 {selected.admin ? ` · Admin: ${selected.admin.name}` : ""}
                 {selected.director
                   ? ` · Direktur: ${selected.director.name}`
                   : ""}
               </div>
 
-              {selected.personnel && selected.personnel.length > 0 ? (
+              {selectedCrew && selectedCrew.length > 0 ? (
                 <Button asChild variant="outline" size="sm" className="w-full">
                   <a href={`/api/requests/${selected.id}/task-letter`}>
                     <FileText />

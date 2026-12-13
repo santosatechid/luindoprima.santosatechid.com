@@ -37,7 +37,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
-import { useCreateCustomer, useCustomers } from "@/hooks/inventory/useCustomers";
+import {
+  useCreateCustomer,
+  useCustomers,
+} from "@/hooks/inventory/useCustomers";
 import { downloadCsv } from "@/lib/csv";
 import { authClient } from "@/services/auth/authClients";
 import type { Customer } from "@/types/inventory";
@@ -97,7 +100,16 @@ export default function CustomersPage() {
 
   function exportCsv() {
     downloadCsv("pelanggan.csv", [
-      ["Kode", "Nama", "Perusahaan", "Kontak", "Telepon", "Email", "PO", "Status"],
+      [
+        "Kode",
+        "Nama",
+        "Perusahaan",
+        "Kontak",
+        "Telepon",
+        "Email",
+        "PO",
+        "Status",
+      ],
       ...customers.map((customer) => [
         customer.code,
         customer.name,
@@ -239,11 +251,7 @@ export default function CustomersPage() {
           icon={Building2}
         />
         <StatCard label="Aktif" value={activeCount} icon={Users} />
-        <StatCard
-          label="Punya PO"
-          value={withPo}
-          icon={ClipboardList}
-        />
+        <StatCard label="Punya PO" value={withPo} icon={ClipboardList} />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -269,8 +277,8 @@ export default function CustomersPage() {
         />
       </div>
 
-      <div className="bg-card border-border overflow-hidden rounded-xl border">
-        {filtered.length === 0 ? (
+      {filtered.length === 0 ? (
+        <div className="bg-card border-border overflow-hidden rounded-xl border">
           <EmptyState
             title="Belum ada pelanggan"
             description={
@@ -279,58 +287,125 @@ export default function CustomersPage() {
                 : "Admin belum menambahkan data pelanggan."
             }
           />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead className="w-28">Kode</TableHead>
-                <TableHead>Pelanggan</TableHead>
-                <TableHead className="w-52">Kontak</TableHead>
-                <TableHead className="w-20">PO</TableHead>
-                <TableHead className="w-28">Status</TableHead>
-                <TableHead className="w-24">Aksi</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((customer: Customer) => (
-                <TableRow key={customer.id}>
-                  <TableCell className="text-xs font-medium">
-                    {customer.code}
-                  </TableCell>
-                  <TableCell>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-2.5 md:hidden">
+            {filtered.map((customer: Customer) => (
+              <div
+                key={customer.id}
+                className="bg-card border-border flex flex-col gap-2.5 rounded-xl border p-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="text-xs font-medium">{customer.name}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
+                    <p className="text-muted-foreground text-[11px]">
                       {customer.company ?? "—"}
                     </p>
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-xs">{customer.contact ?? "—"}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
-                      {customer.phone ?? customer.email ?? "—"}
+                  </div>
+                  <StatusBadge
+                    status={customer.isActive ? "SAFE" : "DRAFT"}
+                    label={customer.isActive ? "Aktif" : "Nonaktif"}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">Kode</p>
+                    <p className="text-xs font-medium">{customer.code}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">PO</p>
+                    <p className="text-xs font-medium">
+                      {customer._count?.requests ?? 0}
                     </p>
-                  </TableCell>
-                  <TableCell className="text-xs font-medium">
-                    {customer._count?.requests ?? 0}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge
-                      status={customer.isActive ? "SAFE" : "DRAFT"}
-                      label={customer.isActive ? "Aktif" : "Nonaktif"}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Button asChild variant="outline" size="xs">
-                      <Link href={`/customers/${customer.id}`}>
-                        {isAdmin ? "Kelola" : "Lihat"}
-                      </Link>
-                    </Button>
-                  </TableCell>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Kontak
+                    </p>
+                    <p className="text-xs">{customer.contact ?? "—"}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-[10.5px]">
+                      Telepon
+                    </p>
+                    <p className="text-xs">{customer.phone ?? "—"}</p>
+                  </div>
+                  <div className="col-span-2">
+                    <p className="text-muted-foreground text-[10.5px]">Email</p>
+                    <p className="text-xs break-all">{customer.email ?? "—"}</p>
+                  </div>
+                </div>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="h-8 w-full"
+                >
+                  <Link href={`/customers/${customer.id}`}>
+                    {isAdmin ? "Kelola" : "Lihat"}
+                  </Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+          <div className="bg-card border-border hidden overflow-hidden rounded-xl border md:block">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/60">
+                  <TableHead>Pelanggan</TableHead>
+                  <TableHead className="hidden w-52 xl:table-cell">
+                    Kontak
+                  </TableHead>
+                  <TableHead className="w-16">PO</TableHead>
+                  <TableHead className="w-24">Status</TableHead>
+                  <TableHead className="w-20">Aksi</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </div>
+              </TableHeader>
+              <TableBody>
+                {filtered.map((customer: Customer) => (
+                  <TableRow key={customer.id}>
+                    <TableCell className="whitespace-normal">
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {customer.code}
+                      </p>
+                      <p className="text-xs font-medium">{customer.name}</p>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {customer.company ?? "—"}
+                      </p>
+                    </TableCell>
+                    <TableCell className="hidden whitespace-normal xl:table-cell">
+                      <p className="text-xs">{customer.contact ?? "—"}</p>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {customer.phone ?? "—"}
+                      </p>
+                      <p className="text-muted-foreground text-[10.5px] break-all">
+                        {customer.email ?? "—"}
+                      </p>
+                    </TableCell>
+                    <TableCell className="text-xs font-medium">
+                      {customer._count?.requests ?? 0}
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge
+                        status={customer.isActive ? "SAFE" : "DRAFT"}
+                        label={customer.isActive ? "Aktif" : "Nonaktif"}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Button asChild variant="outline" size="xs">
+                        <Link href={`/customers/${customer.id}`}>
+                          {isAdmin ? "Kelola" : "Lihat"}
+                        </Link>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
+      )}
 
       <p className="bg-muted text-muted-foreground rounded-xl px-4 py-3 text-[11px]">
         Admin mengelola data pelanggan. Direktur dan Leader hanya dapat melihat

@@ -99,7 +99,11 @@ export default function IncomingPage() {
         title="Barang Masuk"
         description="Catat penerimaan consumable dari supplier. Stok gudang bertambah setelah disimpan."
         actions={
-          <Button size="sm" onClick={submit} disabled={createIncoming.isPending}>
+          <Button
+            size="sm"
+            onClick={submit}
+            disabled={createIncoming.isPending}
+          >
             <Plus />
             {createIncoming.isPending ? "Menyimpan…" : "Catat Barang Masuk"}
           </Button>
@@ -169,47 +173,115 @@ export default function IncomingPage() {
               description="Catat barang masuk melalui form di samping."
             />
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Nomor</TableHead>
-                  <TableHead>Tanggal</TableHead>
-                  <TableHead>Supplier</TableHead>
-                  <TableHead>Item</TableHead>
-                  <TableHead>Jumlah</TableHead>
-                  <TableHead>Admin</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              <div className="flex flex-col gap-2.5 md:hidden">
                 {filtered.map((row) => (
-                  <TableRow key={row.id}>
-                    <TableCell>
-                      <p className="text-xs font-medium">{row.number}</p>
-                      <p className="text-muted-foreground text-[10.5px]">
-                        {row.documentNo ?? "—"}
-                      </p>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {formatDate(row.receivedAt)}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {row.supplier.name}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {row.items
-                        .map((item) => `${item.item.name} (${item.qty})`)
-                        .join(", ")}
-                    </TableCell>
-                    <TableCell className="text-xs">
-                      {row.items.reduce((sum, item) => sum + item.qty, 0)} unit
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {row.createdBy.name}
-                    </TableCell>
-                  </TableRow>
+                  <div
+                    key={row.id}
+                    className="bg-card border-border flex flex-col gap-2.5 rounded-xl border p-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium">{row.number}</p>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          {formatDate(row.receivedAt)} · {row.createdBy.name}
+                        </p>
+                      </div>
+                      <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium tabular-nums">
+                        {row.items.reduce((sum, item) => sum + item.qty, 0)}{" "}
+                        unit
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Supplier
+                        </p>
+                        <p className="font-medium">{row.supplier.name}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Dokumen
+                        </p>
+                        <p className="font-medium">{row.documentNo ?? "—"}</p>
+                      </div>
+                      <div className="col-span-2">
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Item
+                        </p>
+                        <p>
+                          {row.items
+                            .map((item) => `${item.item.name} (${item.qty})`)
+                            .join(", ")}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
+              </div>
+
+              <div className="hidden md:block">
+                <Table className="table-fixed">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="px-2">Nomor</TableHead>
+                      <TableHead className="px-2">Tanggal</TableHead>
+                      <TableHead className="hidden px-2 xl:table-cell">
+                        Supplier
+                      </TableHead>
+                      <TableHead className="hidden px-2 xl:table-cell">
+                        Item
+                      </TableHead>
+                      <TableHead className="px-2">Jumlah</TableHead>
+                      <TableHead className="hidden px-2 xl:table-cell">
+                        Admin
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filtered.map((row) => (
+                      <TableRow key={row.id}>
+                        <TableCell className="px-2 whitespace-normal">
+                          <p className="text-xs font-medium">{row.number}</p>
+                          <p className="text-muted-foreground text-[10.5px]">
+                            {row.documentNo ?? "—"}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px] xl:hidden">
+                            {row.supplier.name} · {row.createdBy.name}
+                          </p>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground px-2 text-xs">
+                          {formatDate(row.receivedAt)}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden px-2 text-xs xl:table-cell">
+                          {row.supplier.name}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden px-2 text-xs xl:table-cell">
+                          <div
+                            className="max-w-[220px] truncate"
+                            title={row.items
+                              .map((item) => `${item.item.name} (${item.qty})`)
+                              .join(", ")}
+                          >
+                            {row.items
+                              .map((item) => `${item.item.name} (${item.qty})`)
+                              .join(", ")}
+                          </div>
+                        </TableCell>
+                        <TableCell className="px-2 text-xs">
+                          {row.items.reduce((sum, item) => sum + item.qty, 0)}{" "}
+                          unit
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden px-2 text-xs xl:table-cell">
+                          {row.createdBy.name}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           )}
         </div>
 

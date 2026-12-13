@@ -47,12 +47,16 @@ export type ItemMinAggregateOutputType = {
   categoryId: string | null
   brand: string | null
   size: string | null
+  serialNo: string | null
+  expireAt: Date | null
   unit: string | null
   stockGudang: number | null
   stockOperasional: number | null
   onRequest: number | null
   minStock: number | null
   supplierId: string | null
+  kind: string | null
+  method: string | null
   isActive: boolean | null
   deletedAt: Date | null
   createdAt: Date | null
@@ -66,12 +70,16 @@ export type ItemMaxAggregateOutputType = {
   categoryId: string | null
   brand: string | null
   size: string | null
+  serialNo: string | null
+  expireAt: Date | null
   unit: string | null
   stockGudang: number | null
   stockOperasional: number | null
   onRequest: number | null
   minStock: number | null
   supplierId: string | null
+  kind: string | null
+  method: string | null
   isActive: boolean | null
   deletedAt: Date | null
   createdAt: Date | null
@@ -85,12 +93,16 @@ export type ItemCountAggregateOutputType = {
   categoryId: number
   brand: number
   size: number
+  serialNo: number
+  expireAt: number
   unit: number
   stockGudang: number
   stockOperasional: number
   onRequest: number
   minStock: number
   supplierId: number
+  kind: number
+  method: number
   isActive: number
   deletedAt: number
   createdAt: number
@@ -120,12 +132,16 @@ export type ItemMinAggregateInputType = {
   categoryId?: true
   brand?: true
   size?: true
+  serialNo?: true
+  expireAt?: true
   unit?: true
   stockGudang?: true
   stockOperasional?: true
   onRequest?: true
   minStock?: true
   supplierId?: true
+  kind?: true
+  method?: true
   isActive?: true
   deletedAt?: true
   createdAt?: true
@@ -139,12 +155,16 @@ export type ItemMaxAggregateInputType = {
   categoryId?: true
   brand?: true
   size?: true
+  serialNo?: true
+  expireAt?: true
   unit?: true
   stockGudang?: true
   stockOperasional?: true
   onRequest?: true
   minStock?: true
   supplierId?: true
+  kind?: true
+  method?: true
   isActive?: true
   deletedAt?: true
   createdAt?: true
@@ -158,12 +178,16 @@ export type ItemCountAggregateInputType = {
   categoryId?: true
   brand?: true
   size?: true
+  serialNo?: true
+  expireAt?: true
   unit?: true
   stockGudang?: true
   stockOperasional?: true
   onRequest?: true
   minStock?: true
   supplierId?: true
+  kind?: true
+  method?: true
   isActive?: true
   deletedAt?: true
   createdAt?: true
@@ -264,12 +288,16 @@ export type ItemGroupByOutputType = {
   categoryId: string
   brand: string | null
   size: string | null
+  serialNo: string | null
+  expireAt: Date | null
   unit: string
   stockGudang: number
   stockOperasional: number
   onRequest: number
   minStock: number
   supplierId: string | null
+  kind: string
+  method: string | null
   isActive: boolean
   deletedAt: Date | null
   createdAt: Date
@@ -306,12 +334,16 @@ export type ItemWhereInput = {
   categoryId?: Prisma.StringFilter<"Item"> | string
   brand?: Prisma.StringNullableFilter<"Item"> | string | null
   size?: Prisma.StringNullableFilter<"Item"> | string | null
+  serialNo?: Prisma.StringNullableFilter<"Item"> | string | null
+  expireAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   unit?: Prisma.StringFilter<"Item"> | string
   stockGudang?: Prisma.IntFilter<"Item"> | number
   stockOperasional?: Prisma.IntFilter<"Item"> | number
   onRequest?: Prisma.IntFilter<"Item"> | number
   minStock?: Prisma.IntFilter<"Item"> | number
   supplierId?: Prisma.StringNullableFilter<"Item"> | string | null
+  kind?: Prisma.StringFilter<"Item"> | string
+  method?: Prisma.StringNullableFilter<"Item"> | string | null
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
@@ -322,6 +354,7 @@ export type ItemWhereInput = {
   requestItems?: Prisma.RequestItemListRelationFilter
   deliveryItems?: Prisma.DeliveryNoteItemListRelationFilter
   turnoverItems?: Prisma.TurnoverItemListRelationFilter
+  stockLedger?: Prisma.StockLedgerListRelationFilter
 }
 
 export type ItemOrderByWithRelationInput = {
@@ -331,12 +364,16 @@ export type ItemOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   brand?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
+  serialNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  expireAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unit?: Prisma.SortOrder
   stockGudang?: Prisma.SortOrder
   stockOperasional?: Prisma.SortOrder
   onRequest?: Prisma.SortOrder
   minStock?: Prisma.SortOrder
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  method?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -347,11 +384,13 @@ export type ItemOrderByWithRelationInput = {
   requestItems?: Prisma.RequestItemOrderByRelationAggregateInput
   deliveryItems?: Prisma.DeliveryNoteItemOrderByRelationAggregateInput
   turnoverItems?: Prisma.TurnoverItemOrderByRelationAggregateInput
+  stockLedger?: Prisma.StockLedgerOrderByRelationAggregateInput
 }
 
 export type ItemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  serialNo?: string
   AND?: Prisma.ItemWhereInput | Prisma.ItemWhereInput[]
   OR?: Prisma.ItemWhereInput[]
   NOT?: Prisma.ItemWhereInput | Prisma.ItemWhereInput[]
@@ -359,12 +398,15 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"Item"> | string
   brand?: Prisma.StringNullableFilter<"Item"> | string | null
   size?: Prisma.StringNullableFilter<"Item"> | string | null
+  expireAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   unit?: Prisma.StringFilter<"Item"> | string
   stockGudang?: Prisma.IntFilter<"Item"> | number
   stockOperasional?: Prisma.IntFilter<"Item"> | number
   onRequest?: Prisma.IntFilter<"Item"> | number
   minStock?: Prisma.IntFilter<"Item"> | number
   supplierId?: Prisma.StringNullableFilter<"Item"> | string | null
+  kind?: Prisma.StringFilter<"Item"> | string
+  method?: Prisma.StringNullableFilter<"Item"> | string | null
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
@@ -375,7 +417,8 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   requestItems?: Prisma.RequestItemListRelationFilter
   deliveryItems?: Prisma.DeliveryNoteItemListRelationFilter
   turnoverItems?: Prisma.TurnoverItemListRelationFilter
-}, "id" | "code">
+  stockLedger?: Prisma.StockLedgerListRelationFilter
+}, "id" | "code" | "serialNo">
 
 export type ItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -384,12 +427,16 @@ export type ItemOrderByWithAggregationInput = {
   categoryId?: Prisma.SortOrder
   brand?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
+  serialNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  expireAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unit?: Prisma.SortOrder
   stockGudang?: Prisma.SortOrder
   stockOperasional?: Prisma.SortOrder
   onRequest?: Prisma.SortOrder
   minStock?: Prisma.SortOrder
   supplierId?: Prisma.SortOrderInput | Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  method?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -411,12 +458,16 @@ export type ItemScalarWhereWithAggregatesInput = {
   categoryId?: Prisma.StringWithAggregatesFilter<"Item"> | string
   brand?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   size?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
+  serialNo?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
+  expireAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Item"> | Date | string | null
   unit?: Prisma.StringWithAggregatesFilter<"Item"> | string
   stockGudang?: Prisma.IntWithAggregatesFilter<"Item"> | number
   stockOperasional?: Prisma.IntWithAggregatesFilter<"Item"> | number
   onRequest?: Prisma.IntWithAggregatesFilter<"Item"> | number
   minStock?: Prisma.IntWithAggregatesFilter<"Item"> | number
   supplierId?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
+  kind?: Prisma.StringWithAggregatesFilter<"Item"> | string
+  method?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Item"> | boolean
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Item"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
@@ -429,11 +480,15 @@ export type ItemCreateInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -444,6 +499,7 @@ export type ItemCreateInput = {
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateInput = {
@@ -453,12 +509,16 @@ export type ItemUncheckedCreateInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -467,6 +527,7 @@ export type ItemUncheckedCreateInput = {
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemUpdateInput = {
@@ -475,11 +536,15 @@ export type ItemUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +555,7 @@ export type ItemUpdateInput = {
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateInput = {
@@ -499,12 +565,16 @@ export type ItemUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -513,6 +583,7 @@ export type ItemUncheckedUpdateInput = {
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManyInput = {
@@ -522,12 +593,16 @@ export type ItemCreateManyInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -540,11 +615,15 @@ export type ItemUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -558,12 +637,16 @@ export type ItemUncheckedUpdateManyInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -587,12 +670,16 @@ export type ItemCountOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  expireAt?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   stockGudang?: Prisma.SortOrder
   stockOperasional?: Prisma.SortOrder
   onRequest?: Prisma.SortOrder
   minStock?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  method?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -613,12 +700,16 @@ export type ItemMaxOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  expireAt?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   stockGudang?: Prisma.SortOrder
   stockOperasional?: Prisma.SortOrder
   onRequest?: Prisma.SortOrder
   minStock?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  method?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -632,12 +723,16 @@ export type ItemMinOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  serialNo?: Prisma.SortOrder
+  expireAt?: Prisma.SortOrder
   unit?: Prisma.SortOrder
   stockGudang?: Prisma.SortOrder
   stockOperasional?: Prisma.SortOrder
   onRequest?: Prisma.SortOrder
   minStock?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  method?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -796,17 +891,35 @@ export type ItemUpdateOneRequiredWithoutTurnoverItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutTurnoverItemsInput, Prisma.ItemUpdateWithoutTurnoverItemsInput>, Prisma.ItemUncheckedUpdateWithoutTurnoverItemsInput>
 }
 
+export type ItemCreateNestedOneWithoutStockLedgerInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutStockLedgerInput, Prisma.ItemUncheckedCreateWithoutStockLedgerInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutStockLedgerInput
+  connect?: Prisma.ItemWhereUniqueInput
+}
+
+export type ItemUpdateOneRequiredWithoutStockLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutStockLedgerInput, Prisma.ItemUncheckedCreateWithoutStockLedgerInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutStockLedgerInput
+  upsert?: Prisma.ItemUpsertWithoutStockLedgerInput
+  connect?: Prisma.ItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutStockLedgerInput, Prisma.ItemUpdateWithoutStockLedgerInput>, Prisma.ItemUncheckedUpdateWithoutStockLedgerInput>
+}
+
 export type ItemCreateWithoutSupplierInput = {
   id?: string
   code: string
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -816,6 +929,7 @@ export type ItemCreateWithoutSupplierInput = {
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutSupplierInput = {
@@ -825,11 +939,15 @@ export type ItemUncheckedCreateWithoutSupplierInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -838,6 +956,7 @@ export type ItemUncheckedCreateWithoutSupplierInput = {
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutSupplierInput = {
@@ -876,12 +995,16 @@ export type ItemScalarWhereInput = {
   categoryId?: Prisma.StringFilter<"Item"> | string
   brand?: Prisma.StringNullableFilter<"Item"> | string | null
   size?: Prisma.StringNullableFilter<"Item"> | string | null
+  serialNo?: Prisma.StringNullableFilter<"Item"> | string | null
+  expireAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   unit?: Prisma.StringFilter<"Item"> | string
   stockGudang?: Prisma.IntFilter<"Item"> | number
   stockOperasional?: Prisma.IntFilter<"Item"> | number
   onRequest?: Prisma.IntFilter<"Item"> | number
   minStock?: Prisma.IntFilter<"Item"> | number
   supplierId?: Prisma.StringNullableFilter<"Item"> | string | null
+  kind?: Prisma.StringFilter<"Item"> | string
+  method?: Prisma.StringNullableFilter<"Item"> | string | null
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Item"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
@@ -894,11 +1017,15 @@ export type ItemCreateWithoutCategoryInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -908,6 +1035,7 @@ export type ItemCreateWithoutCategoryInput = {
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutCategoryInput = {
@@ -916,12 +1044,16 @@ export type ItemUncheckedCreateWithoutCategoryInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -930,6 +1062,7 @@ export type ItemUncheckedCreateWithoutCategoryInput = {
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutCategoryInput = {
@@ -964,11 +1097,15 @@ export type ItemCreateWithoutIncomingItemsInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -978,6 +1115,7 @@ export type ItemCreateWithoutIncomingItemsInput = {
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutIncomingItemsInput = {
@@ -987,12 +1125,16 @@ export type ItemUncheckedCreateWithoutIncomingItemsInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1000,6 +1142,7 @@ export type ItemUncheckedCreateWithoutIncomingItemsInput = {
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutIncomingItemsInput = {
@@ -1024,11 +1167,15 @@ export type ItemUpdateWithoutIncomingItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1038,6 +1185,7 @@ export type ItemUpdateWithoutIncomingItemsInput = {
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutIncomingItemsInput = {
@@ -1047,12 +1195,16 @@ export type ItemUncheckedUpdateWithoutIncomingItemsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1060,6 +1212,7 @@ export type ItemUncheckedUpdateWithoutIncomingItemsInput = {
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutRequestItemsInput = {
@@ -1068,11 +1221,15 @@ export type ItemCreateWithoutRequestItemsInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1082,6 +1239,7 @@ export type ItemCreateWithoutRequestItemsInput = {
   incomingItems?: Prisma.IncomingItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutRequestItemsInput = {
@@ -1091,12 +1249,16 @@ export type ItemUncheckedCreateWithoutRequestItemsInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1104,6 +1266,7 @@ export type ItemUncheckedCreateWithoutRequestItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutRequestItemsInput = {
@@ -1128,11 +1291,15 @@ export type ItemUpdateWithoutRequestItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1142,6 +1309,7 @@ export type ItemUpdateWithoutRequestItemsInput = {
   incomingItems?: Prisma.IncomingItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutRequestItemsInput = {
@@ -1151,12 +1319,16 @@ export type ItemUncheckedUpdateWithoutRequestItemsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1164,6 +1336,7 @@ export type ItemUncheckedUpdateWithoutRequestItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutDeliveryItemsInput = {
@@ -1172,11 +1345,15 @@ export type ItemCreateWithoutDeliveryItemsInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1186,6 +1363,7 @@ export type ItemCreateWithoutDeliveryItemsInput = {
   incomingItems?: Prisma.IncomingItemCreateNestedManyWithoutItemInput
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutDeliveryItemsInput = {
@@ -1195,12 +1373,16 @@ export type ItemUncheckedCreateWithoutDeliveryItemsInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1208,6 +1390,7 @@ export type ItemUncheckedCreateWithoutDeliveryItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedCreateNestedManyWithoutItemInput
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutDeliveryItemsInput = {
@@ -1232,11 +1415,15 @@ export type ItemUpdateWithoutDeliveryItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1246,6 +1433,7 @@ export type ItemUpdateWithoutDeliveryItemsInput = {
   incomingItems?: Prisma.IncomingItemUpdateManyWithoutItemNestedInput
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutDeliveryItemsInput = {
@@ -1255,12 +1443,16 @@ export type ItemUncheckedUpdateWithoutDeliveryItemsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1268,6 +1460,7 @@ export type ItemUncheckedUpdateWithoutDeliveryItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedUpdateManyWithoutItemNestedInput
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutTurnoverItemsInput = {
@@ -1276,11 +1469,15 @@ export type ItemCreateWithoutTurnoverItemsInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1290,6 +1487,7 @@ export type ItemCreateWithoutTurnoverItemsInput = {
   incomingItems?: Prisma.IncomingItemCreateNestedManyWithoutItemInput
   requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutTurnoverItemsInput = {
@@ -1299,12 +1497,16 @@ export type ItemUncheckedCreateWithoutTurnoverItemsInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1312,6 +1514,7 @@ export type ItemUncheckedCreateWithoutTurnoverItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedCreateNestedManyWithoutItemInput
   requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutTurnoverItemsInput = {
@@ -1336,11 +1539,15 @@ export type ItemUpdateWithoutTurnoverItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1350,6 +1557,7 @@ export type ItemUpdateWithoutTurnoverItemsInput = {
   incomingItems?: Prisma.IncomingItemUpdateManyWithoutItemNestedInput
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutTurnoverItemsInput = {
@@ -1359,12 +1567,16 @@ export type ItemUncheckedUpdateWithoutTurnoverItemsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1372,6 +1584,131 @@ export type ItemUncheckedUpdateWithoutTurnoverItemsInput = {
   incomingItems?: Prisma.IncomingItemUncheckedUpdateManyWithoutItemNestedInput
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type ItemCreateWithoutStockLedgerInput = {
+  id?: string
+  code: string
+  name: string
+  brand?: string | null
+  size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
+  unit: string
+  stockGudang?: number
+  stockOperasional?: number
+  onRequest?: number
+  minStock?: number
+  kind?: string
+  method?: string | null
+  isActive?: boolean
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.ItemCategoryCreateNestedOneWithoutItemsInput
+  supplier?: Prisma.SupplierCreateNestedOneWithoutItemsInput
+  incomingItems?: Prisma.IncomingItemCreateNestedManyWithoutItemInput
+  requestItems?: Prisma.RequestItemCreateNestedManyWithoutItemInput
+  deliveryItems?: Prisma.DeliveryNoteItemCreateNestedManyWithoutItemInput
+  turnoverItems?: Prisma.TurnoverItemCreateNestedManyWithoutItemInput
+}
+
+export type ItemUncheckedCreateWithoutStockLedgerInput = {
+  id?: string
+  code: string
+  name: string
+  categoryId: string
+  brand?: string | null
+  size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
+  unit: string
+  stockGudang?: number
+  stockOperasional?: number
+  onRequest?: number
+  minStock?: number
+  supplierId?: string | null
+  kind?: string
+  method?: string | null
+  isActive?: boolean
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  incomingItems?: Prisma.IncomingItemUncheckedCreateNestedManyWithoutItemInput
+  requestItems?: Prisma.RequestItemUncheckedCreateNestedManyWithoutItemInput
+  deliveryItems?: Prisma.DeliveryNoteItemUncheckedCreateNestedManyWithoutItemInput
+  turnoverItems?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type ItemCreateOrConnectWithoutStockLedgerInput = {
+  where: Prisma.ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ItemCreateWithoutStockLedgerInput, Prisma.ItemUncheckedCreateWithoutStockLedgerInput>
+}
+
+export type ItemUpsertWithoutStockLedgerInput = {
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutStockLedgerInput, Prisma.ItemUncheckedUpdateWithoutStockLedgerInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutStockLedgerInput, Prisma.ItemUncheckedCreateWithoutStockLedgerInput>
+  where?: Prisma.ItemWhereInput
+}
+
+export type ItemUpdateToOneWithWhereWithoutStockLedgerInput = {
+  where?: Prisma.ItemWhereInput
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutStockLedgerInput, Prisma.ItemUncheckedUpdateWithoutStockLedgerInput>
+}
+
+export type ItemUpdateWithoutStockLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
+  stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
+  onRequest?: Prisma.IntFieldUpdateOperationsInput | number
+  minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.ItemCategoryUpdateOneRequiredWithoutItemsNestedInput
+  supplier?: Prisma.SupplierUpdateOneWithoutItemsNestedInput
+  incomingItems?: Prisma.IncomingItemUpdateManyWithoutItemNestedInput
+  requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
+  deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
+  turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateWithoutStockLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
+  stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
+  onRequest?: Prisma.IntFieldUpdateOperationsInput | number
+  minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  incomingItems?: Prisma.IncomingItemUncheckedUpdateManyWithoutItemNestedInput
+  requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
+  deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
+  turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManySupplierInput = {
@@ -1381,11 +1718,15 @@ export type ItemCreateManySupplierInput = {
   categoryId: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1398,11 +1739,15 @@ export type ItemUpdateWithoutSupplierInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1412,6 +1757,7 @@ export type ItemUpdateWithoutSupplierInput = {
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutSupplierInput = {
@@ -1421,11 +1767,15 @@ export type ItemUncheckedUpdateWithoutSupplierInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1434,6 +1784,7 @@ export type ItemUncheckedUpdateWithoutSupplierInput = {
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutSupplierInput = {
@@ -1443,11 +1794,15 @@ export type ItemUncheckedUpdateManyWithoutSupplierInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1460,12 +1815,16 @@ export type ItemCreateManyCategoryInput = {
   name: string
   brand?: string | null
   size?: string | null
+  serialNo?: string | null
+  expireAt?: Date | string | null
   unit: string
   stockGudang?: number
   stockOperasional?: number
   onRequest?: number
   minStock?: number
   supplierId?: string | null
+  kind?: string
+  method?: string | null
   isActive?: boolean
   deletedAt?: Date | string | null
   createdAt?: Date | string
@@ -1478,11 +1837,15 @@ export type ItemUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1492,6 +1855,7 @@ export type ItemUpdateWithoutCategoryInput = {
   requestItems?: Prisma.RequestItemUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutCategoryInput = {
@@ -1500,12 +1864,16 @@ export type ItemUncheckedUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1514,6 +1882,7 @@ export type ItemUncheckedUpdateWithoutCategoryInput = {
   requestItems?: Prisma.RequestItemUncheckedUpdateManyWithoutItemNestedInput
   deliveryItems?: Prisma.DeliveryNoteItemUncheckedUpdateManyWithoutItemNestedInput
   turnoverItems?: Prisma.TurnoverItemUncheckedUpdateManyWithoutItemNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutCategoryInput = {
@@ -1522,12 +1891,16 @@ export type ItemUncheckedUpdateManyWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   size?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expireAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   stockGudang?: Prisma.IntFieldUpdateOperationsInput | number
   stockOperasional?: Prisma.IntFieldUpdateOperationsInput | number
   onRequest?: Prisma.IntFieldUpdateOperationsInput | number
   minStock?: Prisma.IntFieldUpdateOperationsInput | number
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1544,6 +1917,7 @@ export type ItemCountOutputType = {
   requestItems: number
   deliveryItems: number
   turnoverItems: number
+  stockLedger: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1551,6 +1925,7 @@ export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   requestItems?: boolean | ItemCountOutputTypeCountRequestItemsArgs
   deliveryItems?: boolean | ItemCountOutputTypeCountDeliveryItemsArgs
   turnoverItems?: boolean | ItemCountOutputTypeCountTurnoverItemsArgs
+  stockLedger?: boolean | ItemCountOutputTypeCountStockLedgerArgs
 }
 
 /**
@@ -1591,6 +1966,13 @@ export type ItemCountOutputTypeCountTurnoverItemsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.TurnoverItemWhereInput
 }
 
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountStockLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
 
 export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1599,12 +1981,16 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   categoryId?: boolean
   brand?: boolean
   size?: boolean
+  serialNo?: boolean
+  expireAt?: boolean
   unit?: boolean
   stockGudang?: boolean
   stockOperasional?: boolean
   onRequest?: boolean
   minStock?: boolean
   supplierId?: boolean
+  kind?: boolean
+  method?: boolean
   isActive?: boolean
   deletedAt?: boolean
   createdAt?: boolean
@@ -1615,6 +2001,7 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   requestItems?: boolean | Prisma.Item$requestItemsArgs<ExtArgs>
   deliveryItems?: boolean | Prisma.Item$deliveryItemsArgs<ExtArgs>
   turnoverItems?: boolean | Prisma.Item$turnoverItemsArgs<ExtArgs>
+  stockLedger?: boolean | Prisma.Item$stockLedgerArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -1625,12 +2012,16 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   categoryId?: boolean
   brand?: boolean
   size?: boolean
+  serialNo?: boolean
+  expireAt?: boolean
   unit?: boolean
   stockGudang?: boolean
   stockOperasional?: boolean
   onRequest?: boolean
   minStock?: boolean
   supplierId?: boolean
+  kind?: boolean
+  method?: boolean
   isActive?: boolean
   deletedAt?: boolean
   createdAt?: boolean
@@ -1646,12 +2037,16 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   categoryId?: boolean
   brand?: boolean
   size?: boolean
+  serialNo?: boolean
+  expireAt?: boolean
   unit?: boolean
   stockGudang?: boolean
   stockOperasional?: boolean
   onRequest?: boolean
   minStock?: boolean
   supplierId?: boolean
+  kind?: boolean
+  method?: boolean
   isActive?: boolean
   deletedAt?: boolean
   createdAt?: boolean
@@ -1667,19 +2062,23 @@ export type ItemSelectScalar = {
   categoryId?: boolean
   brand?: boolean
   size?: boolean
+  serialNo?: boolean
+  expireAt?: boolean
   unit?: boolean
   stockGudang?: boolean
   stockOperasional?: boolean
   onRequest?: boolean
   minStock?: boolean
   supplierId?: boolean
+  kind?: boolean
+  method?: boolean
   isActive?: boolean
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "categoryId" | "brand" | "size" | "unit" | "stockGudang" | "stockOperasional" | "onRequest" | "minStock" | "supplierId" | "isActive" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "categoryId" | "brand" | "size" | "serialNo" | "expireAt" | "unit" | "stockGudang" | "stockOperasional" | "onRequest" | "minStock" | "supplierId" | "kind" | "method" | "isActive" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["item"]>
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ItemCategoryDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.Item$supplierArgs<ExtArgs>
@@ -1687,6 +2086,7 @@ export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   requestItems?: boolean | Prisma.Item$requestItemsArgs<ExtArgs>
   deliveryItems?: boolean | Prisma.Item$deliveryItemsArgs<ExtArgs>
   turnoverItems?: boolean | Prisma.Item$turnoverItemsArgs<ExtArgs>
+  stockLedger?: boolean | Prisma.Item$stockLedgerArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1707,6 +2107,7 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     requestItems: Prisma.$RequestItemPayload<ExtArgs>[]
     deliveryItems: Prisma.$DeliveryNoteItemPayload<ExtArgs>[]
     turnoverItems: Prisma.$TurnoverItemPayload<ExtArgs>[]
+    stockLedger: Prisma.$StockLedgerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1715,12 +2116,16 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     categoryId: string
     brand: string | null
     size: string | null
+    serialNo: string | null
+    expireAt: Date | null
     unit: string
     stockGudang: number
     stockOperasional: number
     onRequest: number
     minStock: number
     supplierId: string | null
+    kind: string
+    method: string | null
     isActive: boolean
     deletedAt: Date | null
     createdAt: Date
@@ -2125,6 +2530,7 @@ export interface Prisma__ItemClient<T, Null = never, ExtArgs extends runtime.Typ
   requestItems<T extends Prisma.Item$requestItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$requestItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deliveryItems<T extends Prisma.Item$deliveryItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$deliveryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliveryNoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   turnoverItems<T extends Prisma.Item$turnoverItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$turnoverItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnoverItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockLedger<T extends Prisma.Item$stockLedgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$stockLedgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2160,12 +2566,16 @@ export interface ItemFieldRefs {
   readonly categoryId: Prisma.FieldRef<"Item", 'String'>
   readonly brand: Prisma.FieldRef<"Item", 'String'>
   readonly size: Prisma.FieldRef<"Item", 'String'>
+  readonly serialNo: Prisma.FieldRef<"Item", 'String'>
+  readonly expireAt: Prisma.FieldRef<"Item", 'DateTime'>
   readonly unit: Prisma.FieldRef<"Item", 'String'>
   readonly stockGudang: Prisma.FieldRef<"Item", 'Int'>
   readonly stockOperasional: Prisma.FieldRef<"Item", 'Int'>
   readonly onRequest: Prisma.FieldRef<"Item", 'Int'>
   readonly minStock: Prisma.FieldRef<"Item", 'Int'>
   readonly supplierId: Prisma.FieldRef<"Item", 'String'>
+  readonly kind: Prisma.FieldRef<"Item", 'String'>
+  readonly method: Prisma.FieldRef<"Item", 'String'>
   readonly isActive: Prisma.FieldRef<"Item", 'Boolean'>
   readonly deletedAt: Prisma.FieldRef<"Item", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Item", 'DateTime'>
@@ -2683,6 +3093,30 @@ export type Item$turnoverItemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.TurnoverItemScalarFieldEnum | Prisma.TurnoverItemScalarFieldEnum[]
+}
+
+/**
+ * Item.stockLedger
+ */
+export type Item$stockLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
 }
 
 /**

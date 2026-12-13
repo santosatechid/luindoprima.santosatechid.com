@@ -81,7 +81,9 @@ export default function StockPage() {
           item.stockGudang > 0 &&
           item.stockGudang <= item.minStock) ||
         (stockFilter === "EMPTY" && item.stockGudang === 0);
-      return matchesSearch && matchesCategory && matchesSupplier && matchesStock;
+      return (
+        matchesSearch && matchesCategory && matchesSupplier && matchesStock
+      );
     });
   }, [items, search, category, supplierFilter, stockFilter]);
 
@@ -285,7 +287,9 @@ export default function StockPage() {
               size="sm"
               onClick={tab === "summary" ? exportSummary : exportCsv}
               disabled={
-                tab === "summary" ? summaryRows.length === 0 : filtered.length === 0
+                tab === "summary"
+                  ? summaryRows.length === 0
+                  : filtered.length === 0
               }
             >
               <Download />
@@ -339,171 +343,217 @@ export default function StockPage() {
         </TabsList>
 
         <TabsContent value="stock" className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <div className="border-border flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border px-3">
-          <Search className="text-muted-foreground size-3.5" />
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Cari nama, kode, atau merek item…"
-            className="h-9 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
-          />
-        </div>
-        <SearchableSelect
-          value={category}
-          onValueChange={setCategory}
-          searchPlaceholder="Cari kategori…"
-          options={[
-            { value: "ALL", label: "Semua kategori" },
-            ...categories.map((row) => ({
-              value: row.id,
-              label: row.name,
-              hint: row.code,
-            })),
-          ]}
-          className="h-9 w-full text-xs sm:w-[170px]"
-        />
-        <SearchableSelect
-          value={supplierFilter}
-          onValueChange={setSupplierFilter}
-          searchPlaceholder="Cari supplier…"
-          options={[
-            { value: "ALL", label: "Semua supplier" },
-            ...suppliers.map((supplier) => ({
-              value: supplier.id,
-              label: supplier.name,
-            })),
-          ]}
-          className="h-9 w-full text-xs sm:w-[170px]"
-        />
-        <SearchableSelect
-          value={stockFilter}
-          onValueChange={setStockFilter}
-          searchPlaceholder="Cari status stok…"
-          options={[
-            { value: "ALL", label: "Semua stok" },
-            { value: "SAFE", label: "Aman" },
-            { value: "LOW", label: "Menipis" },
-            { value: "EMPTY", label: "Habis" },
-          ]}
-          className="h-9 w-full text-xs sm:w-[150px]"
-        />
-      </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <div className="border-border flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border px-3">
+              <Search className="text-muted-foreground size-3.5" />
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Cari nama, kode, atau merek item…"
+                className="h-9 border-0 bg-transparent px-0 text-xs shadow-none focus-visible:ring-0"
+              />
+            </div>
+            <SearchableSelect
+              value={category}
+              onValueChange={setCategory}
+              searchPlaceholder="Cari kategori…"
+              options={[
+                { value: "ALL", label: "Semua kategori" },
+                ...categories.map((row) => ({
+                  value: row.id,
+                  label: row.name,
+                  hint: row.code,
+                })),
+              ]}
+              className="h-9 w-full text-xs sm:w-[170px]"
+            />
+            <SearchableSelect
+              value={supplierFilter}
+              onValueChange={setSupplierFilter}
+              searchPlaceholder="Cari supplier…"
+              options={[
+                { value: "ALL", label: "Semua supplier" },
+                ...suppliers.map((supplier) => ({
+                  value: supplier.id,
+                  label: supplier.name,
+                })),
+              ]}
+              className="h-9 w-full text-xs sm:w-[170px]"
+            />
+            <SearchableSelect
+              value={stockFilter}
+              onValueChange={setStockFilter}
+              searchPlaceholder="Cari status stok…"
+              options={[
+                { value: "ALL", label: "Semua stok" },
+                { value: "SAFE", label: "Aman" },
+                { value: "LOW", label: "Menipis" },
+                { value: "EMPTY", label: "Habis" },
+              ]}
+              className="h-9 w-full text-xs sm:w-[150px]"
+            />
+          </div>
 
-      <div className="bg-card border-border overflow-x-auto rounded-xl border">
-        {isLoading ? (
-          <TableSkeleton rows={8} columns={7} />
-        ) : filtered.length === 0 ? (
-          <EmptyState
-            title="Tidak ada item"
-            description="Ubah pencarian atau filter untuk melihat item lain."
-          />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead className="w-24">Kode</TableHead>
-                <TableHead>Item</TableHead>
-                <TableHead className="w-28">Kategori</TableHead>
-                <TableHead className="w-20">Gudang</TableHead>
-                <TableHead className="w-28">Operasional</TableHead>
-                <TableHead className="w-20">Minimum</TableHead>
-                <TableHead className="w-28">Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filtered.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell className="text-xs font-medium">
-                    {item.code}
-                  </TableCell>
-                  <TableCell>
-                    <p className="text-xs font-medium">{item.name}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
-                      {item.brand ?? "—"} ·{" "}
-                      {item.supplier?.name ?? "Tanpa supplier"}
-                    </p>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {item.category?.name ?? "—"}
-                  </TableCell>
-                  <TableCell className="text-xs font-medium">
-                    {item.stockGudang} {item.unit}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {item.stockOperasional} {item.unit}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {item.minStock}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge status={stockStatus(item)} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </div>
+          <div className="bg-card border-border rounded-xl border">
+            {isLoading ? (
+              <TableSkeleton rows={8} columns={6} />
+            ) : filtered.length === 0 ? (
+              <EmptyState
+                title="Tidak ada item"
+                description="Ubah pencarian atau filter untuk melihat item lain."
+              />
+            ) : (
+              <>
+                <div className="flex flex-col gap-2.5 p-2.5 md:hidden">
+                  {filtered.map((item) => (
+                    <div
+                      key={item.id}
+                      className="bg-card border-border rounded-lg border p-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-muted-foreground text-[10.5px] font-medium">
+                            {item.code}
+                          </p>
+                          <p className="text-[12.5px] leading-snug font-semibold">
+                            {item.name}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px]">
+                            {item.brand ?? "—"} · {item.category?.name ?? "—"}
+                          </p>
+                        </div>
+                        <StatusBadge status={stockStatus(item)} />
+                      </div>
+                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+                        <div className="col-span-2 min-w-0">
+                          <dt className="text-muted-foreground text-[10px]">
+                            Supplier
+                          </dt>
+                          <dd
+                            className="truncate"
+                            title={item.supplier?.name ?? "Tanpa supplier"}
+                          >
+                            {item.supplier?.name ?? "Tanpa supplier"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Stok gudang
+                          </dt>
+                          <dd className="font-medium">
+                            {item.stockGudang} {item.unit}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Stok operasional
+                          </dt>
+                          <dd>
+                            {item.stockOperasional} {item.unit}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Minimum
+                          </dt>
+                          <dd>
+                            {item.minStock} {item.unit}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Satuan
+                          </dt>
+                          <dd>{item.unit}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  ))}
+                </div>
 
-      <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-        <span>
-          Menampilkan {filtered.length} dari {items.length} item.
-        </span>
-        <span>
-          Diperbarui:{" "}
-          {dataUpdatedAt ? formatDateTime(new Date(dataUpdatedAt)) : "—"}
-        </span>
-      </div>
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/60">
+                        <TableHead className="px-3">Item</TableHead>
+                        <TableHead className="px-3">Stok</TableHead>
+                        <TableHead className="px-3">Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filtered.map((item) => (
+                        <TableRow key={item.id}>
+                          <TableCell className="px-3 whitespace-normal">
+                            <p className="text-muted-foreground text-[10.5px] font-medium">
+                              {item.code}
+                            </p>
+                            <p className="text-xs font-medium">{item.name}</p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {item.brand ?? "—"} ·{" "}
+                              {item.supplier?.name ?? "Tanpa supplier"}
+                            </p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {item.category?.name ?? "—"}
+                            </p>
+                          </TableCell>
+                          <TableCell className="px-3 text-xs whitespace-normal">
+                            <p className="font-medium">
+                              Gudang {item.stockGudang} {item.unit}
+                            </p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              Operasional {item.stockOperasional} {item.unit}
+                            </p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              Min {item.minStock} {item.unit}
+                            </p>
+                          </TableCell>
+                          <TableCell className="px-3">
+                            <StatusBadge status={stockStatus(item)} />
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+            <span>
+              Menampilkan {filtered.length} dari {items.length} item.
+            </span>
+            <span>
+              Diperbarui:{" "}
+              {dataUpdatedAt ? formatDateTime(new Date(dataUpdatedAt)) : "—"}
+            </span>
+          </div>
         </TabsContent>
 
         <TabsContent value="summary" className="flex flex-col gap-3">
-          <div className="bg-card border-border overflow-x-auto rounded-xl border">
+          <div className="bg-card border-border rounded-xl border">
             {summaryRows.length === 0 ? (
               <EmptyState
                 title="Belum ada barang keluar"
                 description="Ringkasan terbentuk setelah surat jalan dikonfirmasi Admin."
               />
             ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-muted/60">
-                    <TableHead>Barang</TableHead>
-                    <TableHead className="w-44">Pelanggan</TableHead>
-                    <TableHead className="w-40">Leader</TableHead>
-                    <TableHead className="w-20 text-right">Dikirim</TableHead>
-                    <TableHead className="w-20 text-right">Terpakai</TableHead>
-                    <TableHead className="w-20 text-right">Kembali</TableHead>
-                    <TableHead className="w-20 text-right">Rusak</TableHead>
-                    <TableHead className="w-24 text-right">Stok</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
+              <>
+                <div className="flex flex-col gap-2.5 p-2.5 md:hidden">
                   {summaryRows.map((row) => (
-                    <TableRow key={row.key}>
-                      <TableCell>
-                        <p className="text-xs font-medium">{row.name}</p>
-                        <p className="text-muted-foreground text-[10.5px]">
-                          {row.code} · {row.size ?? "—"} · {row.unit}
-                        </p>
-                      </TableCell>
-                      <TableCell className="text-xs">{row.customer}</TableCell>
-                      <TableCell className="text-muted-foreground text-xs">
-                        {Array.from(row.leaders).join(", ")}
-                      </TableCell>
-                      <TableCell className="text-right text-xs tabular-nums">
-                        {row.delivered}
-                      </TableCell>
-                      <TableCell className="text-right text-xs tabular-nums">
-                        {row.used}
-                      </TableCell>
-                      <TableCell className="text-right text-xs tabular-nums">
-                        {row.returned}
-                      </TableCell>
-                      <TableCell className="text-right text-xs tabular-nums">
-                        {row.damaged}
-                      </TableCell>
-                      <TableCell className="text-right">
+                    <div
+                      key={row.key}
+                      className="bg-card border-border rounded-lg border p-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-[12.5px] leading-snug font-semibold">
+                            {row.name}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px]">
+                            {row.code} · {row.size ?? "—"} · {row.unit}
+                          </p>
+                        </div>
                         <StatusBadge
                           status={
                             row.stockGudang === 0
@@ -514,11 +564,130 @@ export default function StockPage() {
                           }
                           label={`${row.stockGudang} ${row.unit}`}
                         />
-                      </TableCell>
-                    </TableRow>
+                      </div>
+                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+                        <div className="min-w-0">
+                          <dt className="text-muted-foreground text-[10px]">
+                            Pelanggan
+                          </dt>
+                          <dd className="truncate" title={row.customer}>
+                            {row.customer}
+                          </dd>
+                        </div>
+                        <div className="min-w-0">
+                          <dt className="text-muted-foreground text-[10px]">
+                            Leader
+                          </dt>
+                          <dd
+                            className="truncate"
+                            title={Array.from(row.leaders).join(", ")}
+                          >
+                            {Array.from(row.leaders).join(", ")}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Dikirim
+                          </dt>
+                          <dd className="tabular-nums">{row.delivered}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Terpakai
+                          </dt>
+                          <dd className="tabular-nums">{row.used}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Kembali
+                          </dt>
+                          <dd className="tabular-nums">{row.returned}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Rusak
+                          </dt>
+                          <dd className="tabular-nums">{row.damaged}</dd>
+                        </div>
+                      </dl>
+                    </div>
                   ))}
-                </TableBody>
-              </Table>
+                </div>
+
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/60">
+                        <TableHead className="px-3">Barang</TableHead>
+                        <TableHead className="px-3">Pelanggan</TableHead>
+                        <TableHead className="hidden px-3 xl:table-cell">
+                          Leader
+                        </TableHead>
+                        <TableHead className="px-3">Alur</TableHead>
+                        <TableHead className="px-3 text-right">Stok</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {summaryRows.map((row) => (
+                        <TableRow key={row.key}>
+                          <TableCell className="px-3 whitespace-normal">
+                            <p className="text-xs font-medium">{row.name}</p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {row.code} · {row.size ?? "—"} · {row.unit}
+                            </p>
+                          </TableCell>
+                          <TableCell className="px-3 text-xs whitespace-normal">
+                            {row.customer}
+                          </TableCell>
+                          <TableCell className="text-muted-foreground hidden px-3 text-xs whitespace-normal xl:table-cell">
+                            {Array.from(row.leaders).join(", ")}
+                          </TableCell>
+                          <TableCell className="px-3">
+                            <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10.5px] tabular-nums">
+                              <span className="text-muted-foreground">
+                                Kirim{" "}
+                                <span className="text-foreground font-medium">
+                                  {row.delivered}
+                                </span>
+                              </span>
+                              <span className="text-muted-foreground">
+                                Pakai{" "}
+                                <span className="text-foreground font-medium">
+                                  {row.used}
+                                </span>
+                              </span>
+                              <span className="text-muted-foreground">
+                                Kembali{" "}
+                                <span className="text-foreground font-medium">
+                                  {row.returned}
+                                </span>
+                              </span>
+                              <span className="text-muted-foreground">
+                                Rusak{" "}
+                                <span className="text-foreground font-medium">
+                                  {row.damaged}
+                                </span>
+                              </span>
+                            </div>
+                          </TableCell>
+                          <TableCell className="px-3 text-right">
+                            <StatusBadge
+                              status={
+                                row.stockGudang === 0
+                                  ? "EMPTY"
+                                  : row.stockGudang <= row.minStock
+                                    ? "LOW"
+                                    : "SAFE"
+                              }
+                              label={`${row.stockGudang} ${row.unit}`}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
             )}
           </div>
           <p className="text-muted-foreground text-[11.5px]">

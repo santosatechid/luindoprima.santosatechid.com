@@ -6,6 +6,10 @@ export type RequestStatus =
 export type DeliveryStatus = "ISSUED" | "CONFIRMED" | "COMPLETED";
 export type TurnoverStatus = "DRAFT" | "SUBMITTED" | "VERIFIED";
 
+export type RequestMethod = "RT" | "NDT";
+export type ItemKind = "CONSUMABLE" | "EQUIPMENT";
+export type TestMethod = "RT" | "UT" | "PT" | "MT" | "OTHER";
+
 export type ItemCategoryRef = { id: string; code: string; name: string };
 
 export type ItemCategory = ItemCategoryRef & {
@@ -22,11 +26,15 @@ export type Item = {
   brand: string | null;
   size: string | null;
   unit: string;
+  serialNo: string | null;
+  expireAt: string | null;
   stockGudang: number;
   stockOperasional: number;
   onRequest: number;
   minStock: number;
   supplierId: string | null;
+  kind: string;
+  method: string | null;
   isActive: boolean;
   supplier?: { id: string; name: string } | null;
   category?: ItemCategoryRef;
@@ -64,7 +72,12 @@ export type Personnel = {
 };
 
 /// Salinan personel yang dibekukan di request saat surat tugas dibuat.
-export type RequestPersonnel = { name: string; position: string };
+export type RequestPersonnel = {
+  name: string;
+  position: string;
+  note?: string | null;
+  personnelId?: string | null;
+};
 
 export type Supplier = {
   id: string;
@@ -100,6 +113,9 @@ export type RequestItem = {
   id: string;
   itemId: string;
   qty: number;
+  serialNo: string | null;
+  checked: boolean;
+  note: string | null;
   item: Item;
 };
 
@@ -113,6 +129,12 @@ export type InventoryRequest = {
   estimatedDoneAt: string | null;
   note: string | null;
   personnel: RequestPersonnel[] | null;
+  method: RequestMethod;
+  letterNo: string | null;
+  letterDate: string | null;
+  location: string | null;
+  project: string | null;
+  crew?: RequestPersonnel[];
   status: RequestStatus;
   adminNote: string | null;
   directorNote: string | null;

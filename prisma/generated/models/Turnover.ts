@@ -226,6 +226,8 @@ export type TurnoverWhereInput = {
   submittedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   verifiedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.TurnoverItemListRelationFilter
+  ledger?: Prisma.StockLedgerListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
 }
 
 export type TurnoverOrderByWithRelationInput = {
@@ -243,6 +245,8 @@ export type TurnoverOrderByWithRelationInput = {
   submittedBy?: Prisma.UserOrderByWithRelationInput
   verifiedBy?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.TurnoverItemOrderByRelationAggregateInput
+  ledger?: Prisma.StockLedgerOrderByRelationAggregateInput
+  timesheetEntries?: Prisma.TimesheetEntryOrderByRelationAggregateInput
 }
 
 export type TurnoverWhereUniqueInput = Prisma.AtLeast<{
@@ -263,6 +267,8 @@ export type TurnoverWhereUniqueInput = Prisma.AtLeast<{
   submittedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   verifiedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.TurnoverItemListRelationFilter
+  ledger?: Prisma.StockLedgerListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
 }, "id" | "deliveryNoteId">
 
 export type TurnoverOrderByWithAggregationInput = {
@@ -309,6 +315,8 @@ export type TurnoverCreateInput = {
   submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
   verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
   items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUncheckedCreateInput = {
@@ -323,6 +331,8 @@ export type TurnoverUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUpdateInput = {
@@ -337,6 +347,8 @@ export type TurnoverUpdateInput = {
   submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
   verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
   items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateInput = {
@@ -351,6 +363,8 @@ export type TurnoverUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverCreateManyInput = {
@@ -578,6 +592,38 @@ export type TurnoverUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TurnoverUpdateToOneWithWhereWithoutItemsInput, Prisma.TurnoverUpdateWithoutItemsInput>, Prisma.TurnoverUncheckedUpdateWithoutItemsInput>
 }
 
+export type TurnoverCreateNestedOneWithoutTimesheetEntriesInput = {
+  create?: Prisma.XOR<Prisma.TurnoverCreateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.TurnoverCreateOrConnectWithoutTimesheetEntriesInput
+  connect?: Prisma.TurnoverWhereUniqueInput
+}
+
+export type TurnoverUpdateOneWithoutTimesheetEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.TurnoverCreateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.TurnoverCreateOrConnectWithoutTimesheetEntriesInput
+  upsert?: Prisma.TurnoverUpsertWithoutTimesheetEntriesInput
+  disconnect?: Prisma.TurnoverWhereInput | boolean
+  delete?: Prisma.TurnoverWhereInput | boolean
+  connect?: Prisma.TurnoverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TurnoverUpdateToOneWithWhereWithoutTimesheetEntriesInput, Prisma.TurnoverUpdateWithoutTimesheetEntriesInput>, Prisma.TurnoverUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type TurnoverCreateNestedOneWithoutLedgerInput = {
+  create?: Prisma.XOR<Prisma.TurnoverCreateWithoutLedgerInput, Prisma.TurnoverUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.TurnoverCreateOrConnectWithoutLedgerInput
+  connect?: Prisma.TurnoverWhereUniqueInput
+}
+
+export type TurnoverUpdateOneWithoutLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.TurnoverCreateWithoutLedgerInput, Prisma.TurnoverUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.TurnoverCreateOrConnectWithoutLedgerInput
+  upsert?: Prisma.TurnoverUpsertWithoutLedgerInput
+  disconnect?: Prisma.TurnoverWhereInput | boolean
+  delete?: Prisma.TurnoverWhereInput | boolean
+  connect?: Prisma.TurnoverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TurnoverUpdateToOneWithWhereWithoutLedgerInput, Prisma.TurnoverUpdateWithoutLedgerInput>, Prisma.TurnoverUncheckedUpdateWithoutLedgerInput>
+}
+
 export type TurnoverCreateWithoutSubmittedByInput = {
   id?: string
   status?: string
@@ -589,6 +635,8 @@ export type TurnoverCreateWithoutSubmittedByInput = {
   deliveryNote: Prisma.DeliveryNoteCreateNestedOneWithoutTurnoverInput
   verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
   items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUncheckedCreateWithoutSubmittedByInput = {
@@ -602,6 +650,8 @@ export type TurnoverUncheckedCreateWithoutSubmittedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverCreateOrConnectWithoutSubmittedByInput = {
@@ -625,6 +675,8 @@ export type TurnoverCreateWithoutVerifiedByInput = {
   deliveryNote: Prisma.DeliveryNoteCreateNestedOneWithoutTurnoverInput
   submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
   items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUncheckedCreateWithoutVerifiedByInput = {
@@ -638,6 +690,8 @@ export type TurnoverUncheckedCreateWithoutVerifiedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverCreateOrConnectWithoutVerifiedByInput = {
@@ -709,6 +763,8 @@ export type TurnoverCreateWithoutDeliveryNoteInput = {
   submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
   verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
   items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUncheckedCreateWithoutDeliveryNoteInput = {
@@ -722,6 +778,8 @@ export type TurnoverUncheckedCreateWithoutDeliveryNoteInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverCreateOrConnectWithoutDeliveryNoteInput = {
@@ -751,6 +809,8 @@ export type TurnoverUpdateWithoutDeliveryNoteInput = {
   submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
   verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
   items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateWithoutDeliveryNoteInput = {
@@ -764,6 +824,8 @@ export type TurnoverUncheckedUpdateWithoutDeliveryNoteInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverCreateWithoutItemsInput = {
@@ -777,6 +839,8 @@ export type TurnoverCreateWithoutItemsInput = {
   deliveryNote: Prisma.DeliveryNoteCreateNestedOneWithoutTurnoverInput
   submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
   verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverUncheckedCreateWithoutItemsInput = {
@@ -790,6 +854,8 @@ export type TurnoverUncheckedCreateWithoutItemsInput = {
   verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
 }
 
 export type TurnoverCreateOrConnectWithoutItemsInput = {
@@ -819,6 +885,8 @@ export type TurnoverUpdateWithoutItemsInput = {
   deliveryNote?: Prisma.DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput
   submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
   verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateWithoutItemsInput = {
@@ -832,6 +900,160 @@ export type TurnoverUncheckedUpdateWithoutItemsInput = {
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
+}
+
+export type TurnoverCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  status?: string
+  note?: string | null
+  submittedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deliveryNote: Prisma.DeliveryNoteCreateNestedOneWithoutTurnoverInput
+  submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
+  items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerCreateNestedManyWithoutTurnoverInput
+}
+
+export type TurnoverUncheckedCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  deliveryNoteId: string
+  status?: string
+  note?: string | null
+  submittedById: string
+  submittedAt?: Date | string | null
+  verifiedById?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  ledger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutTurnoverInput
+}
+
+export type TurnoverCreateOrConnectWithoutTimesheetEntriesInput = {
+  where: Prisma.TurnoverWhereUniqueInput
+  create: Prisma.XOR<Prisma.TurnoverCreateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedCreateWithoutTimesheetEntriesInput>
+}
+
+export type TurnoverUpsertWithoutTimesheetEntriesInput = {
+  update: Prisma.XOR<Prisma.TurnoverUpdateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedUpdateWithoutTimesheetEntriesInput>
+  create: Prisma.XOR<Prisma.TurnoverCreateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedCreateWithoutTimesheetEntriesInput>
+  where?: Prisma.TurnoverWhereInput
+}
+
+export type TurnoverUpdateToOneWithWhereWithoutTimesheetEntriesInput = {
+  where?: Prisma.TurnoverWhereInput
+  data: Prisma.XOR<Prisma.TurnoverUpdateWithoutTimesheetEntriesInput, Prisma.TurnoverUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type TurnoverUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deliveryNote?: Prisma.DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput
+  submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
+  verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
+  items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+}
+
+export type TurnoverUncheckedUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryNoteId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+}
+
+export type TurnoverCreateWithoutLedgerInput = {
+  id?: string
+  status?: string
+  note?: string | null
+  submittedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deliveryNote: Prisma.DeliveryNoteCreateNestedOneWithoutTurnoverInput
+  submittedBy: Prisma.UserCreateNestedOneWithoutTurnoversInput
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutVerifiedTurnoversInput
+  items?: Prisma.TurnoverItemCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutTurnoverInput
+}
+
+export type TurnoverUncheckedCreateWithoutLedgerInput = {
+  id?: string
+  deliveryNoteId: string
+  status?: string
+  note?: string | null
+  submittedById: string
+  submittedAt?: Date | string | null
+  verifiedById?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.TurnoverItemUncheckedCreateNestedManyWithoutTurnoverInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutTurnoverInput
+}
+
+export type TurnoverCreateOrConnectWithoutLedgerInput = {
+  where: Prisma.TurnoverWhereUniqueInput
+  create: Prisma.XOR<Prisma.TurnoverCreateWithoutLedgerInput, Prisma.TurnoverUncheckedCreateWithoutLedgerInput>
+}
+
+export type TurnoverUpsertWithoutLedgerInput = {
+  update: Prisma.XOR<Prisma.TurnoverUpdateWithoutLedgerInput, Prisma.TurnoverUncheckedUpdateWithoutLedgerInput>
+  create: Prisma.XOR<Prisma.TurnoverCreateWithoutLedgerInput, Prisma.TurnoverUncheckedCreateWithoutLedgerInput>
+  where?: Prisma.TurnoverWhereInput
+}
+
+export type TurnoverUpdateToOneWithWhereWithoutLedgerInput = {
+  where?: Prisma.TurnoverWhereInput
+  data: Prisma.XOR<Prisma.TurnoverUpdateWithoutLedgerInput, Prisma.TurnoverUncheckedUpdateWithoutLedgerInput>
+}
+
+export type TurnoverUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deliveryNote?: Prisma.DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput
+  submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
+  verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
+  items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
+}
+
+export type TurnoverUncheckedUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryNoteId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.StringFieldUpdateOperationsInput | string
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverCreateManySubmittedByInput = {
@@ -869,6 +1091,8 @@ export type TurnoverUpdateWithoutSubmittedByInput = {
   deliveryNote?: Prisma.DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput
   verifiedBy?: Prisma.UserUpdateOneWithoutVerifiedTurnoversNestedInput
   items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateWithoutSubmittedByInput = {
@@ -882,6 +1106,8 @@ export type TurnoverUncheckedUpdateWithoutSubmittedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateManyWithoutSubmittedByInput = {
@@ -907,6 +1133,8 @@ export type TurnoverUpdateWithoutVerifiedByInput = {
   deliveryNote?: Prisma.DeliveryNoteUpdateOneRequiredWithoutTurnoverNestedInput
   submittedBy?: Prisma.UserUpdateOneRequiredWithoutTurnoversNestedInput
   items?: Prisma.TurnoverItemUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateWithoutVerifiedByInput = {
@@ -920,6 +1148,8 @@ export type TurnoverUncheckedUpdateWithoutVerifiedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.TurnoverItemUncheckedUpdateManyWithoutTurnoverNestedInput
+  ledger?: Prisma.StockLedgerUncheckedUpdateManyWithoutTurnoverNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutTurnoverNestedInput
 }
 
 export type TurnoverUncheckedUpdateManyWithoutVerifiedByInput = {
@@ -941,10 +1171,14 @@ export type TurnoverUncheckedUpdateManyWithoutVerifiedByInput = {
 
 export type TurnoverCountOutputType = {
   items: number
+  ledger: number
+  timesheetEntries: number
 }
 
 export type TurnoverCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | TurnoverCountOutputTypeCountItemsArgs
+  ledger?: boolean | TurnoverCountOutputTypeCountLedgerArgs
+  timesheetEntries?: boolean | TurnoverCountOutputTypeCountTimesheetEntriesArgs
 }
 
 /**
@@ -964,6 +1198,20 @@ export type TurnoverCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.TurnoverItemWhereInput
 }
 
+/**
+ * TurnoverCountOutputType without action
+ */
+export type TurnoverCountOutputTypeCountLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
+/**
+ * TurnoverCountOutputType without action
+ */
+export type TurnoverCountOutputTypeCountTimesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetEntryWhereInput
+}
+
 
 export type TurnoverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -980,6 +1228,8 @@ export type TurnoverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   submittedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   verifiedBy?: boolean | Prisma.Turnover$verifiedByArgs<ExtArgs>
   items?: boolean | Prisma.Turnover$itemsArgs<ExtArgs>
+  ledger?: boolean | Prisma.Turnover$ledgerArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.Turnover$timesheetEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TurnoverCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["turnover"]>
 
@@ -1034,6 +1284,8 @@ export type TurnoverInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   submittedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   verifiedBy?: boolean | Prisma.Turnover$verifiedByArgs<ExtArgs>
   items?: boolean | Prisma.Turnover$itemsArgs<ExtArgs>
+  ledger?: boolean | Prisma.Turnover$ledgerArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.Turnover$timesheetEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.TurnoverCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TurnoverIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1054,6 +1306,8 @@ export type $TurnoverPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     submittedBy: Prisma.$UserPayload<ExtArgs>
     verifiedBy: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$TurnoverItemPayload<ExtArgs>[]
+    ledger: Prisma.$StockLedgerPayload<ExtArgs>[]
+    timesheetEntries: Prisma.$TimesheetEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1464,6 +1718,8 @@ export interface Prisma__TurnoverClient<T, Null = never, ExtArgs extends runtime
   submittedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   verifiedBy<T extends Prisma.Turnover$verifiedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turnover$verifiedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Turnover$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turnover$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnoverItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledger<T extends Prisma.Turnover$ledgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turnover$ledgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetEntries<T extends Prisma.Turnover$timesheetEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Turnover$timesheetEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1944,6 +2200,54 @@ export type Turnover$itemsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.TurnoverItemScalarFieldEnum | Prisma.TurnoverItemScalarFieldEnum[]
+}
+
+/**
+ * Turnover.ledger
+ */
+export type Turnover$ledgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
+}
+
+/**
+ * Turnover.timesheetEntries
+ */
+export type Turnover$timesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetEntry
+   */
+  select?: Prisma.TimesheetEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetEntry
+   */
+  omit?: Prisma.TimesheetEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetEntryWhereInput
+  orderBy?: Prisma.TimesheetEntryOrderByWithRelationInput | Prisma.TimesheetEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetEntryScalarFieldEnum | Prisma.TimesheetEntryScalarFieldEnum[]
 }
 
 /**

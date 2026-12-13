@@ -239,6 +239,8 @@ export type CustomerWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   requests?: Prisma.RequestListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
+  stockLedger?: Prisma.StockLedgerListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -255,6 +257,8 @@ export type CustomerOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requests?: Prisma.RequestOrderByRelationAggregateInput
+  timesheetEntries?: Prisma.TimesheetEntryOrderByRelationAggregateInput
+  stockLedger?: Prisma.StockLedgerOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +278,8 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   requests?: Prisma.RequestListRelationFilter
+  timesheetEntries?: Prisma.TimesheetEntryListRelationFilter
+  stockLedger?: Prisma.StockLedgerListRelationFilter
 }, "id" | "code">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -326,6 +332,8 @@ export type CustomerCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.RequestCreateNestedManyWithoutCustomerInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -342,6 +350,8 @@ export type CustomerUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requests?: Prisma.RequestUncheckedCreateNestedManyWithoutCustomerInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -358,6 +368,8 @@ export type CustomerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.RequestUpdateManyWithoutCustomerNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -374,6 +386,8 @@ export type CustomerUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requests?: Prisma.RequestUncheckedUpdateManyWithoutCustomerNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -487,6 +501,38 @@ export type CustomerUpdateOneWithoutRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutRequestsInput, Prisma.CustomerUpdateWithoutRequestsInput>, Prisma.CustomerUncheckedUpdateWithoutRequestsInput>
 }
 
+export type CustomerCreateNestedOneWithoutTimesheetEntriesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutTimesheetEntriesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutTimesheetEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedCreateWithoutTimesheetEntriesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutTimesheetEntriesInput
+  upsert?: Prisma.CustomerUpsertWithoutTimesheetEntriesInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutTimesheetEntriesInput, Prisma.CustomerUpdateWithoutTimesheetEntriesInput>, Prisma.CustomerUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type CustomerCreateNestedOneWithoutStockLedgerInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutStockLedgerInput, Prisma.CustomerUncheckedCreateWithoutStockLedgerInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutStockLedgerInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutStockLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutStockLedgerInput, Prisma.CustomerUncheckedCreateWithoutStockLedgerInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutStockLedgerInput
+  upsert?: Prisma.CustomerUpsertWithoutStockLedgerInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutStockLedgerInput, Prisma.CustomerUpdateWithoutStockLedgerInput>, Prisma.CustomerUncheckedUpdateWithoutStockLedgerInput>
+}
+
 export type CustomerCreateWithoutRequestsInput = {
   id?: string
   code: string
@@ -500,6 +546,8 @@ export type CustomerCreateWithoutRequestsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutRequestsInput = {
@@ -515,6 +563,8 @@ export type CustomerUncheckedCreateWithoutRequestsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutRequestsInput = {
@@ -546,6 +596,8 @@ export type CustomerUpdateWithoutRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutRequestsInput = {
@@ -561,6 +613,176 @@ export type CustomerUncheckedUpdateWithoutRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  code: string
+  name: string
+  company?: string | null
+  contact?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  note?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.RequestCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutTimesheetEntriesInput = {
+  id?: string
+  code: string
+  name: string
+  company?: string | null
+  contact?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  note?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutCustomerInput
+  stockLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutTimesheetEntriesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedCreateWithoutTimesheetEntriesInput>
+}
+
+export type CustomerUpsertWithoutTimesheetEntriesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedUpdateWithoutTimesheetEntriesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedCreateWithoutTimesheetEntriesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutTimesheetEntriesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutTimesheetEntriesInput, Prisma.CustomerUncheckedUpdateWithoutTimesheetEntriesInput>
+}
+
+export type CustomerUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.RequestUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutCustomerNestedInput
+  stockLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutStockLedgerInput = {
+  id?: string
+  code: string
+  name: string
+  company?: string | null
+  contact?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  note?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.RequestCreateNestedManyWithoutCustomerInput
+  timesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutStockLedgerInput = {
+  id?: string
+  code: string
+  name: string
+  company?: string | null
+  contact?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  note?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutCustomerInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutStockLedgerInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutStockLedgerInput, Prisma.CustomerUncheckedCreateWithoutStockLedgerInput>
+}
+
+export type CustomerUpsertWithoutStockLedgerInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutStockLedgerInput, Prisma.CustomerUncheckedUpdateWithoutStockLedgerInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutStockLedgerInput, Prisma.CustomerUncheckedCreateWithoutStockLedgerInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutStockLedgerInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutStockLedgerInput, Prisma.CustomerUncheckedUpdateWithoutStockLedgerInput>
+}
+
+export type CustomerUpdateWithoutStockLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.RequestUpdateManyWithoutCustomerNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutStockLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutCustomerNestedInput
+  timesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -570,10 +792,14 @@ export type CustomerUncheckedUpdateWithoutRequestsInput = {
 
 export type CustomerCountOutputType = {
   requests: number
+  timesheetEntries: number
+  stockLedger: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requests?: boolean | CustomerCountOutputTypeCountRequestsArgs
+  timesheetEntries?: boolean | CustomerCountOutputTypeCountTimesheetEntriesArgs
+  stockLedger?: boolean | CustomerCountOutputTypeCountStockLedgerArgs
 }
 
 /**
@@ -593,6 +819,20 @@ export type CustomerCountOutputTypeCountRequestsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.RequestWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountTimesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetEntryWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountStockLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -608,6 +848,8 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   createdAt?: boolean
   updatedAt?: boolean
   requests?: boolean | Prisma.Customer$requestsArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.Customer$timesheetEntriesArgs<ExtArgs>
+  stockLedger?: boolean | Prisma.Customer$stockLedgerArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -659,6 +901,8 @@ export type CustomerSelectScalar = {
 export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "company" | "contact" | "phone" | "email" | "address" | "note" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requests?: boolean | Prisma.Customer$requestsArgs<ExtArgs>
+  timesheetEntries?: boolean | Prisma.Customer$timesheetEntriesArgs<ExtArgs>
+  stockLedger?: boolean | Prisma.Customer$stockLedgerArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -668,6 +912,8 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Customer"
   objects: {
     requests: Prisma.$RequestPayload<ExtArgs>[]
+    timesheetEntries: Prisma.$TimesheetEntryPayload<ExtArgs>[]
+    stockLedger: Prisma.$StockLedgerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1077,6 +1323,8 @@ readonly fields: CustomerFieldRefs;
 export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   requests<T extends Prisma.Customer$requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetEntries<T extends Prisma.Customer$timesheetEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$timesheetEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockLedger<T extends Prisma.Customer$stockLedgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$stockLedgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1532,6 +1780,54 @@ export type Customer$requestsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.RequestScalarFieldEnum | Prisma.RequestScalarFieldEnum[]
+}
+
+/**
+ * Customer.timesheetEntries
+ */
+export type Customer$timesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetEntry
+   */
+  select?: Prisma.TimesheetEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetEntry
+   */
+  omit?: Prisma.TimesheetEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetEntryWhereInput
+  orderBy?: Prisma.TimesheetEntryOrderByWithRelationInput | Prisma.TimesheetEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetEntryScalarFieldEnum | Prisma.TimesheetEntryScalarFieldEnum[]
+}
+
+/**
+ * Customer.stockLedger
+ */
+export type Customer$stockLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
 }
 
 /**

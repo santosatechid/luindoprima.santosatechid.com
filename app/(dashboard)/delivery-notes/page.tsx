@@ -1,6 +1,13 @@
 "use client";
 
-import { Check, Download, FilePlus, Printer, Search, Truck } from "lucide-react";
+import {
+  Check,
+  Download,
+  FilePlus,
+  Printer,
+  Search,
+  Truck,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -57,9 +64,7 @@ export default function DeliveryNotesPage() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
 
-  const customers = uniqueValues(
-    rows.map((row) => row.request.customer?.name),
-  );
+  const customers = uniqueValues(rows.map((row) => row.request.customer?.name));
   const query = search.trim().toLowerCase();
   const filtered = rows.filter((row) => {
     const matchesSearch =
@@ -110,11 +115,7 @@ export default function DeliveryNotesPage() {
         description="Terbitkan surat jalan untuk request yang disetujui, lalu konfirmasi barang keluar gudang."
         actions={
           <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => window.print()}
-            >
+            <Button variant="outline" size="sm" onClick={() => window.print()}>
               <Printer />
               Cetak
             </Button>
@@ -165,7 +166,10 @@ export default function DeliveryNotesPage() {
                     </div>
                   </div>
                   <DialogFooter>
-                    <Button variant="outline" onClick={() => setIssueOpen(false)}>
+                    <Button
+                      variant="outline"
+                      onClick={() => setIssueOpen(false)}
+                    >
                       Batal
                     </Button>
                     <Button
@@ -262,62 +266,160 @@ export default function DeliveryNotesPage() {
           </div>
 
           {isLoading ? (
-            <TableSkeleton rows={5} columns={6} />
+            <TableSkeleton rows={5} columns={4} />
           ) : filtered.length === 0 ? (
             <EmptyState
               title="Belum ada surat jalan"
               description="Terbitkan dari request yang telah disetujui Direktur."
             />
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Nomor</TableHead>
-                  <TableHead>Tanggal</TableHead>
-                  <TableHead>Leader</TableHead>
-                  <TableHead>Site</TableHead>
-                  <TableHead>Item</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              <div className="flex flex-col gap-2.5 md:hidden">
                 {filtered.map((row) => (
-                  <TableRow
+                  <div
                     key={row.id}
-                    className={`cursor-pointer transition-colors ${
+                    className={`flex cursor-pointer flex-col gap-2.5 rounded-xl border p-3 transition-colors ${
                       row.status === "ISSUED"
-                        ? "bg-info-surface hover:bg-info-chip"
+                        ? "border-info-border bg-info-surface"
                         : row.status === "CONFIRMED"
-                          ? "bg-warning-surface hover:bg-warning-chip"
-                          : "bg-success-surface hover:bg-success-chip"
+                          ? "border-warning-border bg-warning-surface"
+                          : "border-success-border bg-success-surface"
                     }`}
                     onClick={() => setSelectedId(row.id)}
                   >
-                    <TableCell>
-                      <p className="text-xs font-medium">{row.number}</p>
-                      <p className="text-muted-foreground text-[10.5px]">
-                        PO {row.request.poNo} · {row.request.customer?.name ?? "—"}
-                      </p>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {formatDate(row.issuedAt)}
-                    </TableCell>
-                    <TableCell className="text-xs">
-                      {row.request.leader.name}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {row.request.site}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-xs">
-                      {row.items.reduce((sum, item) => sum + item.qty, 0)} unit
-                    </TableCell>
-                    <TableCell>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium">{row.number}</p>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          {formatDate(row.issuedAt)} · {row.createdBy.name}
+                        </p>
+                      </div>
                       <StatusBadge status={row.status} />
-                    </TableCell>
-                  </TableRow>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                      <div className="col-span-2">
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Request · Pelanggan
+                        </p>
+                        <p className="font-medium">
+                          PO {row.request.poNo} ·{" "}
+                          {row.request.customer?.company ??
+                            row.request.customer?.name ??
+                            "—"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Site
+                        </p>
+                        <p className="font-medium">{row.request.site}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Leader
+                        </p>
+                        <p className="font-medium">{row.request.leader.name}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Item
+                        </p>
+                        <p className="font-medium">
+                          {row.items.reduce((sum, item) => sum + item.qty, 0)}{" "}
+                          unit · {row.items.length} item
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Kendaraan
+                        </p>
+                        <p className="font-medium">
+                          {row.vehicle ?? "Dibawa Leader"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="border-border flex items-center justify-end gap-2 border-t pt-2">
+                      <Button size="xs" variant="outline" asChild>
+                        <a
+                          href={`/api/delivery-notes/${row.id}/pdf`}
+                          download={`${row.number}.pdf`}
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <Download />
+                          PDF
+                        </a>
+                      </Button>
+                      <Button
+                        size="xs"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSelectedId(row.id);
+                        }}
+                      >
+                        Lihat detail
+                      </Button>
+                    </div>
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
+              </div>
+
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="px-2">Nomor</TableHead>
+                      <TableHead className="hidden px-2 xl:table-cell">
+                        Tanggal
+                      </TableHead>
+                      <TableHead className="hidden px-2 xl:table-cell">
+                        Leader
+                      </TableHead>
+                      <TableHead className="px-2">Item</TableHead>
+                      <TableHead className="px-2">Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filtered.map((row) => (
+                      <TableRow
+                        key={row.id}
+                        className={`cursor-pointer transition-colors ${
+                          row.status === "ISSUED"
+                            ? "bg-info-surface hover:bg-info-chip"
+                            : row.status === "CONFIRMED"
+                              ? "bg-warning-surface hover:bg-warning-chip"
+                              : "bg-success-surface hover:bg-success-chip"
+                        }`}
+                        onClick={() => setSelectedId(row.id)}
+                      >
+                        <TableCell className="px-2 whitespace-normal">
+                          <p className="text-xs font-medium">{row.number}</p>
+                          <p className="text-muted-foreground text-[10.5px] break-words">
+                            PO {row.request.poNo} ·{" "}
+                            {row.request.customer?.name ?? "—"} ·{" "}
+                            {row.request.site}
+                          </p>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden px-2 text-xs xl:table-cell">
+                          {formatDate(row.issuedAt)}
+                        </TableCell>
+                        <TableCell className="hidden px-2 text-xs xl:table-cell">
+                          {row.request.leader.name}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground px-2 text-xs">
+                          {row.items.reduce((sum, item) => sum + item.qty, 0)}{" "}
+                          unit
+                        </TableCell>
+                        <TableCell className="px-2">
+                          <StatusBadge status={row.status} />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </>
           )}
         </div>
 
@@ -370,20 +472,20 @@ export default function DeliveryNotesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Item</TableHead>
-                    <TableHead className="w-24">Jumlah</TableHead>
+                    <TableHead className="px-2">Item</TableHead>
+                    <TableHead className="w-16 px-2">Jumlah</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {selected.items.map((row) => (
                     <TableRow key={row.id}>
-                      <TableCell>
+                      <TableCell className="px-2 whitespace-normal">
                         <p className="text-xs font-medium">{row.item.name}</p>
                         <p className="text-muted-foreground text-[10.5px]">
                           {row.item.code}
                         </p>
                       </TableCell>
-                      <TableCell className="text-xs font-medium">
+                      <TableCell className="px-2 text-xs font-medium">
                         {row.qty} {row.item.unit}
                       </TableCell>
                     </TableRow>
@@ -398,12 +500,10 @@ export default function DeliveryNotesPage() {
               </p>
               {selected.items.map((row) => (
                 <div key={row.id} className="flex justify-between gap-3">
-                  <span className="text-muted-foreground">
-                    {row.item.name}
-                  </span>
+                  <span className="text-muted-foreground">{row.item.name}</span>
                   <span className="text-right font-medium">
-                    {row.item.stockGudang} →{" "}
-                    {row.item.stockGudang - row.qty} {row.item.unit}
+                    {row.item.stockGudang} → {row.item.stockGudang - row.qty}{" "}
+                    {row.item.unit}
                   </span>
                 </div>
               ))}

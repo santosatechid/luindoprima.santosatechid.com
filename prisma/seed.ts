@@ -13,6 +13,7 @@ const prisma = new PrismaClient({
 const PASSWORD = "luindo123";
 
 const USERS = [
+  { name: "Alfito", email: "alfito@luindoprima.com", phone: null, role: "ADMIN" },
   { name: "Rina Wulandari", email: "admin@luindoprima.co.id", phone: null, role: "ADMIN" },
   { name: "Dedi Anggara", email: "direktur@luindoprima.co.id", phone: null, role: "DIREKTUR" },
   { name: "Budi Santoso", email: "leader@luindoprima.co.id", phone: null, role: "LEADER" },

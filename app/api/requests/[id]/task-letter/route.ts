@@ -18,6 +18,15 @@ export async function GET(
       leader: { select: { name: true } },
       admin: { select: { name: true } },
       items: { include: { item: true } },
+      crew: {
+        select: {
+          id: true,
+          personnelId: true,
+          name: true,
+          position: true,
+          note: true,
+        },
+      },
     },
   });
 
@@ -34,11 +43,21 @@ export async function GET(
     );
   }
 
+  const snapshot = Array.isArray(row.personnel)
+    ? (row.personnel as unknown as RequestPersonnel[])
+    : null;
   const bytes = await buildTaskLetterPdf({
     ...row,
-    personnel: Array.isArray(row.personnel)
-      ? (row.personnel as unknown as RequestPersonnel[])
-      : null,
+    personnel: snapshot,
+    crew:
+      row.crew.length > 0
+        ? row.crew.map((member) => ({
+            name: member.name,
+            position: member.position,
+            note: member.note,
+            personnelId: member.personnelId,
+          }))
+        : snapshot,
   });
 
   return new Response(bytes.buffer as ArrayBuffer, {

@@ -56,7 +56,9 @@ export default function ReportsPage() {
       row.number.toLowerCase().includes(outgoingQuery) ||
       row.request.poNo.toLowerCase().includes(outgoingQuery) ||
       row.request.site.toLowerCase().includes(outgoingQuery) ||
-      (row.request.customer?.name ?? "").toLowerCase().includes(outgoingQuery) ||
+      (row.request.customer?.name ?? "")
+        .toLowerCase()
+        .includes(outgoingQuery) ||
       (row.request.customer?.company ?? "")
         .toLowerCase()
         .includes(outgoingQuery) ||
@@ -302,74 +304,135 @@ export default function ReportsPage() {
             onValueChange={setStatusFilter}
             searchPlaceholder="Cari status…"
             options={[
-                { value: "ALL", label: "Semua status" },
-                { value: "ISSUED", label: "Diterbitkan" },
-                { value: "CONFIRMED", label: "Dibawa" },
-                { value: "COMPLETED", label: "Selesai" },
-              ]}
+              { value: "ALL", label: "Semua status" },
+              { value: "ISSUED", label: "Diterbitkan" },
+              { value: "CONFIRMED", label: "Dibawa" },
+              { value: "COMPLETED", label: "Selesai" },
+            ]}
             className="h-9 w-full text-xs sm:w-[150px]"
-            />
+          />
         </div>
 
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Tanggal</TableHead>
-              <TableHead>No. Surat Jalan</TableHead>
-              <TableHead>Pekerjaan / Site</TableHead>
-              <TableHead>Leader</TableHead>
-              <TableHead>Item</TableHead>
-              <TableHead>Jumlah</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {outgoingRows.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="text-xs">
-                  {formatDate(row.confirmedAt ?? row.issuedAt)}
-                </TableCell>
-                <TableCell className="text-xs font-medium">
-                  {row.number}
-                </TableCell>
-                <TableCell className="text-muted-foreground text-xs">
-                  {row.request.poNo} · {row.request.site}
-                </TableCell>
-                <TableCell className="text-muted-foreground text-xs">
-                  {row.request.leader.name}
-                </TableCell>
-                <TableCell className="text-xs">
+        <div className="flex flex-col gap-2.5 md:hidden">
+          {outgoingRows.map((row) => {
+            const total = row.items.reduce((sum, item) => sum + item.qty, 0);
+            return (
+              <div
+                key={row.id}
+                className="border-border flex flex-col gap-2 rounded-xl border p-3.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-muted-foreground text-[10.5px]">
+                      {formatDate(row.confirmedAt ?? row.issuedAt)}
+                    </p>
+                    <p className="text-xs font-semibold">{row.number}</p>
+                  </div>
+                  <StatusBadge status={row.status} />
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium">
+                    {row.request.poNo} · {row.request.site}
+                  </p>
+                  <p className="text-muted-foreground text-[10.5px]">
+                    Leader: {row.request.leader.name}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground text-[10px]">Barang</p>
                   <div className="flex flex-col gap-0.5">
                     {row.items.map((item) => (
-                      <p key={item.id} className="text-muted-foreground">
+                      <p key={item.id} className="text-[11px] break-words">
                         {item.item.name}{" "}
-                        <span className="text-foreground font-medium tabular-nums">
+                        <span className="font-medium tabular-nums">
                           × {item.qty} {item.item.unit}
                         </span>
                       </p>
                     ))}
                   </div>
-                </TableCell>
-                <TableCell className="text-xs font-semibold tabular-nums">
-                  {row.items.reduce((sum, item) => sum + item.qty, 0)} unit
-                </TableCell>
-                <TableCell>
-                  <StatusBadge status={row.status} />
-                </TableCell>
-              </TableRow>
-            ))}
-            {outgoingRows.length === 0 ? (
+                </div>
+                <p className="text-[11px] font-semibold tabular-nums">
+                  Total {total} unit
+                </p>
+              </div>
+            );
+          })}
+          {outgoingRows.length === 0 ? (
+            <p className="text-muted-foreground py-6 text-center text-xs">
+              Tidak ada data pada rentang ini.
+            </p>
+          ) : null}
+        </div>
+
+        <div className="hidden md:block">
+          <Table className="table-fixed [&_td]:whitespace-normal [&_th]:whitespace-normal">
+            <TableHeader>
               <TableRow>
-                <TableCell
-                  colSpan={7}
-                  className="text-muted-foreground py-6 text-center text-xs"
-                >
-                  Tidak ada data pada rentang ini.
-                </TableCell>
+                <TableHead className="w-[12%]">Tanggal</TableHead>
+                <TableHead className="w-[16%]">No. Surat Jalan</TableHead>
+                <TableHead className="w-[24%]">
+                  Pekerjaan / Site / Leader
+                </TableHead>
+                <TableHead className="w-[28%]">Item</TableHead>
+                <TableHead className="hidden w-[8%] xl:table-cell">
+                  Jumlah
+                </TableHead>
+                <TableHead className="w-[12%]">Status</TableHead>
               </TableRow>
-            ) : null}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {outgoingRows.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="text-[11px]">
+                    {formatDate(row.confirmedAt ?? row.issuedAt)}
+                  </TableCell>
+                  <TableCell className="text-xs font-medium break-words">
+                    {row.number}
+                  </TableCell>
+                  <TableCell>
+                    <p className="text-[11px] break-words">
+                      {row.request.poNo}
+                    </p>
+                    <p className="text-muted-foreground text-[10.5px] break-words">
+                      {row.request.site} · {row.request.leader.name}
+                    </p>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-col gap-0.5">
+                      {row.items.map((item) => (
+                        <p
+                          key={item.id}
+                          className="text-muted-foreground text-[11px] break-words"
+                        >
+                          {item.item.name}{" "}
+                          <span className="text-foreground font-medium tabular-nums">
+                            × {item.qty} {item.item.unit}
+                          </span>
+                        </p>
+                      ))}
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden text-xs font-semibold tabular-nums xl:table-cell">
+                    {row.items.reduce((sum, item) => sum + item.qty, 0)} unit
+                  </TableCell>
+                  <TableCell>
+                    <StatusBadge status={row.status} />
+                  </TableCell>
+                </TableRow>
+              ))}
+              {outgoingRows.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={6}
+                    className="text-muted-foreground py-6 text-center text-xs"
+                  >
+                    Tidak ada data pada rentang ini.
+                  </TableCell>
+                </TableRow>
+              ) : null}
+            </TableBody>
+          </Table>
+        </div>
         <p className="text-muted-foreground text-[11.5px]">
           Total {outgoingRows.length} surat jalan · {outgoingQty} unit barang
           keluar.

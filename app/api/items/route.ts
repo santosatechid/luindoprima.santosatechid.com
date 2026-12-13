@@ -30,7 +30,40 @@ type ItemFields = {
   unit: string;
   minStock: number;
   supplierId: string | null;
+  kind: string;
+  method: string | null;
+  serialNo: string | null;
+  expireAt: Date | null;
 };
+
+const METHODS = ["RT", "UT", "PT", "MT", "OTHER"];
+
+function parseKind(value: unknown) {
+  return value === "EQUIPMENT" ? "EQUIPMENT" : "CONSUMABLE";
+}
+
+function parseMethod(value: unknown) {
+  if (!value) return null;
+  const method = String(value).toUpperCase();
+  return METHODS.includes(method) ? method : null;
+}
+
+function parseExpire(value: unknown) {
+  if (!value) return null;
+  const date = new Date(String(value));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function equipmentError(
+  kind: string,
+  serialNo: string | null,
+  expireAt: Date | null,
+) {
+  if (kind !== "EQUIPMENT") return null;
+  if (!serialNo) return "Serial number wajib diisi untuk item equipment.";
+  if (!expireAt) return "Tanggal expire wajib diisi untuk item equipment.";
+  return null;
+}
 
 /**
  * Kode item mengikuti kode kategori + nomor urut: FLM-001.
@@ -85,6 +118,22 @@ export async function POST(request: NextRequest) {
       if (liveSupplier === 0) return bad("Supplier sudah dihapus.");
     }
 
+    const kind = parseKind(body.kind);
+    const method = parseMethod(body.method);
+    const serialNo = body.serialNo ? String(body.serialNo).trim() : null;
+    const expireAt = parseExpire(body.expireAt);
+    const invalid = equipmentError(kind, serialNo, expireAt);
+    if (invalid) return bad(invalid);
+    if (serialNo) {
+      const duplicate = await prisma.item.findFirst({
+        where: { serialNo },
+        select: { id: true },
+      });
+      if (duplicate) {
+        return bad(`Serial number ${serialNo} sudah dipakai item lain.`, 409);
+      }
+    }
+
     const item = await prisma.$transaction((tx) =>
       createWithAutoCode(tx, {
         categoryId: body.categoryId,
@@ -95,6 +144,10 @@ export async function POST(request: NextRequest) {
         stockGudang: Number(body.stockGudang ?? 0),
         minStock: Number(body.minStock ?? 0),
         supplierId: body.supplierId || null,
+        kind,
+        method,
+        serialNo,
+        expireAt,
       }),
     );
 
@@ -130,9 +183,38 @@ export async function PUT(request: NextRequest) {
 
     const live = await prisma.item.findFirst({
       where: { id: body.id, deletedAt: null },
-      select: { id: true },
+      select: {
+        id: true,
+        kind: true,
+        method: true,
+        serialNo: true,
+        expireAt: true,
+      },
     });
     if (!live) return bad("Item tidak ditemukan atau sudah dihapus.");
+
+    const kind = body.kind === undefined ? live.kind : parseKind(body.kind);
+    const method =
+      body.method === undefined ? live.method : parseMethod(body.method);
+    const serialNo =
+      body.serialNo === undefined
+        ? live.serialNo
+        : body.serialNo
+          ? String(body.serialNo).trim()
+          : null;
+    const expireAt =
+      body.expireAt === undefined ? live.expireAt : parseExpire(body.expireAt);
+    const invalid = equipmentError(kind, serialNo, expireAt);
+    if (invalid) return bad(invalid);
+    if (serialNo) {
+      const duplicate = await prisma.item.findFirst({
+        where: { serialNo, id: { not: body.id } },
+        select: { id: true },
+      });
+      if (duplicate) {
+        return bad(`Serial number ${serialNo} sudah dipakai item lain.`, 409);
+      }
+    }
 
     const liveCategory = await prisma.itemCategory.count({
       where: { id: body.categoryId, deletedAt: null },
@@ -156,6 +238,10 @@ export async function PUT(request: NextRequest) {
         unit: body.unit,
         minStock: body.minStock === undefined ? undefined : Number(body.minStock),
         supplierId: body.supplierId ?? null,
+        kind,
+        method,
+        serialNo,
+        expireAt,
       },
       include,
     });

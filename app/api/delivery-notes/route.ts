@@ -5,6 +5,10 @@ import { notifyUser } from "@/services/notifications";
 import { handlePrismaError } from "@/services/errorHandler";
 import { prisma } from "@/services/prisma";
 import { releaseStock } from "@/services/stockReservation";
+import {
+  InsufficientStockError,
+  postLedger,
+} from "@/services/stockLedger";
 import { renderNotification } from "@/services/whatsapp/templates";
 
 const include = {
@@ -15,6 +19,7 @@ const include = {
       poNo: true,
       site: true,
       leaderId: true,
+      customerId: true,
       customer: { select: { id: true, code: true, name: true, company: true } },
       leader: { select: { name: true } },
     },
@@ -127,7 +132,10 @@ export async function PATCH(request: NextRequest) {
 
     const note = await prisma.deliveryNote.findUnique({
       where: { id: body.id },
-      include: { items: true, request: { select: { leaderId: true } } },
+      include: {
+        items: true,
+        request: { select: { leaderId: true, customerId: true } },
+      },
     });
     if (!note) return bad("Surat jalan tidak ditemukan.", 404);
     if (note.status !== "ISSUED") {
@@ -135,21 +143,40 @@ export async function PATCH(request: NextRequest) {
     }
 
     const confirmed = await prisma.$transaction(async (tx) => {
+      // Gudang keluar (-qty) dan leader menerima (+qty) dalam satu waktu.
+      const totals = new Map<string, number>();
       for (const row of note.items) {
-        const item = await tx.item.findUnique({ where: { id: row.itemId } });
-        if (!item || item.stockGudang < row.qty) {
-          throw new Error(
-            `Stok gudang tidak cukup untuk ${item?.name ?? "item"}.`,
-          );
-        }
-        await tx.item.update({
-          where: { id: row.itemId },
-          data: {
-            stockGudang: { decrement: row.qty },
-            stockOperasional: { increment: row.qty },
-          },
-        });
+        totals.set(row.itemId, (totals.get(row.itemId) ?? 0) + row.qty);
       }
+      const occurredAt = new Date();
+      await postLedger(
+        tx,
+        [...totals].flatMap(([itemId, qty]) => [
+          {
+            itemId,
+            holderId: null,
+            qty: -qty,
+            type: "HANDOVER" as const,
+            occurredAt,
+            customerId: note.request.customerId,
+            requestId: note.requestId,
+            deliveryNoteId: note.id,
+            idempotencyKey: `HANDOVER:${note.id}:${itemId}:out`,
+          },
+          {
+            itemId,
+            holderId: note.request.leaderId,
+            qty,
+            type: "HANDOVER" as const,
+            occurredAt,
+            customerId: note.request.customerId,
+            requestId: note.requestId,
+            deliveryNoteId: note.id,
+            idempotencyKey: `HANDOVER:${note.id}:${itemId}:in`,
+          },
+        ]),
+        g.user.id,
+      );
 
       await releaseStock(
         tx,
@@ -188,6 +215,9 @@ export async function PATCH(request: NextRequest) {
 
     return NextResponse.json(confirmed);
   } catch (error) {
+    if (error instanceof InsufficientStockError) {
+      return bad(error.message, 409);
+    }
     return handlePrismaError(error);
   }
 }

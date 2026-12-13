@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { TaskList } from "@/components/dashboard/task-list";
 import {
   TopItemsChart,
   UsageByLeaderCustomerChart,
@@ -84,9 +85,11 @@ export default function DashboardPage() {
         }
       />
 
+      {role === "LEADER" ? <TaskList /> : null}
+
       {isLoading || !data ? (
         <>
-          <Skeleton className="h-[206px] rounded-xl" />
+          <Skeleton className="h-[420px] rounded-xl md:h-[206px]" />
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
               <Skeleton key={index} className="h-[104px] rounded-xl" />
@@ -179,7 +182,8 @@ export default function DashboardPage() {
                   <span className="bg-chart-1 size-2 rounded-sm" /> Barang masuk
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="bg-chart-2 size-2 rounded-sm" /> Barang keluar
+                  <span className="bg-chart-2 size-2 rounded-sm" /> Barang
+                  keluar
                 </span>
               </div>
             </div>
@@ -219,7 +223,9 @@ export default function DashboardPage() {
                       </p>
                     </div>
                     <StatusBadge
-                      status={item.stockGudang === 0 ? "REJECTED" : "PENDING_ADMIN"}
+                      status={
+                        item.stockGudang === 0 ? "REJECTED" : "PENDING_ADMIN"
+                      }
                       label={item.stockGudang === 0 ? "Habis" : "Menipis"}
                     />
                   </div>
@@ -269,47 +275,112 @@ export default function DashboardPage() {
                 description="Konfirmasi surat jalan akan menampilkan data di sini."
               />
             ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Surat Jalan</TableHead>
-                    <TableHead>Leader</TableHead>
-                    <TableHead>Site</TableHead>
-                    <TableHead>Item</TableHead>
-                    <TableHead>Jumlah</TableHead>
-                    <TableHead>Status</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
+              <>
+                <div className="flex flex-col gap-2.5 md:hidden">
                   {data.onSite.map((note) => (
-                    <TableRow key={note.id}>
-                      <TableCell>
-                        <p className="text-xs font-medium">{note.number}</p>
-                        <p className="text-muted-foreground text-[10.5px]">
-                          {formatDate(note.confirmedAt ?? note.issuedAt)}
-                        </p>
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {note.request.leader.name}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {note.request.site}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {note.items
-                          .map((row) => row.item.name)
-                          .join(", ")}
-                      </TableCell>
-                      <TableCell className="text-xs">
-                        {note.items.reduce((sum, row) => sum + row.qty, 0)} unit
-                      </TableCell>
-                      <TableCell>
+                    <div
+                      key={note.id}
+                      className="border-border rounded-lg border p-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-[12.5px] leading-snug font-semibold">
+                            {note.number}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px]">
+                            {formatDate(note.confirmedAt ?? note.issuedAt)}
+                          </p>
+                        </div>
                         <StatusBadge status={note.status} />
-                      </TableCell>
-                    </TableRow>
+                      </div>
+                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+                        <div className="min-w-0">
+                          <dt className="text-muted-foreground text-[10px]">
+                            Leader
+                          </dt>
+                          <dd
+                            className="truncate"
+                            title={note.request.leader.name}
+                          >
+                            {note.request.leader.name}
+                          </dd>
+                        </div>
+                        <div className="min-w-0">
+                          <dt className="text-muted-foreground text-[10px]">
+                            Site
+                          </dt>
+                          <dd className="truncate" title={note.request.site}>
+                            {note.request.site}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground text-[10px]">
+                            Jumlah
+                          </dt>
+                          <dd>
+                            {note.items.reduce((sum, row) => sum + row.qty, 0)}{" "}
+                            unit
+                          </dd>
+                        </div>
+                      </dl>
+                      <div className="mt-2">
+                        <p className="text-muted-foreground text-[10px]">
+                          Item
+                        </p>
+                        <p className="text-[11px]">
+                          {note.items.map((row) => row.item.name).join(", ")}
+                        </p>
+                      </div>
+                    </div>
                   ))}
-                </TableBody>
-              </Table>
+                </div>
+
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="px-3">Surat Jalan</TableHead>
+                        <TableHead className="px-3">
+                          Leader &amp; site
+                        </TableHead>
+                        <TableHead className="hidden px-3 xl:table-cell">
+                          Item
+                        </TableHead>
+                        <TableHead className="px-3">Jumlah</TableHead>
+                        <TableHead className="px-3">Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {data.onSite.map((note) => (
+                        <TableRow key={note.id}>
+                          <TableCell className="px-3 whitespace-normal">
+                            <p className="text-xs font-medium">{note.number}</p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {formatDate(note.confirmedAt ?? note.issuedAt)}
+                            </p>
+                          </TableCell>
+                          <TableCell className="px-3 text-xs whitespace-normal">
+                            <p>{note.request.leader.name}</p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {note.request.site}
+                            </p>
+                          </TableCell>
+                          <TableCell className="hidden px-3 text-xs whitespace-normal xl:table-cell">
+                            {note.items.map((row) => row.item.name).join(", ")}
+                          </TableCell>
+                          <TableCell className="px-3 text-xs">
+                            {note.items.reduce((sum, row) => sum + row.qty, 0)}{" "}
+                            unit
+                          </TableCell>
+                          <TableCell className="px-3">
+                            <StatusBadge status={note.status} />
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
             )}
           </div>
 

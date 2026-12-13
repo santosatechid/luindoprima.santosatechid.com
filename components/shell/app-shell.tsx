@@ -3,8 +3,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
+  ArrowLeftRight,
   Bell,
   Building2,
+  CalendarClock,
   ClipboardCheck,
   ClipboardList,
   FileSpreadsheet,
@@ -16,6 +18,7 @@ import {
   Package,
   RotateCcw,
   Truck,
+  Undo2,
   Users,
   Warehouse,
   type LucideIcon,
@@ -36,11 +39,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdownMenu";
 import { cn } from "@/lib/shadcn/utils";
+import { useDashboardTasks } from "@/hooks/inventory/useDashboardTasks";
 import { useRequests } from "@/hooks/inventory/useRequests";
 import { signOut } from "@/services/auth/authClients";
 import type { Role } from "@/types/inventory";
 
-type NavItem = { title: string; url: string; icon: LucideIcon; roles: Role[] };
+type NavItem = {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  roles: Role[];
+  badge?: "tasks";
+};
 type NavGroup = { title: string; items: NavItem[] };
 
 const NAV: NavGroup[] = [
@@ -52,6 +62,7 @@ const NAV: NavGroup[] = [
         url: "/dashboard",
         icon: LayoutDashboard,
         roles: ["ADMIN", "DIREKTUR", "LEADER"],
+        badge: "tasks",
       },
       {
         title: "Request & Approval",
@@ -93,6 +104,29 @@ const NAV: NavGroup[] = [
         url: "/inspections",
         icon: Activity,
         roles: ["ADMIN"],
+      },
+    ],
+  },
+  {
+    title: "Aktivitas",
+    items: [
+      {
+        title: "Timesheet",
+        url: "/timesheets",
+        icon: CalendarClock,
+        roles: ["LEADER", "ADMIN", "DIREKTUR"],
+      },
+      {
+        title: "Trace Barang",
+        url: "/trace",
+        icon: ArrowLeftRight,
+        roles: ["ADMIN", "DIREKTUR", "LEADER"],
+      },
+      {
+        title: "Pengembalian Alat",
+        url: "/returns",
+        icon: Undo2,
+        roles: ["LEADER"],
       },
     ],
   },
@@ -147,6 +181,9 @@ const NAV: NavGroup[] = [
 
 const TITLES: Record<string, string> = {
   "/dashboard": "Dashboard",
+  "/timesheets": "Timesheet",
+  "/trace": "Trace Barang",
+  "/returns": "Pengembalian Alat",
   "/requests": "Request Barang",
   "/requests/new": "Buat Request",
   "/approvals": "Persetujuan",
@@ -234,6 +271,10 @@ export function AppShell({
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const isLeader = user.role === "LEADER";
+  const { data: taskData } = useDashboardTasks(isLeader);
+  const taskCount =
+    taskData?.groups.reduce((sum, group) => sum + group.totalCount, 0) ?? 0;
   const groups = NAV.map((group) => ({
     ...group,
     items: group.items.filter((item) => item.roles.includes(user.role)),
@@ -294,7 +335,12 @@ export function AppShell({
                     )}
                   >
                     <Icon className="size-4 shrink-0" />
-                    {item.title}
+                    <span className="flex-1 truncate">{item.title}</span>
+                    {item.badge === "tasks" && taskCount > 0 ? (
+                      <span className="bg-destructive-solid flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9.5px] leading-4 font-semibold text-white">
+                        {taskCount > 9 ? "9+" : taskCount}
+                      </span>
+                    ) : null}
                   </Link>
                 );
               })}
@@ -372,7 +418,7 @@ export function AppShell({
           </div>
         </header>
 
-        <nav className="border-border flex flex-wrap gap-1 border-b px-3 py-2 md:hidden">
+        <nav className="border-border flex gap-1 overflow-x-auto border-b px-3 py-2 md:hidden">
           {flat.map((item) => {
             const active = pathname === item.url;
             const Icon = item.icon;
@@ -389,6 +435,11 @@ export function AppShell({
               >
                 <Icon className="size-3.5" />
                 {item.title}
+                {item.badge === "tasks" && taskCount > 0 ? (
+                  <span className="bg-destructive-solid flex h-3.5 min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] leading-none font-semibold text-white">
+                    {taskCount > 9 ? "9+" : taskCount}
+                  </span>
+                ) : null}
               </Link>
             );
           })}

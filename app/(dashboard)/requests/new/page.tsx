@@ -18,8 +18,18 @@ import { useCreateRequest } from "@/hooks/inventory/useRequests";
 import { formatDate, todayInput } from "@/lib/format";
 import { cn } from "@/lib/shadcn/utils";
 
-type Row = { itemId: string; qty: string };
-type Crew = { key: string; name: string; position: string };
+type Row = { itemId: string; qty: string; serialNo: string };
+type Crew = {
+  key: string;
+  personnelId: string | null;
+  name: string;
+  position: string;
+};
+
+const METHODS: Record<string, string[]> = {
+  RT: ["RT", "OTHER"],
+  NDT: ["UT", "PT", "MT", "OTHER"],
+};
 
 export default function NewRequestPage() {
   const router = useRouter();
@@ -28,13 +38,18 @@ export default function NewRequestPage() {
   const { data: personnel = [] } = usePersonnel();
   const createRequest = useCreateRequest();
 
+  const [method, setMethod] = useState("RT");
+  const [location, setLocation] = useState("");
+  const [project, setProject] = useState("");
   const [poNo, setPoNo] = useState("");
   const [site, setSite] = useState("");
   const [customerId, setCustomerId] = useState("");
   const [neededAt, setNeededAt] = useState(todayInput());
   const [estimatedDoneAt, setEstimatedDoneAt] = useState("");
   const [note, setNote] = useState("");
-  const [rows, setRows] = useState<Row[]>([{ itemId: "", qty: "" }]);
+  const [rows, setRows] = useState<Row[]>([
+    { itemId: "", qty: "", serialNo: "" },
+  ]);
   const [picker, setPicker] = useState("");
   const [crew, setCrew] = useState<Crew[]>([]);
   const [manualName, setManualName] = useState("");
@@ -43,6 +58,23 @@ export default function NewRequestPage() {
   const chosen = rows.filter((row) => row.itemId);
   const roster = personnel.filter((person) => person.isActive);
   const assigned = crew;
+  const allowedMethods = METHODS[method];
+  const selectableItems = items.filter((item) =>
+    allowedMethods.includes(item.method ?? "OTHER"),
+  );
+
+  function changeMethod(value: string) {
+    setMethod(value);
+    setPicker("");
+    const allowed = METHODS[value];
+    setRows((current) =>
+      current.filter((row) => {
+        if (!row.itemId) return true;
+        const item = items.find((entry) => entry.id === row.itemId);
+        return !item || allowed.includes(item.method ?? "OTHER");
+      }),
+    );
+  }
 
   function toggleCrew(person: { id: string; name: string; position: string }) {
     setCrew((current) =>
@@ -50,7 +82,12 @@ export default function NewRequestPage() {
         ? current.filter((entry) => entry.key !== person.id)
         : [
             ...current,
-            { key: person.id, name: person.name, position: person.position },
+            {
+              key: person.id,
+              personnelId: person.id,
+              name: person.name,
+              position: person.position,
+            },
           ],
     );
   }
@@ -64,6 +101,7 @@ export default function NewRequestPage() {
       ...current,
       {
         key: `manual-${Date.now()}`,
+        personnelId: null,
         name: manualName.trim(),
         position: manualPosition.trim(),
       },
@@ -80,7 +118,7 @@ export default function NewRequestPage() {
     }
     setRows((current) => [
       ...current.filter((row) => row.itemId),
-      { itemId: picker, qty: "" },
+      { itemId: picker, qty: "", serialNo: "" },
     ]);
     setPicker("");
   }
@@ -103,6 +141,18 @@ export default function NewRequestPage() {
     for (const row of chosen) {
       const item = items.find((entry) => entry.id === row.itemId);
       if (!item) continue;
+      if (!allowedMethods.includes(item.method ?? "OTHER")) {
+        toast.error(`${item.name} tidak sesuai metode ${method}.`);
+        return;
+      }
+      if (
+        item.kind === "EQUIPMENT" &&
+        item.expireAt &&
+        new Date(item.expireAt) < new Date(new Date().toDateString())
+      ) {
+        toast.error(`${item.name} sudah kedaluwarsa.`);
+        return;
+      }
       const available = item.stockGudang - item.onRequest;
       if (Number(row.qty) > available) {
         toast.error(
@@ -112,22 +162,28 @@ export default function NewRequestPage() {
       }
     }
 
-    await createRequest.mutateAsync({
+    const payload = {
       poNo,
       site,
+      method,
+      location: location || undefined,
+      project: project || undefined,
       customerId,
       neededAt,
       estimatedDoneAt: estimatedDoneAt || undefined,
       note: note || undefined,
       personnel: assigned.map((person) => ({
+        personnelId: person.personnelId ?? undefined,
         name: person.name,
         position: person.position,
       })),
       items: chosen.map((row) => ({
         itemId: row.itemId,
         qty: Number(row.qty),
+        serialNo: row.serialNo.trim() || undefined,
       })),
-    });
+    };
+    await createRequest.mutateAsync(payload);
 
     toast.success("Request dikirim ke Admin.");
     router.push("/requests");
@@ -135,7 +191,7 @@ export default function NewRequestPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 pb-24 md:pb-0">
       <PageHeader
         title="Buat Permintaan Baru"
         description="Isi data pekerjaan, tugaskan personel, lalu pilih item. Permintaan dikirim ke Admin untuk dicek stoknya."
@@ -171,6 +227,34 @@ export default function NewRequestPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-1.5 sm:col-span-2">
+                <Label className="text-[11.5px]">Metode pekerjaan</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { value: "RT", label: "RT · Radiography Test" },
+                    { value: "NDT", label: "NDT · Non-Destructive Testing" },
+                  ].map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={method === option.value}
+                      onClick={() => changeMethod(option.value)}
+                      className={cn(
+                        "rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-colors",
+                        method === option.value
+                          ? "border-interactive-border bg-interactive-surface"
+                          : "border-border hover:bg-muted/60",
+                      )}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-muted-foreground text-[10.5px]">
+                  Item yang tampil difilter sesuai metode. RT memakai item
+                  RT/OTHER, NDT memakai UT/PT/MT/OTHER.
+                </p>
+              </div>
               <div className="grid gap-1.5">
                 <Label className="text-[11.5px]">Nomor PO pelanggan</Label>
                 <Input
@@ -185,6 +269,22 @@ export default function NewRequestPage() {
                   value={site}
                   placeholder="Suralaya, Cilegon"
                   onChange={(event) => setSite(event.target.value)}
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <Label className="text-[11.5px]">Lokasi detail</Label>
+                <Input
+                  value={location}
+                  placeholder="Unit 3 · Area boiler"
+                  onChange={(event) => setLocation(event.target.value)}
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <Label className="text-[11.5px]">Project</Label>
+                <Input
+                  value={project}
+                  placeholder="Overhaul boiler 2026"
+                  onChange={(event) => setProject(event.target.value)}
                 />
               </div>
               <div className="grid gap-1.5">
@@ -383,7 +483,28 @@ export default function NewRequestPage() {
                           <p className="text-xs font-medium">{item.name}</p>
                           <p className="text-muted-foreground text-[10.5px]">
                             {item.code} · {item.brand ?? "—"}
+                            {item.method ? ` · ${item.method}` : ""}
                           </p>
+                          {item.kind === "EQUIPMENT" ? (
+                            <Input
+                              value={row.serialNo}
+                              placeholder="Serial number (opsional)"
+                              aria-label={`Serial ${item.name}`}
+                              onChange={(event) =>
+                                setRows((current) =>
+                                  current.map((entry) =>
+                                    entry.itemId === row.itemId
+                                      ? {
+                                          ...entry,
+                                          serialNo: event.target.value,
+                                        }
+                                      : entry,
+                                  ),
+                                )
+                              }
+                              className="mt-1.5 h-8 max-w-52 text-[11px]"
+                            />
+                          ) : null}
                         </div>
                         <Button
                           variant="ghost"
@@ -482,10 +603,10 @@ export default function NewRequestPage() {
                 onValueChange={setPicker}
                 placeholder="Pilih item untuk ditambahkan…"
                 searchPlaceholder="Cari nama atau kode item…"
-                options={items.map((item) => ({
+                options={selectableItems.map((item) => ({
                   value: item.id,
                   label: item.name,
-                  hint: `${item.code} · stok ${item.stockGudang} ${item.unit}`,
+                  hint: `${item.code} · ${item.method ?? "OTHER"} · stok ${item.stockGudang} ${item.unit}`,
                 }))}
                 className="w-full sm:flex-1"
               />
@@ -506,6 +627,7 @@ export default function NewRequestPage() {
           <div className="bg-card border-border flex flex-col gap-3 rounded-xl border p-4">
             <p className="text-[13.5px] font-semibold">Ringkasan Permintaan</p>
             {[
+              ["Metode", method],
               ["Nomor PO", poNo || "—"],
               ["Site", site || "—"],
               [
@@ -513,6 +635,8 @@ export default function NewRequestPage() {
                 customers.find((customer) => customer.id === customerId)
                   ?.name ?? "—",
               ],
+              ["Lokasi detail", location || "—"],
+              ["Project", project || "—"],
               ["Jumlah item", `${chosen.length} item`],
               [
                 "Total unit",
@@ -608,6 +732,24 @@ export default function NewRequestPage() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="bg-card/95 border-border fixed inset-x-3 bottom-3 z-20 flex items-center justify-between gap-3 rounded-xl border p-3 shadow-lg backdrop-blur md:hidden">
+        <div className="min-w-0">
+          <p className="text-[12px] font-semibold">
+            {chosen.length} item · {assigned.length} personel
+          </p>
+          <p className="text-muted-foreground truncate text-[10.5px]">
+            {site || "Site belum diisi"}
+            {customerId
+              ? ` · ${customers.find((row) => row.id === customerId)?.name ?? ""}`
+              : ""}
+          </p>
+        </div>
+        <Button onClick={submit} disabled={createRequest.isPending}>
+          <Send />
+          {createRequest.isPending ? "Mengirim…" : "Kirim"}
+        </Button>
       </div>
     </div>
   );

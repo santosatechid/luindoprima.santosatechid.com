@@ -69,7 +69,11 @@ export const ModelName = {
   Turnover: 'Turnover',
   TurnoverItem: 'TurnoverItem',
   Notification: 'Notification',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  RequestPersonnel: 'RequestPersonnel',
+  Timesheet: 'Timesheet',
+  TimesheetEntry: 'TimesheetEntry',
+  StockLedger: 'StockLedger'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -174,8 +178,10 @@ export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typ
 
 export const PersonnelScalarFieldEnum = {
   id: 'id',
+  userId: 'userId',
   name: 'name',
   position: 'position',
+  level: 'level',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -221,12 +227,16 @@ export const ItemScalarFieldEnum = {
   categoryId: 'categoryId',
   brand: 'brand',
   size: 'size',
+  serialNo: 'serialNo',
+  expireAt: 'expireAt',
   unit: 'unit',
   stockGudang: 'stockGudang',
   stockOperasional: 'stockOperasional',
   onRequest: 'onRequest',
   minStock: 'minStock',
   supplierId: 'supplierId',
+  kind: 'kind',
+  method: 'method',
   isActive: 'isActive',
   deletedAt: 'deletedAt',
   createdAt: 'createdAt',
@@ -270,6 +280,11 @@ export const RequestScalarFieldEnum = {
   estimatedDoneAt: 'estimatedDoneAt',
   note: 'note',
   personnel: 'personnel',
+  method: 'method',
+  letterNo: 'letterNo',
+  letterDate: 'letterDate',
+  location: 'location',
+  project: 'project',
   status: 'status',
   leaderId: 'leaderId',
   adminId: 'adminId',
@@ -288,7 +303,10 @@ export const RequestItemScalarFieldEnum = {
   id: 'id',
   requestId: 'requestId',
   itemId: 'itemId',
-  qty: 'qty'
+  qty: 'qty',
+  serialNo: 'serialNo',
+  checked: 'checked',
+  note: 'note'
 } as const
 
 export type RequestItemScalarFieldEnum = (typeof RequestItemScalarFieldEnum)[keyof typeof RequestItemScalarFieldEnum]
@@ -379,6 +397,72 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const RequestPersonnelScalarFieldEnum = {
+  id: 'id',
+  requestId: 'requestId',
+  personnelId: 'personnelId',
+  name: 'name',
+  position: 'position',
+  note: 'note'
+} as const
+
+export type RequestPersonnelScalarFieldEnum = (typeof RequestPersonnelScalarFieldEnum)[keyof typeof RequestPersonnelScalarFieldEnum]
+
+
+export const TimesheetScalarFieldEnum = {
+  id: 'id',
+  personnelId: 'personnelId',
+  year: 'year',
+  month: 'month',
+  status: 'status',
+  note: 'note',
+  submittedAt: 'submittedAt',
+  checkedById: 'checkedById',
+  checkedAt: 'checkedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetScalarFieldEnum = (typeof TimesheetScalarFieldEnum)[keyof typeof TimesheetScalarFieldEnum]
+
+
+export const TimesheetEntryScalarFieldEnum = {
+  id: 'id',
+  timesheetId: 'timesheetId',
+  date: 'date',
+  customerId: 'customerId',
+  activities: 'activities',
+  note: 'note',
+  turnoverId: 'turnoverId',
+  leaderId: 'leaderId'
+} as const
+
+export type TimesheetEntryScalarFieldEnum = (typeof TimesheetEntryScalarFieldEnum)[keyof typeof TimesheetEntryScalarFieldEnum]
+
+
+export const StockLedgerScalarFieldEnum = {
+  id: 'id',
+  occurredAt: 'occurredAt',
+  type: 'type',
+  qty: 'qty',
+  itemId: 'itemId',
+  holderId: 'holderId',
+  customerId: 'customerId',
+  requestId: 'requestId',
+  deliveryNoteId: 'deliveryNoteId',
+  turnoverId: 'turnoverId',
+  idempotencyKey: 'idempotencyKey',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type StockLedgerScalarFieldEnum = (typeof StockLedgerScalarFieldEnum)[keyof typeof StockLedgerScalarFieldEnum]
 
 
 export const SortOrder = {

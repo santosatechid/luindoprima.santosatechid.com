@@ -58,15 +58,12 @@ export default function InspectionsPage() {
               : note?.status === "ISSUED"
                 ? 50
                 : 25;
-      const overdue =
-        progress < 100 && new Date(request.neededAt) < new Date();
+      const overdue = progress < 100 && new Date(request.neededAt) < new Date();
       return { request, note, turnover, progress, overdue };
     });
 
   const sites = Array.from(new Set(rows.map((row) => row.request.site)));
-  const customers = uniqueValues(
-    rows.map((row) => row.request.customer?.name),
-  );
+  const customers = uniqueValues(rows.map((row) => row.request.customer?.name));
   const selected = rows.find((row) => row.request.id === selectedId);
   const filtered = rows.filter((row) => {
     const query = search.toLowerCase();
@@ -189,73 +186,24 @@ export default function InspectionsPage() {
             description="Pekerjaan muncul setelah request disetujui."
           />
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/60">
-                <TableHead>Pekerjaan / Site</TableHead>
-                <TableHead>Pelanggan</TableHead>
-                <TableHead>Leader</TableHead>
-                <TableHead>Periode</TableHead>
-                <TableHead>Barang dibawa</TableHead>
-                <TableHead>Progres</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+          <>
+            <div className="flex flex-col gap-2.5 md:hidden">
               {filtered.map((row) => (
-                <TableRow
+                <button
                   key={row.request.id}
-                  className="cursor-pointer"
+                  type="button"
                   onClick={() => setSelectedId(row.request.id)}
+                  className="border-border bg-card active:bg-muted/50 flex w-full flex-col gap-2.5 rounded-xl border p-3.5 text-left transition-colors"
                 >
-                  <TableCell>
-                    <p className="text-xs font-medium">{row.request.poNo}</p>
-                    <p className="text-muted-foreground text-[10.5px]">
-                      {row.request.site}
-                    </p>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {row.request.customer?.company ??
-                      row.request.customer?.name ??
-                      "—"}
-                  </TableCell>
-                  <TableCell className="text-xs">
-                    {row.request.leader.name}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {formatDate(row.request.createdAt)} –{" "}
-                    {formatDate(row.request.estimatedDoneAt ?? row.request.neededAt)}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground text-xs">
-                    {row.note
-                      ? row.note.items
-                          .map(
-                            (item) =>
-                              `${item.qty} ${item.item.unit} ${item.item.name}`,
-                          )
-                          .join(", ")
-                      : "—"}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <div className="bg-muted h-1.5 w-20 overflow-hidden rounded-full">
-                        <div
-                          className={`h-full rounded-full ${
-                            row.progress === 100
-                              ? "bg-success-solid"
-                              : row.overdue
-                                ? "bg-destructive-solid"
-                                : "bg-foreground"
-                          }`}
-                          style={{ width: `${row.progress}%` }}
-                        />
-                      </div>
-                      <span className="text-[10.5px] font-medium">
-                        {row.progress}%
-                      </span>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold">
+                        {row.request.poNo}
+                      </p>
+                      <p className="text-muted-foreground text-[10.5px]">
+                        {row.request.site}
+                      </p>
                     </div>
-                  </TableCell>
-                  <TableCell>
                     <StatusBadge
                       status={
                         row.progress === 100
@@ -278,15 +226,191 @@ export default function InspectionsPage() {
                                 : "Di site"
                       }
                     />
-                  </TableCell>
-                </TableRow>
+                  </div>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+                    <div>
+                      <p className="text-muted-foreground text-[10px]">
+                        Pelanggan
+                      </p>
+                      <p className="text-[11px] font-medium">
+                        {row.request.customer?.company ??
+                          row.request.customer?.name ??
+                          "—"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-[10px]">
+                        Leader
+                      </p>
+                      <p className="text-[11px] font-medium">
+                        {row.request.leader.name}
+                      </p>
+                    </div>
+                    <div className="col-span-2">
+                      <p className="text-muted-foreground text-[10px]">
+                        Periode
+                      </p>
+                      <p className="text-[11px]">
+                        {formatDate(row.request.createdAt)} –{" "}
+                        {formatDate(
+                          row.request.estimatedDoneAt ?? row.request.neededAt,
+                        )}
+                      </p>
+                    </div>
+                    <div className="col-span-2">
+                      <p className="text-muted-foreground text-[10px]">
+                        Barang dibawa
+                      </p>
+                      <p className="text-[11px] break-words">
+                        {row.note
+                          ? row.note.items
+                              .map(
+                                (item) =>
+                                  `${item.qty} ${item.item.unit} ${item.item.name}`,
+                              )
+                              .join(", ")
+                          : "—"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
+                      <div
+                        className={`h-full rounded-full ${
+                          row.progress === 100
+                            ? "bg-success-solid"
+                            : row.overdue
+                              ? "bg-destructive-solid"
+                              : "bg-foreground"
+                        }`}
+                        style={{ width: `${row.progress}%` }}
+                      />
+                    </div>
+                    <span className="text-[10.5px] font-medium tabular-nums">
+                      {row.progress}%
+                    </span>
+                  </div>
+                </button>
               ))}
-            </TableBody>
-          </Table>
+            </div>
+
+            <div className="hidden md:block">
+              <Table className="table-fixed [&_td]:whitespace-normal [&_th]:whitespace-normal">
+                <TableHeader>
+                  <TableRow className="bg-muted/60">
+                    <TableHead className="w-[22%]">Pekerjaan / Site</TableHead>
+                    <TableHead className="w-[20%]">
+                      Pelanggan / Leader
+                    </TableHead>
+                    <TableHead className="hidden w-[14%] xl:table-cell">
+                      Periode
+                    </TableHead>
+                    <TableHead className="hidden w-[10%] xl:table-cell">
+                      Barang
+                    </TableHead>
+                    <TableHead className="w-[15%]">Progres</TableHead>
+                    <TableHead className="w-[19%]">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filtered.map((row) => {
+                    const totalQty =
+                      row.note?.items.reduce(
+                        (sum, item) => sum + item.qty,
+                        0,
+                      ) ?? 0;
+                    return (
+                      <TableRow
+                        key={row.request.id}
+                        className="cursor-pointer"
+                        onClick={() => setSelectedId(row.request.id)}
+                      >
+                        <TableCell>
+                          <p className="text-xs font-medium break-words">
+                            {row.request.poNo}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px] break-words">
+                            {row.request.site}
+                          </p>
+                        </TableCell>
+                        <TableCell>
+                          <p className="text-xs break-words">
+                            {row.request.customer?.company ??
+                              row.request.customer?.name ??
+                              "—"}
+                          </p>
+                          <p className="text-muted-foreground text-[10.5px] break-words">
+                            {row.request.leader.name}
+                          </p>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden text-[11px] xl:table-cell">
+                          {formatDate(row.request.createdAt)} –{" "}
+                          {formatDate(
+                            row.request.estimatedDoneAt ?? row.request.neededAt,
+                          )}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden text-[11px] xl:table-cell">
+                          {row.note
+                            ? `${row.note.items.length} jenis · ${totalQty} unit`
+                            : "—"}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-2">
+                            <div className="bg-muted h-1.5 w-full max-w-20 overflow-hidden rounded-full">
+                              <div
+                                className={`h-full rounded-full ${
+                                  row.progress === 100
+                                    ? "bg-success-solid"
+                                    : row.overdue
+                                      ? "bg-destructive-solid"
+                                      : "bg-foreground"
+                                }`}
+                                style={{ width: `${row.progress}%` }}
+                              />
+                            </div>
+                            <span className="text-[10.5px] font-medium tabular-nums">
+                              {row.progress}%
+                            </span>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <StatusBadge
+                            status={
+                              row.progress === 100
+                                ? "COMPLETED"
+                                : row.overdue
+                                  ? "REJECTED"
+                                  : row.progress === 70
+                                    ? "SUBMITTED"
+                                    : "CONFIRMED"
+                            }
+                            label={
+                              row.progress === 100
+                                ? "Selesai"
+                                : row.overdue
+                                  ? "Terlambat"
+                                  : row.progress === 70
+                                    ? "Menunggu turnover"
+                                    : row.progress === 50
+                                      ? "Diterbitkan"
+                                      : "Di site"
+                            }
+                          />
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+          </>
         )}
       </div>
 
-      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelectedId("")}>
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => !open && setSelectedId("")}
+      >
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
           {selected ? (
             <>
@@ -314,21 +438,19 @@ export default function InspectionsPage() {
                   </p>
                 </div>
                 <div className="bg-muted rounded-lg p-3">
-                  <p className="text-muted-foreground text-[10.5px]">
-                    Progres
-                  </p>
+                  <p className="text-muted-foreground text-[10.5px]">Progres</p>
                   <p className="font-medium">{selected.progress}%</p>
                 </div>
               </div>
 
               <div className="overflow-hidden rounded-lg border">
-                <Table>
+                <Table className="table-fixed [&_td]:whitespace-normal [&_th]:whitespace-normal">
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Item</TableHead>
-                      <TableHead className="w-24">Dibawa</TableHead>
-                      <TableHead className="w-24">Terpakai</TableHead>
-                      <TableHead className="w-24">Kembali</TableHead>
+                      <TableHead className="w-[40%]">Item</TableHead>
+                      <TableHead className="w-[20%]">Dibawa</TableHead>
+                      <TableHead className="w-[20%]">Terpakai</TableHead>
+                      <TableHead className="w-[20%]">Kembali</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

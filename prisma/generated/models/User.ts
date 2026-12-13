@@ -256,6 +256,13 @@ export type UserWhereInput = {
   turnovers?: Prisma.TurnoverListRelationFilter
   verifiedTurnovers?: Prisma.TurnoverListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  personnel?: Prisma.XOR<Prisma.PersonnelNullableScalarRelationFilter, Prisma.PersonnelWhereInput> | null
+  holdings?: Prisma.StockLedgerListRelationFilter
+  createdLedger?: Prisma.StockLedgerListRelationFilter
+  createdTimesheets?: Prisma.TimesheetListRelationFilter
+  checkedTimesheets?: Prisma.TimesheetListRelationFilter
+  approvedTimesheets?: Prisma.TimesheetListRelationFilter
+  ledTimesheetEntries?: Prisma.TimesheetEntryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -282,6 +289,13 @@ export type UserOrderByWithRelationInput = {
   turnovers?: Prisma.TurnoverOrderByRelationAggregateInput
   verifiedTurnovers?: Prisma.TurnoverOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  personnel?: Prisma.PersonnelOrderByWithRelationInput
+  holdings?: Prisma.StockLedgerOrderByRelationAggregateInput
+  createdLedger?: Prisma.StockLedgerOrderByRelationAggregateInput
+  createdTimesheets?: Prisma.TimesheetOrderByRelationAggregateInput
+  checkedTimesheets?: Prisma.TimesheetOrderByRelationAggregateInput
+  approvedTimesheets?: Prisma.TimesheetOrderByRelationAggregateInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -311,6 +325,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   turnovers?: Prisma.TurnoverListRelationFilter
   verifiedTurnovers?: Prisma.TurnoverListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  personnel?: Prisma.XOR<Prisma.PersonnelNullableScalarRelationFilter, Prisma.PersonnelWhereInput> | null
+  holdings?: Prisma.StockLedgerListRelationFilter
+  createdLedger?: Prisma.StockLedgerListRelationFilter
+  createdTimesheets?: Prisma.TimesheetListRelationFilter
+  checkedTimesheets?: Prisma.TimesheetListRelationFilter
+  approvedTimesheets?: Prisma.TimesheetListRelationFilter
+  ledTimesheetEntries?: Prisma.TimesheetEntryListRelationFilter
 }, "id" | "employeeNo" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -375,6 +396,13 @@ export type UserCreateInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -401,6 +429,13 @@ export type UserUncheckedCreateInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUpdateInput = {
@@ -427,6 +462,13 @@ export type UserUpdateInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -453,6 +495,13 @@ export type UserUncheckedUpdateInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -613,6 +662,22 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutPersonnelInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPersonnelInput, Prisma.UserUncheckedCreateWithoutPersonnelInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPersonnelInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPersonnelNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPersonnelInput, Prisma.UserUncheckedCreateWithoutPersonnelInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPersonnelInput
+  upsert?: Prisma.UserUpsertWithoutPersonnelInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPersonnelInput, Prisma.UserUpdateWithoutPersonnelInput>, Prisma.UserUncheckedUpdateWithoutPersonnelInput>
+}
+
 export type UserCreateNestedOneWithoutIncomingInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutIncomingInput, Prisma.UserUncheckedCreateWithoutIncomingInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutIncomingInput
@@ -733,6 +798,98 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedTimesheetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCreatedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTimesheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCheckedTimesheetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCheckedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCheckedTimesheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedTimesheetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedCreateWithoutApprovedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedTimesheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedTimesheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCreatedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTimesheetsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedTimesheetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedTimesheetsInput, Prisma.UserUpdateWithoutCreatedTimesheetsInput>, Prisma.UserUncheckedUpdateWithoutCreatedTimesheetsInput>
+}
+
+export type UserUpdateOneWithoutCheckedTimesheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCheckedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCheckedTimesheetsInput
+  upsert?: Prisma.UserUpsertWithoutCheckedTimesheetsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCheckedTimesheetsInput, Prisma.UserUpdateWithoutCheckedTimesheetsInput>, Prisma.UserUncheckedUpdateWithoutCheckedTimesheetsInput>
+}
+
+export type UserUpdateOneWithoutApprovedTimesheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedCreateWithoutApprovedTimesheetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedTimesheetsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedTimesheetsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedTimesheetsInput, Prisma.UserUpdateWithoutApprovedTimesheetsInput>, Prisma.UserUncheckedUpdateWithoutApprovedTimesheetsInput>
+}
+
+export type UserCreateNestedOneWithoutLedTimesheetEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutLedTimesheetEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedTimesheetEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutLedTimesheetEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutLedTimesheetEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedTimesheetEntriesInput
+  upsert?: Prisma.UserUpsertWithoutLedTimesheetEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedTimesheetEntriesInput, Prisma.UserUpdateWithoutLedTimesheetEntriesInput>, Prisma.UserUncheckedUpdateWithoutLedTimesheetEntriesInput>
+}
+
+export type UserCreateNestedOneWithoutHoldingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHoldingsInput, Prisma.UserUncheckedCreateWithoutHoldingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHoldingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedLedgerInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedLedgerInput, Prisma.UserUncheckedCreateWithoutCreatedLedgerInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedLedgerInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutHoldingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHoldingsInput, Prisma.UserUncheckedCreateWithoutHoldingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHoldingsInput
+  upsert?: Prisma.UserUpsertWithoutHoldingsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHoldingsInput, Prisma.UserUpdateWithoutHoldingsInput>, Prisma.UserUncheckedUpdateWithoutHoldingsInput>
+}
+
+export type UserUpdateOneRequiredWithoutCreatedLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedLedgerInput, Prisma.UserUncheckedCreateWithoutCreatedLedgerInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedLedgerInput
+  upsert?: Prisma.UserUpsertWithoutCreatedLedgerInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedLedgerInput, Prisma.UserUpdateWithoutCreatedLedgerInput>, Prisma.UserUncheckedUpdateWithoutCreatedLedgerInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id: string
   employeeNo?: string | null
@@ -756,6 +913,13 @@ export type UserCreateWithoutSessionsInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -781,6 +945,13 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -822,6 +993,13 @@ export type UserUpdateWithoutSessionsInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -847,6 +1025,13 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -872,6 +1057,13 @@ export type UserCreateWithoutAccountsInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -897,6 +1089,13 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -938,6 +1137,13 @@ export type UserUpdateWithoutAccountsInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -963,6 +1169,157 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserCreateWithoutPersonnelInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutPersonnelInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutPersonnelInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPersonnelInput, Prisma.UserUncheckedCreateWithoutPersonnelInput>
+}
+
+export type UserUpsertWithoutPersonnelInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPersonnelInput, Prisma.UserUncheckedUpdateWithoutPersonnelInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPersonnelInput, Prisma.UserUncheckedCreateWithoutPersonnelInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPersonnelInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPersonnelInput, Prisma.UserUncheckedUpdateWithoutPersonnelInput>
+}
+
+export type UserUpdateWithoutPersonnelInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPersonnelInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutIncomingInput = {
@@ -988,6 +1345,13 @@ export type UserCreateWithoutIncomingInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutIncomingInput = {
@@ -1013,6 +1377,13 @@ export type UserUncheckedCreateWithoutIncomingInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutIncomingInput = {
@@ -1054,6 +1425,13 @@ export type UserUpdateWithoutIncomingInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIncomingInput = {
@@ -1079,6 +1457,13 @@ export type UserUncheckedUpdateWithoutIncomingInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutRequestsInput = {
@@ -1104,6 +1489,13 @@ export type UserCreateWithoutRequestsInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutRequestsInput = {
@@ -1129,6 +1521,13 @@ export type UserUncheckedCreateWithoutRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutRequestsInput = {
@@ -1159,6 +1558,13 @@ export type UserCreateWithoutAdminRequestsInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutAdminRequestsInput = {
@@ -1184,6 +1590,13 @@ export type UserUncheckedCreateWithoutAdminRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutAdminRequestsInput = {
@@ -1214,6 +1627,13 @@ export type UserCreateWithoutDirectorRequestsInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutDirectorRequestsInput = {
@@ -1239,6 +1659,13 @@ export type UserUncheckedCreateWithoutDirectorRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutDirectorRequestsInput = {
@@ -1280,6 +1707,13 @@ export type UserUpdateWithoutRequestsInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestsInput = {
@@ -1305,6 +1739,13 @@ export type UserUncheckedUpdateWithoutRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUpsertWithoutAdminRequestsInput = {
@@ -1341,6 +1782,13 @@ export type UserUpdateWithoutAdminRequestsInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminRequestsInput = {
@@ -1366,6 +1814,13 @@ export type UserUncheckedUpdateWithoutAdminRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUpsertWithoutDirectorRequestsInput = {
@@ -1402,6 +1857,13 @@ export type UserUpdateWithoutDirectorRequestsInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDirectorRequestsInput = {
@@ -1427,6 +1889,13 @@ export type UserUncheckedUpdateWithoutDirectorRequestsInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutDeliveryNotesInput = {
@@ -1452,6 +1921,13 @@ export type UserCreateWithoutDeliveryNotesInput = {
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutDeliveryNotesInput = {
@@ -1477,6 +1953,13 @@ export type UserUncheckedCreateWithoutDeliveryNotesInput = {
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutDeliveryNotesInput = {
@@ -1518,6 +2001,13 @@ export type UserUpdateWithoutDeliveryNotesInput = {
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeliveryNotesInput = {
@@ -1543,6 +2033,13 @@ export type UserUncheckedUpdateWithoutDeliveryNotesInput = {
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutTurnoversInput = {
@@ -1568,6 +2065,13 @@ export type UserCreateWithoutTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutTurnoversInput = {
@@ -1593,6 +2097,13 @@ export type UserUncheckedCreateWithoutTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutTurnoversInput = {
@@ -1623,6 +2134,13 @@ export type UserCreateWithoutVerifiedTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedTurnoversInput = {
@@ -1648,6 +2166,13 @@ export type UserUncheckedCreateWithoutVerifiedTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedTurnoversInput = {
@@ -1689,6 +2214,13 @@ export type UserUpdateWithoutTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTurnoversInput = {
@@ -1714,6 +2246,13 @@ export type UserUncheckedUpdateWithoutTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUpsertWithoutVerifiedTurnoversInput = {
@@ -1750,6 +2289,13 @@ export type UserUpdateWithoutVerifiedTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedTurnoversInput = {
@@ -1775,6 +2321,13 @@ export type UserUncheckedUpdateWithoutVerifiedTurnoversInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1800,6 +2353,13 @@ export type UserCreateWithoutAuditLogsInput = {
   deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
   turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1825,6 +2385,13 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
   turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1866,6 +2433,13 @@ export type UserUpdateWithoutAuditLogsInput = {
   deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
   turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1891,6 +2465,877 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
   verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserCreateWithoutCreatedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutCreatedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutCreatedTimesheetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCreatedTimesheetsInput>
+}
+
+export type UserCreateWithoutCheckedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutCheckedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutCheckedTimesheetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCheckedTimesheetsInput>
+}
+
+export type UserCreateWithoutApprovedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutApprovedTimesheetsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutApprovedTimesheetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedCreateWithoutApprovedTimesheetsInput>
+}
+
+export type UserUpsertWithoutCreatedTimesheetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutCreatedTimesheetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCreatedTimesheetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedTimesheetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutCreatedTimesheetsInput>
+}
+
+export type UserUpdateWithoutCreatedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUpsertWithoutCheckedTimesheetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutCheckedTimesheetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedCreateWithoutCheckedTimesheetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCheckedTimesheetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCheckedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutCheckedTimesheetsInput>
+}
+
+export type UserUpdateWithoutCheckedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCheckedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUpsertWithoutApprovedTimesheetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutApprovedTimesheetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedCreateWithoutApprovedTimesheetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedTimesheetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedTimesheetsInput, Prisma.UserUncheckedUpdateWithoutApprovedTimesheetsInput>
+}
+
+export type UserUpdateWithoutApprovedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedTimesheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserCreateWithoutLedTimesheetEntriesInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserUncheckedCreateWithoutLedTimesheetEntriesInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserCreateOrConnectWithoutLedTimesheetEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutLedTimesheetEntriesInput>
+}
+
+export type UserUpsertWithoutLedTimesheetEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedUpdateWithoutLedTimesheetEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedCreateWithoutLedTimesheetEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLedTimesheetEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedTimesheetEntriesInput, Prisma.UserUncheckedUpdateWithoutLedTimesheetEntriesInput>
+}
+
+export type UserUpdateWithoutLedTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLedTimesheetEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserCreateWithoutHoldingsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  createdLedger?: Prisma.StockLedgerCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutHoldingsInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  createdLedger?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutHoldingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHoldingsInput, Prisma.UserUncheckedCreateWithoutHoldingsInput>
+}
+
+export type UserCreateWithoutCreatedLedgerInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerCreateNestedManyWithoutHolderInput
+  createdTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryCreateNestedManyWithoutLeaderInput
+}
+
+export type UserUncheckedCreateWithoutCreatedLedgerInput = {
+  id: string
+  employeeNo?: string | null
+  name: string
+  email: string
+  phone?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  incoming?: Prisma.IncomingUncheckedCreateNestedManyWithoutCreatedByInput
+  requests?: Prisma.RequestUncheckedCreateNestedManyWithoutLeaderInput
+  adminRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutAdminInput
+  directorRequests?: Prisma.RequestUncheckedCreateNestedManyWithoutDirectorInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  turnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutSubmittedByInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedCreateNestedManyWithoutVerifiedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  personnel?: Prisma.PersonnelUncheckedCreateNestedOneWithoutUserInput
+  holdings?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutHolderInput
+  createdTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCreatedByInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutCheckedByInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedCreateNestedManyWithoutApprovedByInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedCreateNestedManyWithoutLeaderInput
+}
+
+export type UserCreateOrConnectWithoutCreatedLedgerInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedLedgerInput, Prisma.UserUncheckedCreateWithoutCreatedLedgerInput>
+}
+
+export type UserUpsertWithoutHoldingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHoldingsInput, Prisma.UserUncheckedUpdateWithoutHoldingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHoldingsInput, Prisma.UserUncheckedCreateWithoutHoldingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHoldingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHoldingsInput, Prisma.UserUncheckedUpdateWithoutHoldingsInput>
+}
+
+export type UserUpdateWithoutHoldingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  createdLedger?: Prisma.StockLedgerUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHoldingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  createdLedger?: Prisma.StockLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUpsertWithoutCreatedLedgerInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedLedgerInput, Prisma.UserUncheckedUpdateWithoutCreatedLedgerInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedLedgerInput, Prisma.UserUncheckedCreateWithoutCreatedLedgerInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedLedgerInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedLedgerInput, Prisma.UserUncheckedUpdateWithoutCreatedLedgerInput>
+}
+
+export type UserUpdateWithoutCreatedLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUpdateManyWithoutHolderNestedInput
+  createdTimesheets?: Prisma.TimesheetUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUpdateManyWithoutLeaderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  incoming?: Prisma.IncomingUncheckedUpdateManyWithoutCreatedByNestedInput
+  requests?: Prisma.RequestUncheckedUpdateManyWithoutLeaderNestedInput
+  adminRequests?: Prisma.RequestUncheckedUpdateManyWithoutAdminNestedInput
+  directorRequests?: Prisma.RequestUncheckedUpdateManyWithoutDirectorNestedInput
+  deliveryNotes?: Prisma.DeliveryNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  turnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutSubmittedByNestedInput
+  verifiedTurnovers?: Prisma.TurnoverUncheckedUpdateManyWithoutVerifiedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  personnel?: Prisma.PersonnelUncheckedUpdateOneWithoutUserNestedInput
+  holdings?: Prisma.StockLedgerUncheckedUpdateManyWithoutHolderNestedInput
+  createdTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  checkedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutCheckedByNestedInput
+  approvedTimesheets?: Prisma.TimesheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  ledTimesheetEntries?: Prisma.TimesheetEntryUncheckedUpdateManyWithoutLeaderNestedInput
 }
 
 
@@ -1909,6 +3354,12 @@ export type UserCountOutputType = {
   turnovers: number
   verifiedTurnovers: number
   auditLogs: number
+  holdings: number
+  createdLedger: number
+  createdTimesheets: number
+  checkedTimesheets: number
+  approvedTimesheets: number
+  ledTimesheetEntries: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1922,6 +3373,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   turnovers?: boolean | UserCountOutputTypeCountTurnoversArgs
   verifiedTurnovers?: boolean | UserCountOutputTypeCountVerifiedTurnoversArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  holdings?: boolean | UserCountOutputTypeCountHoldingsArgs
+  createdLedger?: boolean | UserCountOutputTypeCountCreatedLedgerArgs
+  createdTimesheets?: boolean | UserCountOutputTypeCountCreatedTimesheetsArgs
+  checkedTimesheets?: boolean | UserCountOutputTypeCountCheckedTimesheetsArgs
+  approvedTimesheets?: boolean | UserCountOutputTypeCountApprovedTimesheetsArgs
+  ledTimesheetEntries?: boolean | UserCountOutputTypeCountLedTimesheetEntriesArgs
 }
 
 /**
@@ -2004,6 +3461,48 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHoldingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCheckedTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLedTimesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2029,6 +3528,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   turnovers?: boolean | Prisma.User$turnoversArgs<ExtArgs>
   verifiedTurnovers?: boolean | Prisma.User$verifiedTurnoversArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  personnel?: boolean | Prisma.User$personnelArgs<ExtArgs>
+  holdings?: boolean | Prisma.User$holdingsArgs<ExtArgs>
+  createdLedger?: boolean | Prisma.User$createdLedgerArgs<ExtArgs>
+  createdTimesheets?: boolean | Prisma.User$createdTimesheetsArgs<ExtArgs>
+  checkedTimesheets?: boolean | Prisma.User$checkedTimesheetsArgs<ExtArgs>
+  approvedTimesheets?: boolean | Prisma.User$approvedTimesheetsArgs<ExtArgs>
+  ledTimesheetEntries?: boolean | Prisma.User$ledTimesheetEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2092,6 +3598,13 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   turnovers?: boolean | Prisma.User$turnoversArgs<ExtArgs>
   verifiedTurnovers?: boolean | Prisma.User$verifiedTurnoversArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  personnel?: boolean | Prisma.User$personnelArgs<ExtArgs>
+  holdings?: boolean | Prisma.User$holdingsArgs<ExtArgs>
+  createdLedger?: boolean | Prisma.User$createdLedgerArgs<ExtArgs>
+  createdTimesheets?: boolean | Prisma.User$createdTimesheetsArgs<ExtArgs>
+  checkedTimesheets?: boolean | Prisma.User$checkedTimesheetsArgs<ExtArgs>
+  approvedTimesheets?: boolean | Prisma.User$approvedTimesheetsArgs<ExtArgs>
+  ledTimesheetEntries?: boolean | Prisma.User$ledTimesheetEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2110,6 +3623,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     turnovers: Prisma.$TurnoverPayload<ExtArgs>[]
     verifiedTurnovers: Prisma.$TurnoverPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    personnel: Prisma.$PersonnelPayload<ExtArgs> | null
+    holdings: Prisma.$StockLedgerPayload<ExtArgs>[]
+    createdLedger: Prisma.$StockLedgerPayload<ExtArgs>[]
+    createdTimesheets: Prisma.$TimesheetPayload<ExtArgs>[]
+    checkedTimesheets: Prisma.$TimesheetPayload<ExtArgs>[]
+    approvedTimesheets: Prisma.$TimesheetPayload<ExtArgs>[]
+    ledTimesheetEntries: Prisma.$TimesheetEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2529,6 +4049,13 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   turnovers<T extends Prisma.User$turnoversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$turnoversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnoverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verifiedTurnovers<T extends Prisma.User$verifiedTurnoversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verifiedTurnoversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TurnoverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  personnel<T extends Prisma.User$personnelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$personnelArgs<ExtArgs>>): Prisma.Prisma__PersonnelClient<runtime.Types.Result.GetResult<Prisma.$PersonnelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  holdings<T extends Prisma.User$holdingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$holdingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdLedger<T extends Prisma.User$createdLedgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdLedgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdTimesheets<T extends Prisma.User$createdTimesheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTimesheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checkedTimesheets<T extends Prisma.User$checkedTimesheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$checkedTimesheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedTimesheets<T extends Prisma.User$approvedTimesheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedTimesheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledTimesheetEntries<T extends Prisma.User$ledTimesheetEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledTimesheetEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3201,6 +4728,169 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.personnel
+ */
+export type User$personnelArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Personnel
+   */
+  select?: Prisma.PersonnelSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Personnel
+   */
+  omit?: Prisma.PersonnelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PersonnelInclude<ExtArgs> | null
+  where?: Prisma.PersonnelWhereInput
+}
+
+/**
+ * User.holdings
+ */
+export type User$holdingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
+}
+
+/**
+ * User.createdLedger
+ */
+export type User$createdLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
+}
+
+/**
+ * User.createdTimesheets
+ */
+export type User$createdTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Timesheet
+   */
+  select?: Prisma.TimesheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Timesheet
+   */
+  omit?: Prisma.TimesheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetInclude<ExtArgs> | null
+  where?: Prisma.TimesheetWhereInput
+  orderBy?: Prisma.TimesheetOrderByWithRelationInput | Prisma.TimesheetOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetScalarFieldEnum | Prisma.TimesheetScalarFieldEnum[]
+}
+
+/**
+ * User.checkedTimesheets
+ */
+export type User$checkedTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Timesheet
+   */
+  select?: Prisma.TimesheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Timesheet
+   */
+  omit?: Prisma.TimesheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetInclude<ExtArgs> | null
+  where?: Prisma.TimesheetWhereInput
+  orderBy?: Prisma.TimesheetOrderByWithRelationInput | Prisma.TimesheetOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetScalarFieldEnum | Prisma.TimesheetScalarFieldEnum[]
+}
+
+/**
+ * User.approvedTimesheets
+ */
+export type User$approvedTimesheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Timesheet
+   */
+  select?: Prisma.TimesheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Timesheet
+   */
+  omit?: Prisma.TimesheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetInclude<ExtArgs> | null
+  where?: Prisma.TimesheetWhereInput
+  orderBy?: Prisma.TimesheetOrderByWithRelationInput | Prisma.TimesheetOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetScalarFieldEnum | Prisma.TimesheetScalarFieldEnum[]
+}
+
+/**
+ * User.ledTimesheetEntries
+ */
+export type User$ledTimesheetEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetEntry
+   */
+  select?: Prisma.TimesheetEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetEntry
+   */
+  omit?: Prisma.TimesheetEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetEntryWhereInput
+  orderBy?: Prisma.TimesheetEntryOrderByWithRelationInput | Prisma.TimesheetEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetEntryScalarFieldEnum | Prisma.TimesheetEntryScalarFieldEnum[]
 }
 
 /**

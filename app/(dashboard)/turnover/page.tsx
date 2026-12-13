@@ -31,6 +31,12 @@ import {
 import { formatDate, inRange } from "@/lib/format";
 import { authClient } from "@/services/auth/authClients";
 
+const USAGE_FIELDS = [
+  { field: "used", label: "Terpakai" },
+  { field: "returned", label: "Kembali" },
+  { field: "damaged", label: "Rusak / hilang" },
+] as const;
+
 export default function TurnoverPage() {
   const { data: notes = [] } = useDeliveryNotes();
   const { data: turnovers = [], isLoading } = useTurnovers();
@@ -99,9 +105,7 @@ export default function TurnoverPage() {
     });
 
     if (
-      rows.some(
-        (row) => row.used + row.returned + row.damaged !== row.brought,
-      )
+      rows.some((row) => row.used + row.returned + row.damaged !== row.brought)
     ) {
       toast.error(
         "Terpakai + kembali + rusak harus sama dengan jumlah dibawa.",
@@ -121,7 +125,7 @@ export default function TurnoverPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 pb-24 md:pb-0">
       <PageHeader
         title="Turnover Barang"
         description="Laporkan barang terpakai, sisa yang dikembalikan, serta barang rusak atau hilang setelah inspeksi."
@@ -191,62 +195,52 @@ export default function TurnoverPage() {
 
               {selected ? (
                 <>
-                  <div className="overflow-hidden rounded-lg border">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Item</TableHead>
-                          <TableHead className="w-24">Dibawa</TableHead>
-                          <TableHead className="w-32">Terpakai</TableHead>
-                          <TableHead className="w-32">Kembali</TableHead>
-                          <TableHead className="w-32">Rusak</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {selected.items.map((row) => {
-                          const value = valueFor(row.itemId);
-                          return (
-                            <TableRow key={row.id}>
-                              <TableCell>
-                                <p className="text-xs font-medium">
-                                  {row.item.name}
-                                </p>
-                                <p className="text-muted-foreground text-[10.5px]">
-                                  {row.qty} {row.item.unit}
-                                </p>
-                              </TableCell>
-                              <TableCell className="text-xs font-medium">
-                                {row.qty}
-                              </TableCell>
-                              {(["used", "returned", "damaged"] as const).map(
-                                (field) => (
-                                  <TableCell key={field}>
-                                    <Input
-                                      type="number"
-                                      min={0}
-                                      max={row.qty}
-                                      inputMode="numeric"
-                                      placeholder="0"
-                                      className="input-number h-8 w-full min-w-[88px] px-2"
-                                      value={value[field]}
-                                      onChange={(event) =>
-                                        setValues((current) => ({
-                                          ...current,
-                                          [row.itemId]: {
-                                            ...value,
-                                            [field]: event.target.value,
-                                          },
-                                        }))
-                                      }
-                                    />
-                                  </TableCell>
-                                ),
-                              )}
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
+                  <div className="divide-border divide-y rounded-lg border">
+                    {selected.items.map((row) => {
+                      const value = valueFor(row.itemId);
+                      return (
+                        <div key={row.id} className="flex flex-col gap-2.5 p-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-xs font-medium">
+                              {row.item.name}
+                            </p>
+                            <p className="text-muted-foreground shrink-0 text-[10.5px]">
+                              Dibawa {row.qty} {row.item.unit}
+                            </p>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2">
+                            {USAGE_FIELDS.map(({ field, label }) => (
+                              <label
+                                key={field}
+                                className="flex min-w-0 flex-col gap-1"
+                              >
+                                <span className="text-muted-foreground text-[10px]">
+                                  {label}
+                                </span>
+                                <Input
+                                  type="number"
+                                  min={0}
+                                  max={row.qty}
+                                  inputMode="numeric"
+                                  placeholder="0"
+                                  className="input-number h-9 w-full px-2 text-xs"
+                                  value={value[field]}
+                                  onChange={(event) =>
+                                    setValues((current) => ({
+                                      ...current,
+                                      [row.itemId]: {
+                                        ...value,
+                                        [field]: event.target.value,
+                                      },
+                                    }))
+                                  }
+                                />
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
 
                   <div className="grid gap-1.5">
@@ -302,58 +296,62 @@ export default function TurnoverPage() {
                         </div>
                         <StatusBadge status={row.status} />
                       </div>
-                      <div className="overflow-x-auto rounded-lg border">
-                        <Table>
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Item</TableHead>
-                              <TableHead className="text-right">
-                                Dibawa
-                              </TableHead>
-                              <TableHead className="text-right">
-                                Dipakai
-                              </TableHead>
-                              <TableHead className="text-right">
-                                Kembali
-                              </TableHead>
-                              <TableHead className="text-right">Rusak</TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {row.items.map((item) => {
-                              return (
-                                <TableRow key={item.id}>
-                                  <TableCell>
-                                    <p className="text-xs font-medium">
-                                      {item.item.name}
-                                    </p>
-                                    <p className="text-muted-foreground text-[10.5px]">
-                                      {item.item.unit}
-                                    </p>
-                                  </TableCell>
-                                  <TableCell className="text-right text-xs tabular-nums">
-                                    {item.brought}
-                                  </TableCell>
-                                  <TableCell className="text-right text-xs font-medium tabular-nums">
-                                    {item.used}
-                                  </TableCell>
-                                  <TableCell className="text-right text-xs tabular-nums">
-                                    {item.returned}
-                                  </TableCell>
-                                  <TableCell
-                                    className={`text-right text-xs tabular-nums ${
-                                      item.damaged > 0
-                                        ? "text-destructive font-medium"
-                                        : ""
-                                    }`}
-                                  >
-                                    {item.damaged}
-                                  </TableCell>
-                                </TableRow>
-                              );
-                            })}
-                          </TableBody>
-                        </Table>
+                      <div className="divide-border divide-y rounded-lg border">
+                        {row.items.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex flex-col gap-1.5 p-2.5"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="text-xs font-medium">
+                                {item.item.name}
+                              </p>
+                              <p className="text-muted-foreground text-[10.5px]">
+                                {item.item.unit}
+                              </p>
+                            </div>
+                            <dl className="grid grid-cols-4 gap-1.5 text-center">
+                              <div>
+                                <dt className="text-muted-foreground text-[9.5px]">
+                                  Dibawa
+                                </dt>
+                                <dd className="text-xs tabular-nums">
+                                  {item.brought}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="text-muted-foreground text-[9.5px]">
+                                  Dipakai
+                                </dt>
+                                <dd className="text-xs font-medium tabular-nums">
+                                  {item.used}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="text-muted-foreground text-[9.5px]">
+                                  Kembali
+                                </dt>
+                                <dd className="text-xs tabular-nums">
+                                  {item.returned}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="text-muted-foreground text-[9.5px]">
+                                  Rusak
+                                </dt>
+                                <dd
+                                  className={`text-xs tabular-nums ${
+                                    item.damaged > 0
+                                      ? "text-destructive font-medium"
+                                      : ""
+                                  }`}
+                                >
+                                  {item.damaged}
+                                </dd>
+                              </div>
+                            </dl>
+                          </div>
+                        ))}
                       </div>
                       {row.items.some(
                         (item) =>
@@ -427,47 +425,69 @@ export default function TurnoverPage() {
             ) : filtered.length === 0 ? (
               <EmptyState title="Belum ada turnover" />
             ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Surat Jalan</TableHead>
-                    <TableHead>Site</TableHead>
-                    <TableHead>Leader</TableHead>
-                    <TableHead>Tanggal</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="w-28">Rusak</TableHead>
-                    <TableHead className="w-32" />
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
+              <>
+                <div className="flex flex-col gap-2.5 md:hidden">
                   {filtered.map((row) => {
                     const damaged = row.items.reduce(
                       (sum, item) => sum + item.damaged,
                       0,
                     );
                     return (
-                      <TableRow key={row.id}>
-                        <TableCell className="text-xs font-medium">
-                          {row.deliveryNote.number}
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs">
-                          {row.deliveryNote.request.site}
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs">
-                          {row.submittedBy.name}
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs">
-                          {formatDate(row.submittedAt)}
-                        </TableCell>
-                        <TableCell>
+                      <div
+                        key={row.id}
+                        className="border-border rounded-lg border p-3"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-[12.5px] leading-snug font-semibold">
+                              {row.deliveryNote.number}
+                            </p>
+                            <p className="text-muted-foreground text-[10.5px]">
+                              {formatDate(row.submittedAt)}
+                            </p>
+                          </div>
                           <StatusBadge status={row.status} />
-                        </TableCell>
-                        <TableCell className="text-xs tabular-nums">
-                          {damaged > 0 ? `${damaged} unit` : "—"}
-                        </TableCell>
-                        <TableCell>
-                          {damaged > 0 ? (
-                            <Button asChild variant="outline" size="xs">
+                        </div>
+                        <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+                          <div className="min-w-0">
+                            <dt className="text-muted-foreground text-[10px]">
+                              Site
+                            </dt>
+                            <dd
+                              className="truncate"
+                              title={row.deliveryNote.request.site}
+                            >
+                              {row.deliveryNote.request.site}
+                            </dd>
+                          </div>
+                          <div className="min-w-0">
+                            <dt className="text-muted-foreground text-[10px]">
+                              Leader
+                            </dt>
+                            <dd
+                              className="truncate"
+                              title={row.submittedBy.name}
+                            >
+                              {row.submittedBy.name}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-muted-foreground text-[10px]">
+                              Rusak
+                            </dt>
+                            <dd className="tabular-nums">
+                              {damaged > 0 ? `${damaged} unit` : "—"}
+                            </dd>
+                          </div>
+                        </dl>
+                        {damaged > 0 ? (
+                          <div className="mt-3 border-t pt-2.5">
+                            <Button
+                              asChild
+                              variant="outline"
+                              size="xs"
+                              className="h-8"
+                            >
                               <a
                                 href={`/api/turnovers/${row.id}/pdf`}
                                 download={`BA-Rusak-${row.deliveryNote.number}.pdf`}
@@ -476,13 +496,79 @@ export default function TurnoverPage() {
                                 PDF
                               </a>
                             </Button>
-                          ) : null}
-                        </TableCell>
-                      </TableRow>
+                          </div>
+                        ) : null}
+                      </div>
                     );
                   })}
-                </TableBody>
-              </Table>
+                </div>
+
+                <div className="hidden md:block">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="px-3">Surat Jalan</TableHead>
+                        <TableHead className="px-3">Site</TableHead>
+                        <TableHead className="px-3">Status</TableHead>
+                        <TableHead className="hidden px-3 xl:table-cell">
+                          Rusak
+                        </TableHead>
+                        <TableHead className="px-3 text-right">Aksi</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filtered.map((row) => {
+                        const damaged = row.items.reduce(
+                          (sum, item) => sum + item.damaged,
+                          0,
+                        );
+                        return (
+                          <TableRow key={row.id}>
+                            <TableCell className="px-3 whitespace-normal">
+                              <p className="text-xs font-medium">
+                                {row.deliveryNote.number}
+                              </p>
+                              <p className="text-muted-foreground text-[10.5px]">
+                                {formatDate(row.submittedAt)}
+                              </p>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground px-3 text-xs whitespace-normal">
+                              <p>{row.deliveryNote.request.site}</p>
+                              <p className="text-[10.5px]">
+                                {row.submittedBy.name}
+                              </p>
+                            </TableCell>
+                            <TableCell className="px-3">
+                              <StatusBadge status={row.status} />
+                            </TableCell>
+                            <TableCell className="hidden px-3 text-xs tabular-nums xl:table-cell">
+                              {damaged > 0 ? `${damaged} unit` : "—"}
+                            </TableCell>
+                            <TableCell className="px-3 text-right">
+                              {damaged > 0 ? (
+                                <Button
+                                  asChild
+                                  variant="outline"
+                                  size="xs"
+                                  className="h-8"
+                                >
+                                  <a
+                                    href={`/api/turnovers/${row.id}/pdf`}
+                                    download={`BA-Rusak-${row.deliveryNote.number}.pdf`}
+                                  >
+                                    <Download />
+                                    PDF
+                                  </a>
+                                </Button>
+                              ) : null}
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -530,6 +616,28 @@ export default function TurnoverPage() {
           </div>
         </div>
       </div>
+
+      {!isAdmin ? (
+        <div className="bg-card/95 border-border fixed inset-x-3 bottom-3 z-20 flex items-center justify-between gap-3 rounded-xl border p-3 shadow-lg backdrop-blur md:hidden">
+          <div className="min-w-0">
+            <p className="text-[12px] font-semibold">
+              {selected ? selected.number : "Belum pilih surat jalan"}
+            </p>
+            <p className="text-muted-foreground truncate text-[10.5px]">
+              {selected
+                ? `${selected.request.site} · ${selected.items.length} item`
+                : "Pilih surat jalan dulu di atas"}
+            </p>
+          </div>
+          <Button
+            onClick={submit}
+            disabled={!selected || createTurnover.isPending}
+          >
+            <Send />
+            {createTurnover.isPending ? "Mengirim…" : "Kirim"}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

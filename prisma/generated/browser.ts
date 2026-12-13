@@ -112,3 +112,24 @@ export type Notification = Prisma.NotificationModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model RequestPersonnel
+ * Snapshot nama & jabatan supaya perubahan roster tidak mengubah ST terbit.
+ */
+export type RequestPersonnel = Prisma.RequestPersonnelModel
+/**
+ * Model Timesheet
+ * 
+ */
+export type Timesheet = Prisma.TimesheetModel
+/**
+ * Model TimesheetEntry
+ * 
+ */
+export type TimesheetEntry = Prisma.TimesheetEntryModel
+/**
+ * Model StockLedger
+ * qty bertanda; holderId null = gudang. Saldo = SUM(qty) per (item, holder).
+ * Baris tidak pernah di-update/delete; koreksi lewat ADJUSTMENT.
+ */
+export type StockLedger = Prisma.StockLedgerModel

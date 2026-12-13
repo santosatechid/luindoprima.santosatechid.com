@@ -270,10 +270,20 @@ export async function createLetter() {
     y -= 2;
   }
 
-  function table(columns: Column[], rows: Cell[][]) {
-    const padding = 5;
-    const fontSize = 8.2;
-    const lineHeight = 10;
+  function table(
+    columns: Column[],
+    rows: Cell[][],
+    options?: {
+      rowHeight?: number;
+      fontSize?: number;
+      lineHeight?: number;
+      padding?: number;
+    },
+  ) {
+    const padding = options?.padding ?? 5;
+    const fontSize = options?.fontSize ?? 8.2;
+    const lineHeight = options?.lineHeight ?? 10;
+    const rowHeight = options?.rowHeight ?? 20;
 
     function drawHead() {
       const height = 20;
@@ -321,7 +331,7 @@ export async function createLetter() {
         return wrap(cell, regular, fontSize, column.width - padding * 2);
       });
       const lines = Math.max(1, ...cells.map((cell) => cell.length));
-      const height = lines * lineHeight + padding * 2;
+      const height = Math.max(rowHeight, lines * lineHeight + padding * 2);
       ensureSpace(height);
 
       let x = MARGIN;
