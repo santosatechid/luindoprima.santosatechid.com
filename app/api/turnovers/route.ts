@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { bad, guard } from "@/lib/authGuard";
 import { notifyRoles, notifyUser } from "@/services/notifications";
 import { handlePrismaError } from "@/services/errorHandler";
+import { ensureLeaderPersonnel } from "@/services/leaderPersonnel";
 import { prisma } from "@/services/prisma";
 import {
   InsufficientStockError,
@@ -93,7 +94,9 @@ export async function POST(request: NextRequest) {
       return bad("Anda bukan Leader untuk surat jalan ini.", 403);
     }
     if (note.status !== "CONFIRMED") {
-      return bad("Turnover hanya dapat diisi setelah barang keluar dikonfirmasi.");
+      return bad(
+        "Turnover hanya dapat diisi setelah barang keluar dikonfirmasi.",
+      );
     }
     if (note.turnover) return bad("Turnover untuk surat jalan ini sudah ada.");
 
@@ -115,10 +118,7 @@ export async function POST(request: NextRequest) {
     const today = new Date().toISOString().slice(0, 10);
     const requestStart = note.request.createdAt.toISOString().slice(0, 10);
 
-    const leaderPersonnel = await prisma.personnel.findFirst({
-      where: { userId: note.request.leaderId },
-      select: { id: true },
-    });
+    const leaderPersonnel = await ensureLeaderPersonnel(note.request.leaderId);
     const allowedPersonnel = new Set<string>();
     if (leaderPersonnel) allowedPersonnel.add(leaderPersonnel.id);
     for (const crew of note.request.crew) {
@@ -168,9 +168,10 @@ export async function POST(request: NextRequest) {
       }
       customerByDate.set(dateText, customerId);
 
-      const rawAct = "activities" in raw && Array.isArray(raw.activities)
-        ? raw.activities
-        : [];
+      const rawAct =
+        "activities" in raw && Array.isArray(raw.activities)
+          ? raw.activities
+          : [];
       const activities: string[] = [];
       for (const value of rawAct) {
         const token = String(value);
@@ -216,7 +217,9 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const customerIds = [...new Set(activityLines.map((row) => row.customerId))];
+    const customerIds = [
+      ...new Set(activityLines.map((row) => row.customerId)),
+    ];
     if (customerIds.length > 0) {
       const found = await prisma.customer.count({
         where: { id: { in: customerIds } },

@@ -168,6 +168,7 @@ export type DeliveryNote = {
     site: string;
     customer: CustomerRef | null;
     leader: { name: string };
+    crew?: RequestPersonnel[];
   };
   createdBy: { name: string };
   items: DeliveryNoteItem[];

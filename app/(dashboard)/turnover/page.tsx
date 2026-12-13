@@ -1,6 +1,14 @@
 "use client";
 
-import { CheckCheck, Download, RotateCcw, Search, Send } from "lucide-react";
+import {
+  CheckCheck,
+  Download,
+  Plus,
+  RotateCcw,
+  Search,
+  Send,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -22,6 +30,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { useCustomers } from "@/hooks/inventory/useCustomers";
 import { useDeliveryNotes } from "@/hooks/inventory/useDeliveryNotes";
 import {
   useCreateTurnover,
@@ -31,6 +40,17 @@ import {
 import { formatDate, inRange } from "@/lib/format";
 import { authClient } from "@/services/auth/authClients";
 
+const WORK_ACTIVITIES = ["RT", "PT", "FIN", "MPT", "UT", "OTHER"] as const;
+
+type ActivityLine = {
+  key: string;
+  date: string;
+  customerId: string;
+  activities: string[];
+  personnelIds: string[];
+  note: string;
+};
+
 const USAGE_FIELDS = [
   { field: "used", label: "Terpakai" },
   { field: "returned", label: "Kembali" },
@@ -39,6 +59,7 @@ const USAGE_FIELDS = [
 
 export default function TurnoverPage() {
   const { data: notes = [] } = useDeliveryNotes();
+  const { data: customers = [] } = useCustomers();
   const { data: turnovers = [], isLoading } = useTurnovers();
   const createTurnover = useCreateTurnover();
   const verifyTurnover = useVerifyTurnover();
@@ -55,6 +76,7 @@ export default function TurnoverPage() {
   const [values, setValues] = useState<
     Record<string, { used: string; returned: string; damaged: string }>
   >({});
+  const [lines, setLines] = useState<ActivityLine[]>([]);
 
   const available = notes.filter(
     (row) => row.status === "CONFIRMED" && !row.turnover,
@@ -82,6 +104,36 @@ export default function TurnoverPage() {
       inRange(row.submittedAt, dateFrom, dateTo)
     );
   });
+
+  function buildLine(note: (typeof notes)[number] | undefined): ActivityLine {
+    return {
+      key: crypto.randomUUID(),
+      date: new Date().toISOString().slice(0, 10),
+      customerId: note?.request.customer?.id ?? "",
+      activities: ["RT"],
+      personnelIds: (note?.request.crew ?? [])
+        .map((member) => member.personnelId)
+        .filter((id): id is string => Boolean(id)),
+      note: "",
+    };
+  }
+
+  function updateLine(key: string, patch: Partial<ActivityLine>) {
+    setLines((current) =>
+      current.map((line) => (line.key === key ? { ...line, ...patch } : line)),
+    );
+  }
+
+  function toggleLineValue(
+    line: ActivityLine,
+    field: "activities" | "personnelIds",
+    value: string,
+  ) {
+    const next = line[field].includes(value)
+      ? line[field].filter((entry) => entry !== value)
+      : [...line[field], value];
+    updateLine(line.key, { [field]: next });
+  }
 
   function valueFor(itemId: string) {
     return values[itemId] ?? { used: "", returned: "", damaged: "" };
@@ -113,15 +165,37 @@ export default function TurnoverPage() {
       return;
     }
 
+    const invalidLine = lines.find(
+      (line) =>
+        !line.date ||
+        !line.customerId ||
+        line.activities.length === 0 ||
+        line.personnelIds.length === 0,
+    );
+    if (invalidLine) {
+      toast.error(
+        "Lengkapi tanggal, PT, aktivitas, dan personel pada Aktivitas Kerja.",
+      );
+      return;
+    }
+
     await createTurnover.mutateAsync({
       deliveryNoteId: selected.id,
       note: note || undefined,
       items: rows,
+      activities: lines.map((line) => ({
+        date: line.date,
+        customerId: line.customerId,
+        activities: line.activities,
+        personnelIds: line.personnelIds,
+        ...(line.note ? { note: line.note } : {}),
+      })),
     });
-    toast.success("Laporan turnover dikirim ke Admin.");
+    toast.success("Laporan turnover dan timesheet dikirim ke Admin.");
     setNoteId("");
     setNote("");
     setValues({});
+    setLines([]);
   }
 
   return (
@@ -176,6 +250,8 @@ export default function TurnoverPage() {
                   onValueChange={(value) => {
                     setNoteId(value);
                     setValues({});
+                    const picked = available.find((row) => row.id === value);
+                    setLines(picked ? [buildLine(picked)] : []);
                   }}
                   placeholder="Pilih surat jalan terkonfirmasi"
                   searchPlaceholder="Cari surat jalan, site, atau leader…"
@@ -251,6 +327,172 @@ export default function TurnoverPage() {
                       onChange={(event) => setNote(event.target.value)}
                       placeholder="Contoh: 1 box rusak karena terkena air saat pengujian."
                     />
+                  </div>
+
+                  <div className="border-border flex flex-col gap-3 border-t pt-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-[13px] font-semibold">
+                          Aktivitas Kerja (Timesheet)
+                        </p>
+                        <p className="text-muted-foreground text-[10.5px]">
+                          Isi tanggal, PT, jenis pekerjaan, dan personel yang
+                          ikut. Leader ikut tercentang otomatis.
+                        </p>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="shrink-0"
+                        onClick={() =>
+                          setLines((current) => [
+                            ...current,
+                            buildLine(selected),
+                          ])
+                        }
+                      >
+                        <Plus />
+                        Hari
+                      </Button>
+                    </div>
+
+                    {lines.map((line) => (
+                      <div
+                        key={line.key}
+                        className="border-border flex flex-col gap-2.5 rounded-lg border p-3"
+                      >
+                        <div className="flex items-end gap-2">
+                          <label className="grid flex-1 gap-1">
+                            <span className="text-muted-foreground text-[10px]">
+                              Tanggal
+                            </span>
+                            <Input
+                              type="date"
+                              className="h-9 text-xs"
+                              value={line.date}
+                              onChange={(event) =>
+                                updateLine(line.key, {
+                                  date: event.target.value,
+                                })
+                              }
+                            />
+                          </label>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="text-muted-foreground h-9 w-9"
+                            aria-label="Hapus hari"
+                            disabled={lines.length === 1}
+                            onClick={() =>
+                              setLines((current) =>
+                                current.filter((row) => row.key !== line.key),
+                              )
+                            }
+                          >
+                            <Trash2 />
+                          </Button>
+                        </div>
+
+                        <div className="grid gap-1">
+                          <span className="text-muted-foreground text-[10px]">
+                            PT / Pelanggan
+                          </span>
+                          <SearchableSelect
+                            value={line.customerId}
+                            onValueChange={(value) =>
+                              updateLine(line.key, { customerId: value })
+                            }
+                            placeholder="Pilih PT"
+                            searchPlaceholder="Cari pelanggan…"
+                            options={customers.map((customer) => ({
+                              value: customer.id,
+                              label: customer.company || customer.name,
+                              hint: customer.name,
+                            }))}
+                            className="w-full"
+                          />
+                        </div>
+
+                        <div className="grid gap-1">
+                          <span className="text-muted-foreground text-[10px]">
+                            Aktivitas
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {WORK_ACTIVITIES.map((activity) => {
+                              const active = line.activities.includes(activity);
+                              return (
+                                <button
+                                  key={activity}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() =>
+                                    toggleLineValue(
+                                      line,
+                                      "activities",
+                                      activity,
+                                    )
+                                  }
+                                  className={`rounded-md border px-2 py-1 text-[10.5px] font-medium transition-colors ${
+                                    active
+                                      ? "border-primary bg-primary text-primary-foreground"
+                                      : "border-border text-muted-foreground"
+                                  }`}
+                                >
+                                  {activity}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="grid gap-1">
+                          <span className="text-muted-foreground text-[10px]">
+                            Personel
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {(selected.request.crew ?? []).map((member) => {
+                              const id = member.personnelId;
+                              if (!id) return null;
+                              const active = line.personnelIds.includes(id);
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() =>
+                                    toggleLineValue(line, "personnelIds", id)
+                                  }
+                                  className={`rounded-md border px-2 py-1 text-[10.5px] font-medium transition-colors ${
+                                    active
+                                      ? "border-primary bg-primary text-primary-foreground"
+                                      : "border-border text-muted-foreground"
+                                  }`}
+                                >
+                                  {member.name}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <Input
+                          className="h-9 text-xs"
+                          placeholder="Keterangan pekerjaan (opsional)"
+                          value={line.note}
+                          onChange={(event) =>
+                            updateLine(line.key, { note: event.target.value })
+                          }
+                        />
+                      </div>
+                    ))}
+
+                    <p className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-[10.5px]">
+                      Aktivitas otomatis masuk ke timesheet bulanan personel.
+                      Tanggal di luar bulan berjalan masuk ke bulan
+                      masing-masing.
+                    </p>
                   </div>
 
                   <p className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-[10.5px]">

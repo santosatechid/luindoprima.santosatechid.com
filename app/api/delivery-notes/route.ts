@@ -3,12 +3,10 @@ import { type NextRequest, NextResponse } from "next/server";
 import { bad, guard } from "@/lib/authGuard";
 import { notifyUser } from "@/services/notifications";
 import { handlePrismaError } from "@/services/errorHandler";
+import { ensureLeaderPersonnel } from "@/services/leaderPersonnel";
 import { prisma } from "@/services/prisma";
 import { releaseStock } from "@/services/stockReservation";
-import {
-  InsufficientStockError,
-  postLedger,
-} from "@/services/stockLedger";
+import { InsufficientStockError, postLedger } from "@/services/stockLedger";
 import { renderNotification } from "@/services/whatsapp/templates";
 
 const include = {
@@ -22,6 +20,10 @@ const include = {
       customerId: true,
       customer: { select: { id: true, code: true, name: true, company: true } },
       leader: { select: { name: true } },
+      crew: {
+        select: { personnelId: true, name: true, position: true },
+        orderBy: { name: "asc" },
+      },
     },
   },
   createdBy: { select: { name: true } },
@@ -44,7 +46,33 @@ export async function GET(request: NextRequest) {
     include,
     orderBy: { issuedAt: "desc" },
   });
-  return NextResponse.json(rows);
+
+  const leaderPersonnel =
+    g.user.role === "LEADER" ? await ensureLeaderPersonnel(g.user.id) : null;
+  if (!leaderPersonnel) return NextResponse.json(rows);
+
+  return NextResponse.json(
+    rows.map((row) => {
+      const crew = row.request.crew ?? [];
+      if (crew.some((member) => member.personnelId === leaderPersonnel.id)) {
+        return row;
+      }
+      return {
+        ...row,
+        request: {
+          ...row.request,
+          crew: [
+            {
+              personnelId: leaderPersonnel.id,
+              name: leaderPersonnel.name,
+              position: leaderPersonnel.position ?? "Leader",
+            },
+            ...crew,
+          ],
+        },
+      };
+    }),
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -66,7 +94,9 @@ export async function POST(request: NextRequest) {
     });
     if (!source) return bad("Request tidak ditemukan.", 404);
     if (source.status !== "APPROVED") {
-      return bad("Surat jalan hanya dapat diterbitkan untuk request yang disetujui.");
+      return bad(
+        "Surat jalan hanya dapat diterbitkan untuk request yang disetujui.",
+      );
     }
     if (source.delivery) return bad("Request ini sudah memiliki surat jalan.");
     if (source.items.length === 0) return bad("Request tidak memiliki item.");

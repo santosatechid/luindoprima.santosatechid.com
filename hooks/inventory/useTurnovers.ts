@@ -16,6 +16,13 @@ export type TurnoverInput = {
     returned: number;
     damaged: number;
   }[];
+  activities?: {
+    date: string;
+    customerId: string;
+    activities: string[];
+    personnelIds: string[];
+    note?: string;
+  }[];
 };
 
 export const useTurnovers = (all = false) =>

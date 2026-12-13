@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { bad, guard } from "@/lib/authGuard";
 import type { Prisma } from "@/prisma/generated/client";
 import { handlePrismaError } from "@/services/errorHandler";
+import { ensureLeaderPersonnel } from "@/services/leaderPersonnel";
 import { prisma } from "@/services/prisma";
 
 const ACTIVITIES = ["RT", "PT", "FIN", "MPT", "UT", "OTHER"] as const;
@@ -35,11 +36,8 @@ function totalsFor(entries: { activities: string[] }[]) {
  * ditambah personel yang pernah masuk surat tugas leader.
  */
 async function allowedPersonnel(leaderId: string) {
-  const [own, crew] = await Promise.all([
-    prisma.personnel.findMany({
-      where: { userId: leaderId, isActive: true },
-      select: { id: true, name: true, position: true },
-    }),
+  const [self, crew] = await Promise.all([
+    ensureLeaderPersonnel(leaderId),
     prisma.requestPersonnel.findMany({
       where: {
         personnelId: { not: null },
@@ -53,7 +51,7 @@ async function allowedPersonnel(leaderId: string) {
   ]);
 
   const map = new Map<string, { id: string; name: string; position: string }>();
-  for (const row of own) map.set(row.id, row);
+  if (self) map.set(self.id, self);
   for (const row of crew) {
     if (row.personnel) map.set(row.personnel.id, row.personnel);
   }

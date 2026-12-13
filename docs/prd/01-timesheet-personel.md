@@ -2,6 +2,12 @@
 
 Menggantikan sheet 1 `OPT. LUNDO PREMAS.pdf`.
 
+## Identitas personel Leader
+
+- Setiap akun Leader wajib punya satu `Personnel` dengan `userId` terisi; dipakai untuk mengisi timesheet dirinya sendiri.
+- `ensureLeaderPersonnel` me-link record yang sudah ada (cocok nama), atau membuat `Personnel` baru dengan posisi `Leader` bila belum ada.
+- Picker timesheet dan turnover menampilkan Leader itu sendiri + crew pada surat tugas terkait.
+
 ## 1. Tujuan
 
 Satu personel = satu timesheet per bulan. Mencatat setiap hari kerja: tanggal,
