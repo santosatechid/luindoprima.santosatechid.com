@@ -64,6 +64,7 @@ type DayRow = {
   customerId: string;
   activities: string[];
   note: string;
+  source: string | null;
 };
 
 type CustomerFieldProps = {
@@ -127,6 +128,7 @@ function buildRows(timesheet: Timesheet): DayRow[] {
       customerId: entry?.customerId ?? "",
       activities: entry?.activities ? [...entry.activities] : [],
       note: entry?.note ?? "",
+      source: entry?.turnover?.deliveryNote?.number ?? null,
     };
   });
 }
@@ -372,7 +374,7 @@ export default function TimesheetDetailPage() {
         ) : null}
       </div>
 
-      <div className="hidden overflow-x-auto rounded-xl border border-border bg-card lg:block">
+      <div className="border-border bg-card hidden overflow-x-auto rounded-xl border lg:block">
         <Table className="min-w-[1000px]">
           <TableHeader>
             <TableRow>
@@ -389,8 +391,13 @@ export default function TimesheetDetailPage() {
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.date}>
-                <TableCell className="whitespace-nowrap font-medium">
+                <TableCell className="font-medium whitespace-nowrap">
                   {formatDate(row.date)}
+                  {row.source ? (
+                    <p className="text-muted-foreground text-[10px] font-normal">
+                      {row.source}
+                    </p>
+                  ) : null}
                 </TableCell>
                 <TableCell className="min-w-[220px]">
                   <CustomerField
@@ -408,7 +415,9 @@ export default function TimesheetDetailPage() {
                       <Checkbox
                         checked={row.activities.includes(activity)}
                         disabled={!canEdit}
-                        onCheckedChange={() => toggleActivity(row.date, activity)}
+                        onCheckedChange={() =>
+                          toggleActivity(row.date, activity)
+                        }
                         aria-label={`${activity} ${formatDate(row.date)}`}
                       />
                     </div>
@@ -434,7 +443,14 @@ export default function TimesheetDetailPage() {
             className="bg-card border-border flex flex-col gap-3 rounded-xl border p-3"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium">{formatDate(row.date)}</p>
+              <div>
+                <p className="text-sm font-medium">{formatDate(row.date)}</p>
+                {row.source ? (
+                  <p className="text-muted-foreground text-[10.5px]">
+                    Dari {row.source}
+                  </p>
+                ) : null}
+              </div>
               <span className="text-muted-foreground text-xs">
                 {row.activities.length} aktivitas
               </span>
@@ -449,7 +465,7 @@ export default function TimesheetDetailPage() {
               {TIMESHEET_ACTIVITIES.map((activity) => (
                 <label
                   key={activity}
-                  className="flex items-center gap-2 rounded-lg border border-border px-2 py-2 text-xs"
+                  className="border-border flex items-center gap-2 rounded-lg border px-2 py-2 text-xs"
                 >
                   <Checkbox
                     checked={row.activities.includes(activity)}
@@ -482,7 +498,7 @@ export default function TimesheetDetailPage() {
       </div>
 
       {canEdit ? (
-        <div className="sticky bottom-0 z-10 border-t border-border bg-card/95 p-3 backdrop-blur md:static md:border-0 md:bg-transparent md:p-0">
+        <div className="border-border bg-card/95 sticky bottom-0 z-10 border-t p-3 backdrop-blur md:static md:border-0 md:bg-transparent md:p-0">
           <div className="flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-muted-foreground text-xs">
               Simpan perubahan sebelum mengajukan timesheet ke Admin.

@@ -27,11 +27,17 @@ export type TimesheetEntry = {
   id: string;
   date: string;
   customerId: string | null;
-  customer: { id: string; code: string; name: string; company: string | null } | null;
+  customer: {
+    id: string;
+    code: string;
+    name: string;
+    company: string | null;
+  } | null;
   activities: TimesheetActivity[];
   note: string | null;
   turnoverId: string | null;
   leaderId: string | null;
+  turnover: { deliveryNote: { number: string } | null } | null;
 };
 
 export type Timesheet = {
@@ -45,7 +51,12 @@ export type Timesheet = {
   submittedAt: string | null;
   checkedAt: string | null;
   approvedAt: string | null;
-  personnel: { id: string; name: string; position: string; userId?: string | null };
+  personnel: {
+    id: string;
+    name: string;
+    position: string;
+    userId?: string | null;
+  };
   createdBy: { id: string; name: string };
   checkedBy: { name: string } | null;
   approvedBy: { name: string } | null;

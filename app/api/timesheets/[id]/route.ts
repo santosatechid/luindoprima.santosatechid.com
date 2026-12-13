@@ -20,6 +20,9 @@ const detailInclude = {
   entries: {
     include: {
       customer: { select: { id: true, code: true, name: true, company: true } },
+      turnover: {
+        select: { deliveryNote: { select: { number: true } } },
+      },
     },
     orderBy: { date: "asc" },
   },
