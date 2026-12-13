@@ -14,7 +14,11 @@ export type NotificationKind =
   | "deliveryIssued"
   | "deliveryConfirmed"
   | "turnoverSubmitted"
-  | "turnoverVerified";
+  | "turnoverVerified"
+  | "timesheetSubmitted"
+  | "timesheetChecked"
+  | "timesheetApproved"
+  | "timesheetReturned";
 
 type Vars = Record<string, string | number | undefined>;
 
@@ -95,14 +99,17 @@ const templates: Record<NotificationKind, ((vars: Vars) => string)[]> = {
   ],
   requestAdminApproved: [
     (v) =>
-      `✅ Request sudah diverifikasi Admin, menunggu persetujuan Direktur ⏳\n\n${build(v, [
-        ["No. Request", "number"],
-        ["No. PO", "poNo"],
-        ["Pelanggan", "customer"],
-        ["Site", "site"],
-        ["Leader", "leader"],
-        ["Barang", "items"],
-      ])}\n\nMohon arahan.`,
+      `✅ Request sudah diverifikasi Admin, menunggu persetujuan Direktur ⏳\n\n${build(
+        v,
+        [
+          ["No. Request", "number"],
+          ["No. PO", "poNo"],
+          ["Pelanggan", "customer"],
+          ["Site", "site"],
+          ["Leader", "leader"],
+          ["Barang", "items"],
+        ],
+      )}\n\nMohon arahan.`,
     (v) =>
       `🔎 Menunggu persetujuan Direktur.\n\n${build(v, [
         ["Pelanggan", "customer"],
@@ -113,34 +120,43 @@ const templates: Record<NotificationKind, ((vars: Vars) => string)[]> = {
         ["Barang", "items"],
       ])}\n\nRequest telah lolos verifikasi Admin ✅`,
     (v) =>
-      `⏳ Admin sudah memverifikasi request berikut; tinggal persetujuan Direktur.\n\n${build(v, [
-        ["No. Request", "number"],
-        ["Leader", "leader"],
-        ["Pelanggan", "customer"],
-        ["Site", "site"],
-        ["No. PO", "poNo"],
-        ["Barang", "items"],
-      ])}`,
+      `⏳ Admin sudah memverifikasi request berikut; tinggal persetujuan Direktur.\n\n${build(
+        v,
+        [
+          ["No. Request", "number"],
+          ["Leader", "leader"],
+          ["Pelanggan", "customer"],
+          ["Site", "site"],
+          ["No. PO", "poNo"],
+          ["Barang", "items"],
+        ],
+      )}`,
   ],
   requestDirectorApproved: [
     (v) =>
-      `🎉 Request disetujui Direktur. Surat jalan siap diterbitkan.\n\n${build(v, [
-        ["No. Request", "number"],
-        ["No. PO", "poNo"],
-        ["Pelanggan", "customer"],
-        ["Site", "site"],
-        ["Leader", "leader"],
-        ["Barang", "items"],
-      ])}`,
+      `🎉 Request disetujui Direktur. Surat jalan siap diterbitkan.\n\n${build(
+        v,
+        [
+          ["No. Request", "number"],
+          ["No. PO", "poNo"],
+          ["Pelanggan", "customer"],
+          ["Site", "site"],
+          ["Leader", "leader"],
+          ["Barang", "items"],
+        ],
+      )}`,
     (v) =>
-      `👍 Persetujuan Direktur sudah diterima. Surat jalan akan diterbitkan Admin.\n\n${build(v, [
-        ["Pelanggan", "customer"],
-        ["Site", "site"],
-        ["No. PO", "poNo"],
-        ["No. Request", "number"],
-        ["Leader", "leader"],
-        ["Barang", "items"],
-      ])}`,
+      `👍 Persetujuan Direktur sudah diterima. Surat jalan akan diterbitkan Admin.\n\n${build(
+        v,
+        [
+          ["Pelanggan", "customer"],
+          ["Site", "site"],
+          ["No. PO", "poNo"],
+          ["No. Request", "number"],
+          ["Leader", "leader"],
+          ["Barang", "items"],
+        ],
+      )}`,
     (v) =>
       `✅ Request berikut sudah disetujui Direktur.\n\n${build(v, [
         ["No. Request", "number"],
@@ -161,13 +177,16 @@ const templates: Record<NotificationKind, ((vars: Vars) => string)[]> = {
         ["Barang", "items"],
       ])}\nCatatan: ${v.note ?? "—"}`,
     (v) =>
-      `🙏 Mohon maaf, request berikut belum bisa disetujui ${v.by}.\n\n${build(v, [
-        ["Pelanggan", "customer"],
-        ["Site", "site"],
-        ["No. PO", "poNo"],
-        ["No. Request", "number"],
-        ["Barang", "items"],
-      ])}\nAlasan: ${v.note ?? "—"}`,
+      `🙏 Mohon maaf, request berikut belum bisa disetujui ${v.by}.\n\n${build(
+        v,
+        [
+          ["Pelanggan", "customer"],
+          ["Site", "site"],
+          ["No. PO", "poNo"],
+          ["No. Request", "number"],
+          ["Barang", "items"],
+        ],
+      )}\nAlasan: ${v.note ?? "—"}`,
     (v) =>
       `⛔ Request tidak disetujui ${v.by}.\n\n${build(v, [
         ["No. Request", "number"],
@@ -245,6 +264,69 @@ const templates: Record<NotificationKind, ((vars: Vars) => string)[]> = {
         ["Item rusak", "damaged"],
         ["Barang", "items"],
       ])}\n\nVerifikasi akan menyesuaikan stok gudang dan operasional ✅`,
+  ],
+  timesheetSubmitted: [
+    (v) =>
+      `🕒 Timesheet menunggu pemeriksaan Admin.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Leader", "leader"],
+        ["Jumlah hari", "days"],
+      ])}\n\nMohon dicek saat sempat. Terima kasih 🙏`,
+    (v) =>
+      `📝 Timesheet baru perlu diperiksa.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Leader", "leader"],
+        ["Jumlah hari", "days"],
+      ])}\n\nSilakan review 🔎`,
+  ],
+  timesheetChecked: [
+    (v) =>
+      `✅ Timesheet sudah diperiksa Admin, menunggu persetujuan Direktur ⏳\n\n${build(
+        v,
+        [
+          ["Personel", "personnel"],
+          ["Periode", "period"],
+          ["Leader", "leader"],
+          ["Jumlah hari", "days"],
+        ],
+      )}\n\nMohon arahan.`,
+    (v) =>
+      `🔎 Menunggu persetujuan Direktur untuk timesheet berikut.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Leader", "leader"],
+        ["Jumlah hari", "days"],
+      ])}`,
+  ],
+  timesheetApproved: [
+    (v) =>
+      `🎉 Timesheet disetujui Direktur.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Jumlah hari", "days"],
+      ])}\n\nTerima kasih, tidak ada tindakan lanjutan.`,
+    (v) =>
+      `👍 Timesheet berikut sudah disetujui.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Jumlah hari", "days"],
+      ])}`,
+  ],
+  timesheetReturned: [
+    (v) =>
+      `↩️ Timesheet dikembalikan untuk perbaikan.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Dikembalikan oleh", "by"],
+      ])}\nCatatan: ${v.note ?? "—"}\n\nSilakan buka menu Timesheet.`,
+    (v) =>
+      `📝 Mohon perbaiki timesheet berikut.\n\n${build(v, [
+        ["Personel", "personnel"],
+        ["Periode", "period"],
+        ["Dikembalikan oleh", "by"],
+      ])}\nAlasan: ${v.note ?? "—"}`,
   ],
   turnoverVerified: [
     (v) =>

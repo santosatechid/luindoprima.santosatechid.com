@@ -3,7 +3,9 @@ import { type NextRequest, NextResponse } from "next/server";
 import { bad, guard, type SessionUser } from "@/lib/authGuard";
 import type { Prisma } from "@/prisma/generated/client";
 import { handlePrismaError } from "@/services/errorHandler";
+import { notifyRoles, notifyUser } from "@/services/notifications";
 import { prisma } from "@/services/prisma";
+import { renderNotification } from "@/services/whatsapp/templates";
 
 const ACTIVITIES = ["RT", "PT", "FIN", "MPT", "UT", "OTHER"] as const;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -91,7 +93,9 @@ function normalizeEntries(value: unknown, timesheet: TimesheetDetail) {
     for (const activity of rawActivities) {
       const token = String(activity);
       if (!(ACTIVITIES as readonly string[]).includes(token)) {
-        return { error: "Aktivitas harus RT, PT, FIN, MPT, UT, atau OTHER." as const };
+        return {
+          error: "Aktivitas harus RT, PT, FIN, MPT, UT, atau OTHER." as const,
+        };
       }
       if (!activities.includes(token)) activities.push(token);
     }
@@ -232,7 +236,10 @@ export async function PATCH(
           },
         });
 
-        return tx.timesheet.findUnique({ where: { id }, include: detailInclude });
+        return tx.timesheet.findUnique({
+          where: { id },
+          include: detailInclude,
+        });
       });
 
       return NextResponse.json(updated);
@@ -256,6 +263,12 @@ export async function PATCH(
         include: detailInclude,
       });
       await audit(g.user.id, "SUBMIT", id);
+      await notifyRoles(["ADMIN"], {
+        subject: "Timesheet menunggu pemeriksaan",
+        message: renderNotification("timesheetSubmitted", sheetVars(updated)),
+        entity: "timesheet",
+        entityId: id,
+      });
       return NextResponse.json(updated);
     }
 
@@ -276,6 +289,12 @@ export async function PATCH(
         include: detailInclude,
       });
       await audit(g.user.id, "CHECK", id);
+      await notifyRoles(["DIREKTUR"], {
+        subject: "Timesheet menunggu persetujuan",
+        message: renderNotification("timesheetChecked", sheetVars(updated)),
+        entity: "timesheet",
+        entityId: id,
+      });
       return NextResponse.json(updated);
     }
 
@@ -296,17 +315,27 @@ export async function PATCH(
         include: detailInclude,
       });
       await audit(g.user.id, "APPROVE", id);
+      await notifyUser(timesheet.createdById, {
+        subject: "Timesheet disetujui",
+        message: renderNotification("timesheetApproved", sheetVars(updated)),
+        entity: "timesheet",
+        entityId: id,
+      });
       return NextResponse.json(updated);
     }
 
     if (action === "reopen") {
       if (g.user.role === "ADMIN") {
         if (timesheet.status !== "CHECKED") {
-          return bad("Admin hanya bisa membuka kembali timesheet yang sudah diperiksa.");
+          return bad(
+            "Admin hanya bisa membuka kembali timesheet yang sudah diperiksa.",
+          );
         }
       } else if (g.user.role === "DIREKTUR") {
         if (timesheet.status !== "APPROVED") {
-          return bad("Direktur hanya bisa membuka kembali timesheet yang disetujui.");
+          return bad(
+            "Direktur hanya bisa membuka kembali timesheet yang disetujui.",
+          );
         }
       } else {
         return bad("Anda tidak memiliki akses untuk membuka timesheet.", 403);
@@ -325,6 +354,16 @@ export async function PATCH(
         include: detailInclude,
       });
       await audit(g.user.id, "REOPEN", id);
+      await notifyUser(timesheet.createdById, {
+        subject: "Timesheet dikembalikan",
+        message: renderNotification("timesheetReturned", {
+          ...sheetVars(updated),
+          by: g.user.role === "ADMIN" ? "Admin" : "Direktur",
+          note: String(body.note ?? "").trim() || "—",
+        }),
+        entity: "timesheet",
+        entityId: id,
+      });
       return NextResponse.json(updated);
     }
 
@@ -332,6 +371,19 @@ export async function PATCH(
   } catch (error) {
     return handlePrismaError(error);
   }
+}
+
+function sheetVars(sheet: TimesheetDetail) {
+  const month = new Intl.DateTimeFormat("id-ID", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date(Date.UTC(sheet.year, sheet.month - 1, 1)));
+  return {
+    personnel: sheet.personnel.name,
+    period: month,
+    leader: sheet.createdBy.name,
+    days: sheet.entries.length,
+  };
 }
 
 function audit(actorId: string, action: string, entityId: string) {
