@@ -169,6 +169,13 @@ export type DeliveryNote = {
     customer: CustomerRef | null;
     leader: { name: string };
     crew?: RequestPersonnel[];
+    method?: RequestMethod;
+    letterNo?: string | null;
+    letterDate?: string | null;
+    location?: string | null;
+    project?: string | null;
+    neededAt?: string | null;
+    createdAt?: string;
   };
   createdBy: { name: string };
   items: DeliveryNoteItem[];
@@ -185,6 +192,20 @@ export type TurnoverItem = {
   item: Item;
 };
 
+export type TurnoverActivity = {
+  id: string;
+  date: string;
+  activities: string[];
+  note: string | null;
+  customer: {
+    id: string;
+    code: string;
+    name: string;
+    company: string | null;
+  } | null;
+  timesheet: { personnel: { name: string } };
+};
+
 export type Turnover = {
   id: string;
   status: TurnoverStatus;
@@ -195,6 +216,7 @@ export type Turnover = {
   submittedBy: { name: string };
   verifiedBy: { name: string } | null;
   items: TurnoverItem[];
+  timesheetEntries?: TurnoverActivity[];
 };
 
 export type OnSiteNote = {

@@ -25,10 +25,21 @@ const include = {
           poNo: true,
           site: true,
           leaderId: true,
+          method: true,
+          letterNo: true,
+          letterDate: true,
+          location: true,
+          project: true,
+          neededAt: true,
+          createdAt: true,
           customer: {
             select: { id: true, code: true, name: true, company: true },
           },
           leader: { select: { name: true } },
+          crew: {
+            select: { personnelId: true, name: true, position: true },
+            orderBy: { name: "asc" },
+          },
         },
       },
       items: { include: { item: true } },
@@ -40,6 +51,13 @@ const include = {
     include: {
       item: { include: { supplier: { select: { name: true } } } },
     },
+  },
+  timesheetEntries: {
+    include: {
+      customer: { select: { id: true, code: true, name: true, company: true } },
+      timesheet: { select: { personnel: { select: { name: true } } } },
+    },
+    orderBy: { date: "asc" },
   },
 } as const;
 

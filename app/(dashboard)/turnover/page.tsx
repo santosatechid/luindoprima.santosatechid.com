@@ -18,6 +18,13 @@ import { TableSkeleton } from "@/components/shell/loading-state";
 import { EmptyState, StatCard } from "@/components/shell/stat-card";
 import { StatusBadge } from "@/components/shell/status-badge";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SearchableSelect } from "@/components/ui/searchable-select";
@@ -39,6 +46,7 @@ import {
 } from "@/hooks/inventory/useTurnovers";
 import { formatDate, inRange } from "@/lib/format";
 import { authClient } from "@/services/auth/authClients";
+import type { Turnover } from "@/types/inventory";
 
 const WORK_ACTIVITIES = ["RT", "PT", "FIN", "MPT", "UT", "OTHER"] as const;
 
@@ -77,6 +85,7 @@ export default function TurnoverPage() {
     Record<string, { used: string; returned: string; damaged: string }>
   >({});
   const [lines, setLines] = useState<ActivityLine[]>([]);
+  const [detail, setDetail] = useState<Turnover | null>(null);
 
   const available = notes.filter(
     (row) => row.status === "CONFIRMED" && !row.turnover,
@@ -212,6 +221,240 @@ export default function TurnoverPage() {
           ) : null
         }
       />
+
+      <Dialog
+        open={Boolean(detail)}
+        onOpenChange={(open) => !open && setDetail(null)}
+      >
+        <DialogContent className="max-h-[88vh] gap-4 overflow-y-auto sm:max-w-2xl">
+          {detail ? (
+            <>
+              <DialogHeader>
+                <DialogTitle className="flex flex-wrap items-center gap-2 text-base">
+                  {detail.deliveryNote.number}
+                  <StatusBadge status={detail.status} />
+                </DialogTitle>
+                <DialogDescription>
+                  {detail.deliveryNote.request.site}
+                  {" · "}
+                  {detail.deliveryNote.request.customer?.company ||
+                    detail.deliveryNote.request.customer?.name ||
+                    "—"}
+                </DialogDescription>
+              </DialogHeader>
+
+              <section className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[11.5px] sm:grid-cols-3">
+                {[
+                  [
+                    "Tanggal surat jalan",
+                    formatDate(detail.deliveryNote.issuedAt),
+                  ],
+                  [
+                    "Dikonfirmasi",
+                    detail.deliveryNote.confirmedAt
+                      ? formatDate(detail.deliveryNote.confirmedAt)
+                      : "—",
+                  ],
+                  ["Kendaraan", detail.deliveryNote.vehicle || "—"],
+                  ["Metode", detail.deliveryNote.request.method || "—"],
+                  ["No. PO", detail.deliveryNote.request.poNo || "—"],
+                  ["Project", detail.deliveryNote.request.project || "—"],
+                  ["Lokasi", detail.deliveryNote.request.location || "—"],
+                  [
+                    "No. Surat Tugas",
+                    detail.deliveryNote.request.letterNo || "—",
+                  ],
+                  [
+                    "Tanggal surat tugas",
+                    detail.deliveryNote.request.letterDate
+                      ? formatDate(detail.deliveryNote.request.letterDate)
+                      : "—",
+                  ],
+                  ["Leader", detail.deliveryNote.request.leader.name],
+                  ["Dikirim oleh", detail.submittedBy.name],
+                  ["Diverifikasi oleh", detail.verifiedBy?.name || "—"],
+                ].map(([label, value]) => (
+                  <div key={label} className="min-w-0">
+                    <p className="text-muted-foreground text-[10px]">{label}</p>
+                    <p className="font-medium break-words">{value}</p>
+                  </div>
+                ))}
+              </section>
+
+              {(detail.deliveryNote.request.crew ?? []).length > 0 ? (
+                <section className="flex flex-col gap-1.5">
+                  <p className="text-[12.5px] font-semibold">Personel Dibawa</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(detail.deliveryNote.request.crew ?? []).map(
+                      (member, index) => (
+                        <span
+                          key={`${member.name}-${index}`}
+                          className="bg-muted rounded-md px-2 py-1 text-[10.5px]"
+                        >
+                          {member.name}
+                          {member.position ? ` · ${member.position}` : ""}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </section>
+              ) : null}
+
+              <section className="flex flex-col gap-1.5">
+                <p className="text-[12.5px] font-semibold">
+                  Barang di Surat Jalan
+                </p>
+                <div className="divide-border divide-y rounded-lg border">
+                  {detail.deliveryNote.items.map((row) => (
+                    <div
+                      key={row.id}
+                      className="flex items-start justify-between gap-3 p-2.5"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[11.5px] font-medium">
+                          {row.item.name}
+                        </p>
+                        <p className="text-muted-foreground text-[10px]">
+                          {row.item.code}
+                          {row.item.serialNo
+                            ? ` · SN ${row.item.serialNo}`
+                            : ""}
+                          {row.item.expireAt
+                            ? ` · Exp ${formatDate(row.item.expireAt)}`
+                            : ""}
+                        </p>
+                      </div>
+                      <p className="shrink-0 text-[11.5px] font-semibold tabular-nums">
+                        {row.qty} {row.item.unit}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="flex flex-col gap-1.5">
+                <p className="text-[12.5px] font-semibold">Rincian Pemakaian</p>
+                <div className="divide-border divide-y rounded-lg border">
+                  {detail.items.map((row) => (
+                    <div key={row.id} className="flex flex-col gap-1.5 p-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-[11.5px] font-medium">
+                          {row.item.name}
+                        </p>
+                        <p className="text-muted-foreground text-[10px]">
+                          Dibawa {row.brought} {row.item.unit}
+                        </p>
+                      </div>
+                      <dl className="grid grid-cols-4 gap-1.5 text-center">
+                        {[
+                          ["Terpakai", row.used, ""],
+                          ["Kembali", row.returned, ""],
+                          [
+                            "Rusak",
+                            row.damaged,
+                            row.damaged > 0
+                              ? "text-destructive font-medium"
+                              : "",
+                          ],
+                          [
+                            "Sisa",
+                            row.brought - row.used - row.returned - row.damaged,
+                            "",
+                          ],
+                        ].map(([label, value, cls]) => (
+                          <div
+                            key={String(label)}
+                            className="bg-muted/60 rounded-md py-1.5"
+                          >
+                            <dt className="text-muted-foreground text-[9.5px]">
+                              {label}
+                            </dt>
+                            <dd className={`text-xs tabular-nums ${cls}`}>
+                              {value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {(detail.timesheetEntries ?? []).length > 0 ? (
+                <section className="flex flex-col gap-1.5">
+                  <p className="text-[12.5px] font-semibold">
+                    Aktivitas Kerja (Timesheet)
+                  </p>
+                  <div className="divide-border divide-y rounded-lg border">
+                    {(detail.timesheetEntries ?? []).map((entry) => (
+                      <div key={entry.id} className="flex flex-col gap-1 p-2.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-[11.5px] font-medium">
+                              {formatDate(entry.date)} ·{" "}
+                              {entry.timesheet.personnel.name}
+                            </p>
+                            <p className="text-muted-foreground text-[10px]">
+                              {entry.customer?.company ||
+                                entry.customer?.name ||
+                                "—"}
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap justify-end gap-1">
+                            {entry.activities.map((activity) => (
+                              <span
+                                key={activity}
+                                className="bg-primary/10 text-primary rounded px-1.5 py-0.5 text-[9.5px] font-medium"
+                              >
+                                {activity}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        {entry.note ? (
+                          <p className="text-muted-foreground text-[10.5px]">
+                            {entry.note}
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
+              {detail.note ? (
+                <section className="flex flex-col gap-1">
+                  <p className="text-[12.5px] font-semibold">Catatan Leader</p>
+                  <p className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-[11px]">
+                    {detail.note}
+                  </p>
+                </section>
+              ) : null}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+                <p className="text-muted-foreground text-[10.5px]">
+                  Dikirim{" "}
+                  {detail.submittedAt ? formatDate(detail.submittedAt) : "—"}
+                  {detail.verifiedAt
+                    ? ` · Diverifikasi ${formatDate(detail.verifiedAt)}`
+                    : ""}
+                </p>
+                {detail.items.some((item) => item.damaged > 0) ? (
+                  <Button asChild variant="outline" size="sm">
+                    <a
+                      href={`/api/turnovers/${detail.id}/pdf`}
+                      download={`BA-Rusak-${detail.deliveryNote.number}.pdf`}
+                    >
+                      <Download />
+                      PDF Berita Acara Rusak
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
 
       <div className="grid gap-3 sm:grid-cols-3">
         <StatCard
@@ -677,7 +920,16 @@ export default function TurnoverPage() {
                     return (
                       <div
                         key={row.id}
-                        className="border-border rounded-lg border p-3"
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setDetail(row)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setDetail(row);
+                          }
+                        }}
+                        className="border-border hover:bg-muted/40 focus-visible:ring-ring cursor-pointer rounded-lg border p-3 transition-colors focus-visible:ring-2"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
@@ -722,24 +974,29 @@ export default function TurnoverPage() {
                             </dd>
                           </div>
                         </dl>
-                        {damaged > 0 ? (
-                          <div className="mt-3 border-t pt-2.5">
-                            <Button
-                              asChild
-                              variant="outline"
-                              size="xs"
-                              className="h-8"
-                            >
-                              <a
-                                href={`/api/turnovers/${row.id}/pdf`}
-                                download={`BA-Rusak-${row.deliveryNote.number}.pdf`}
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t pt-2.5">
+                          <span className="text-primary text-[11px] font-medium">
+                            Lihat detail surat jalan →
+                          </span>
+                          {damaged > 0 ? (
+                            <span onClick={(event) => event.stopPropagation()}>
+                              <Button
+                                asChild
+                                variant="outline"
+                                size="xs"
+                                className="h-8"
                               >
-                                <Download />
-                                PDF
-                              </a>
-                            </Button>
-                          </div>
-                        ) : null}
+                                <a
+                                  href={`/api/turnovers/${row.id}/pdf`}
+                                  download={`BA-Rusak-${row.deliveryNote.number}.pdf`}
+                                >
+                                  <Download />
+                                  PDF
+                                </a>
+                              </Button>
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                     );
                   })}
@@ -765,7 +1022,11 @@ export default function TurnoverPage() {
                           0,
                         );
                         return (
-                          <TableRow key={row.id}>
+                          <TableRow
+                            key={row.id}
+                            onClick={() => setDetail(row)}
+                            className="hover:bg-muted/40 cursor-pointer"
+                          >
                             <TableCell className="px-3 whitespace-normal">
                               <p className="text-xs font-medium">
                                 {row.deliveryNote.number}
@@ -786,7 +1047,10 @@ export default function TurnoverPage() {
                             <TableCell className="hidden px-3 text-xs tabular-nums xl:table-cell">
                               {damaged > 0 ? `${damaged} unit` : "—"}
                             </TableCell>
-                            <TableCell className="px-3 text-right">
+                            <TableCell
+                              className="px-3 text-right whitespace-nowrap"
+                              onClick={(event) => event.stopPropagation()}
+                            >
                               {damaged > 0 ? (
                                 <Button
                                   asChild
@@ -802,7 +1066,11 @@ export default function TurnoverPage() {
                                     PDF
                                   </a>
                                 </Button>
-                              ) : null}
+                              ) : (
+                                <span className="text-primary text-[11px] font-medium">
+                                  Detail →
+                                </span>
+                              )}
                             </TableCell>
                           </TableRow>
                         );
